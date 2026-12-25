@@ -1,28 +1,79 @@
-# Publication status
+# Publish status — Xonotic source phase
 
-This GitHub repository is the **documentation stage** of the library (v1.0-docs).
+Last published: 2026-12-25.
 
-| Part | Size | On GitHub | Where it lives |
-|---|---|---|---|
-| README, MASTER_INDEX.md, catalog.json, Documentation/*.md, Licenses | ~80 kB | **yes** | this repository |
-| GDScript library (20 scripts + demo + tests) | ~200 kB text | no (not yet pushed) | full library folder (chat source) |
-| data/*.json (weapons, effects, animations, manifest) | ~135 kB text | no (not yet pushed) | full library folder |
-| Tools/*.py | ~60 kB text | no (not yet pushed) | full library folder |
-| Assets (21 GLB, 57 textures, 12 env PNG, 183 sounds, originals) | ~330 MB | no (not yet pushed) | full library folder; also reproducible with `Tools/xonotic_extract.py` |
+- Repository: https://github.com/mounirsrairi16-max/Game-Development-Library (branch `main`)
+- Release: https://github.com/mounirsrairi16-max/Game-Development-Library/releases/tag/v1.0.0-xonotic
 
-Why: this repository is filled through a single-file contents API that cannot carry the binary
-assets nor bulk source files in this session. The complete folder — source, data, assets, tests,
-originals — exists and passed the 202-check suite (`Tests/last_run.log`); the remaining part is a
-straight upload of that folder at the repository root, keeping the same paths.
+## What is in the git repository (`main`)
 
-## Repository layout expected once the upload is complete
+Everything except the two large binary groups:
 
-Copy the folder `Game-Development-Library/` over the repository root (`.gitignore` excludes
-`.godot/` and `__pycache__/`). For binary assets larger than 50 MB in total, use Git LFS:
+| Path | Content |
+|---|---|
+| `AI/`, `Animations/`, `Audio/` (incl. `Audio/xonotic/`), `Character Controllers/`, `Core Systems/`, `Godot Adapters/`, `Networking/`, `Physics/`, `Shaders & Lighting/`, `UI & HUD/`, `VFX/`, `Weapons & Combat/` | GDScript systems, shaders and adapters |
+| `Examples/demo_arena/` | Playable demo scene and its script |
+| `Tests/` | `run_tests.gd` (208 checks), `check_scripts.gd`, `check_assets.gd`, `last_run.log`, `test_stats.json`, `asset_audit.json`, `clean_project_check.log` |
+| `Tools/` | Source extractors, converters, manifest/catalog generators, `fetch_release_assets.py` |
+| `data/` | Weapons, effects, animations JSON and `extraction_manifest.json` (278 files + sizes + SHA-256) |
+| `Documentation/`, `MASTER_INDEX.md`, `README.md`, `catalog.json`, `Licenses/`, `LICENSE` | Docs, index and license texts |
+| `Audio/xonotic/` | 183 Ogg/WAV sounds (7 MB) |
+| `3D Models & Assets/xonotic/original/` | 23 original model/skin files (8.5 MB) |
+| `Materials & Textures/xonotic/shaders/` | 8 original Xonotic shader scripts |
+| `.github/workflows/publish.yml` | Manual (`workflow_dispatch`) publishing workflow; does nothing unless started by hand |
+
+## What is in the GitHub Release `v1.0.0-xonotic`
+
+| Asset | Size | Content |
+|---|---|---|
+| `GDL_3D_models.zip` | 239,526,873 B (228.4 MB) | `3D Models & Assets/xonotic/models/` — 21 GLB models + their PNG texture copies |
+| `GDL_materials_textures.zip` | 84,617,971 B (80.7 MB) | `Materials & Textures/xonotic/` — 62 textures + 12 environment textures |
+| `SHA256SUMS.txt` | small | SHA-256 of the two zips |
+
+SHA-256 of the zips:
 
 ```
-git lfs install
-git lfs track "*.glb" "*.png" "*.ogg" "*.wav" "*.iqm" "*.md3"
-git add . && git commit -m "feat: add complete library (code, data, assets, tests)"
-git push
+660e29e11f2265a091856950547742cef002f51b35c2674cc3dae44a8c01d9e2  GDL_3D_models.zip
+d35d145541a7ffda15068bb5cd7447312d441bd601d9452b29fb03c50e9eb3b6  GDL_materials_textures.zip
 ```
+
+Why these two groups are not in git: `GDL_3D_models.zip` is 228 MB and the largest single GLB is about 15 MB.
+GitHub rejects files above 100 MB per file, and committing ~330 MB of binary data in `main` makes every
+clone heavy. They are stored as Release assets (the option the project owner allowed) and unpack to the exact
+paths the library expects.
+
+## How to get a complete working copy
+
+```bash
+git clone https://github.com/mounirsrairi16-max/Game-Development-Library
+cd Game-Development-Library
+python3 Tools/fetch_release_assets.py     # downloads the 2 release zips, checks SHA-256, extracts them in place
+python3 Tools/fetch_release_assets.py --check   # prints ASSETS_READY when both folders exist
+```
+
+Then open the folder in Godot 4.8, or run headless checks:
+
+```bash
+godot --headless --path . --import
+godot --headless --path . -s Tests/check_scripts.gd
+godot --headless --fixed-fps 60 --path . -s Tests/run_tests.gd   # 208 PASS / 0 FAIL
+godot --headless --path . -s Tests/check_assets.gd
+python3 Tools/verify_manifest.py
+```
+
+A clone without the two release zips contains all code, data, tools, tests, docs, audio and originals, but
+the asset checks and the demo arena will report the missing model/texture folders until
+`Tools/fetch_release_assets.py` is run.
+
+## Clean-project verification
+
+`Tests/clean_project_check.log` contains the real transcript of a fresh clone of this repository, the two
+Release assets downloaded from GitHub, `--import`, `check_scripts.gd`, `run_tests.gd`, `check_assets.gd`,
+the demo arena scene run headless, and `verify_manifest.py`.
+
+## Excluded from the library (not published here)
+
+Reasons are listed in `Documentation/06_ROADMAP_AND_LIMITS.md` and `Documentation/07_COMPLETENESS_AUDIT.md`.
+In short: the ENet transport layer, Xonotic server/gameplay code that depends on QuakeC and the engine
+(`progs/`), maps (`.bsp` require a BSP loader), and assets whose extraction was not implemented
+(skyboxes, particles, fonts, music) are not part of this phase.

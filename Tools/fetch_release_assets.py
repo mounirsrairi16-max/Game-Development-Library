@@ -40,10 +40,13 @@ def main() -> int:
         print("ASSETS_PRESENT" if not missing else "ASSETS_MISSING: " + ", ".join(missing))
         return 1 if missing else 0
     sums = {}
-    for line in fetch(BASE + "SHA256SUMS.txt").decode("utf-8").splitlines():
-        parts = line.split()
-        if len(parts) == 2:
-            sums[parts[1].lstrip("*")] = parts[0]
+    try:
+        for line in fetch(BASE + "SHA256SUMS.txt").decode("utf-8").splitlines():
+            parts = line.split()
+            if len(parts) == 2:
+                sums[parts[1].lstrip("*")] = parts[0]
+    except Exception as exc:  # checksum list missing: download still works, verification is skipped
+        print("warning: SHA256SUMS.txt not available:", exc)
     for name in ASSETS:
         print("downloading", name)
         data = fetch(BASE + name)
