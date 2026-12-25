@@ -44,7 +44,7 @@
  },
  "test_summary": {
   "command": "godot --headless --fixed-fps 60 --path Game-Development-Library -s Tests/run_tests.gd",
-  "passed": 202,
+  "passed": 208,
   "failed": 0,
   "seconds": 7.6,
   "engine": "Godot 4.8.stable.official headless",
@@ -56,18 +56,33 @@
    "movement": 13,
    "camera": 10,
    "projectile": 9,
-   "weapons": 45,
-   "animation": 26,
+   "weapons": 46,
+   "animation": 29,
    "ai": 10,
    "vfx": 9,
-   "audio": 5,
+   "audio": 7,
    "hud": 8,
    "networking": 9,
    "assets": 22,
    "integration": 13,
    "performance": 2
+  },
+  "static_call_sites": 178,
+  "loop_expanded_sites": 6,
+  "stats": "Tests/test_stats.json",
+  "compile_check": {
+   "scripts": 23,
+   "ok": 23,
+   "bad": 0,
+   "tool": "Tests/check_scripts.gd"
+  },
+  "asset_audit": {
+   "tool": "Tests/check_assets.gd",
+   "report": "Tests/asset_audit.json",
+   "problems": 0
   }
  },
+ "docs_completeness": "Documentation/07_COMPLETENESS_AUDIT.md",
  "docs": {
   "index": "MASTER_INDEX.md",
   "architecture": "Documentation/01_ARCHITECTURE.md",
@@ -75,7 +90,8 @@
   "provenance": "Documentation/03_PROVENANCE_AND_LICENSES.md",
   "tests": "Documentation/04_TEST_REPORT.md",
   "workflow": "Documentation/05_USAGE_WORKFLOW.md",
-  "limits": "Documentation/06_ROADMAP_AND_LIMITS.md"
+  "limits": "Documentation/06_ROADMAP_AND_LIMITS.md",
+  "completeness": "Documentation/07_COMPLETENESS_AUDIT.md"
  },
  "components": [
   {
@@ -286,7 +302,7 @@
    "version": "1.0.0",
    "status": "tested",
    "summary": "One node that combines body, camera, combatant, weapons and the animated Erebus model; playable by a human or a bot.",
-   "how_it_works": "GdlPlayer builds in _ready: GdlPlayerMovement body, GdlCameraController, GdlCombatant, GdlWeaponSystem, the converted player_erebus.glb with GdlAnimDriver, and reads input (WASD, mouse, Space, Ctrl, LMB, RMB, 1-9, wheel) when human_control is true. It keeps global_position in sync with the body, fires through try_fire and respawns through respawn(pos).",
+   "how_it_works": "GdlPlayer builds in _ready: GdlPlayerMovement body, GdlCameraController, GdlCombatant, GdlWeaponSystem, the converted player_erebus.glb with GdlAnimDriver, and reads input (WASD, mouse, Space, Ctrl, LMB, RMB, 1-9, wheel) when human_control is true. It keeps global_position in sync with the body, plays the shoot/melee/pain one-shots on the model, fires through try_fire and respawns through respawn(pos).",
    "files": [
     "Character Controllers/gdl_player.gd"
    ],
@@ -326,7 +342,7 @@
    "version": "1.0.0",
    "status": "tested",
    "summary": "Ownership, switching, ammo, cooldowns and the firing logic of every Xonotic weapon (primary and secondary).",
-   "how_it_works": "GdlWeaponSystem.update(dt) advances cooldowns; try_fire(alt) checks cooldown and ammo (dry fire when empty), then _archetype() dispatches to hitscan, shotgun pellets, melee swing, projectile(s), burst, electro combo, zoom, hook, porto, last-weapon. _params() synthesises missing primaries from the global cvars (machinegun, arc, seeker, hook). Hitscan applies spread, damage falloff and knockback through GdlCombatant; results go to last_hit_result.",
+   "how_it_works": "GdlWeaponSystem.update(dt) advances cooldowns; try_fire(alt) checks cooldown and ammo (dry fire when empty), then _archetype() dispatches to hitscan, shotgun pellets, melee swing, projectile(s), burst, electro combo, zoom, hook, porto, last-weapon. _params() synthesises missing primaries from the global cvars (machinegun, arc, seeker, hook). Hitscan applies spread, damage falloff and knockback through GdlCombatant; results go to last_hit_result. next_weapon()/prev_weapon() cycle through the owned weapons.",
    "files": [
     "Weapons & Combat/gdl_weapon_system.gd",
     "data/weapons.json"
@@ -358,7 +374,7 @@
    },
    "tests": {
     "suite": "weapons",
-    "checks": 45,
+    "checks": 46,
     "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
    }
   },
@@ -472,7 +488,7 @@
    "version": "1.0.0",
    "status": "tested",
    "summary": "Plays the 29 baked Xonotic clips (from framegroups) on the model's AnimationPlayer according to the movement state.",
-   "how_it_works": "GdlAnimDriver.setup(anim_player) connects to the AnimationPlayer; choose_clip() maps state (idle, run, runbackwards, strafeleft/right, jump, duckidle, duckwalk, dead, ...) to clip names; update(dt, velocity, on_ground, crouched) crossfades; play_one_shot(name) plays pain/attack and returns to the movement clip. data/animations.json holds the 31 source framegroups.",
+   "how_it_works": "GdlAnimDriver.setup(anim_player) connects to the AnimationPlayer and marks the looping clips; choose_clip() maps state (idle, run, runbackwards, strafeleft/right, jump, duckidle, duckwalk, dead, ...) to clip names; update(dt, velocity, on_ground, crouched) crossfades; play_one_shot(name) plays pain/shoot/melee and returns to the movement clip (death cancels it); GdlPlayer calls play_one_shot(\"shoot\" / \"melee\") on weapon fire and \"painone\" when damaged. data/animations.json holds the 31 source framegroups.",
    "files": [
     "Animations/gdl_anim_driver.gd",
     "data/animations.json",
@@ -496,7 +512,7 @@
    },
    "tests": {
     "suite": "animation",
-    "checks": 26,
+    "checks": 29,
     "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
    }
   },
@@ -538,8 +554,8 @@
    "category": "Audio",
    "version": "1.0.0",
    "status": "tested",
-   "summary": "Indexes the 183 extracted Xonotic sounds and plays them through a pool (2D and 3D).",
-   "how_it_works": "GdlAudioManager scans Audio/xonotic/weapons and Audio/xonotic/misc once, builds a name -> stream table, play(name) uses pooled AudioStreamPlayer, play_at(name, pos) uses pooled AudioStreamPlayer3D, play_ui(name) for interface sounds; unknown names are listed in missing.",
+   "summary": "Indexes the 183 extracted Xonotic sounds and plays them through a pool (2D and 3D), one-shot or looping.",
+   "how_it_works": "GdlAudioManager scans Audio/xonotic/weapons and Audio/xonotic/misc once, builds a name -> stream table; play(name, volume_db, pitch, loop) uses pooled AudioStreamPlayer, play_at(name, pos, volume_db, pitch, loop) uses pooled AudioStreamPlayer3D, play_ui(name) for interface sounds; loop=true duplicates the stream with looping enabled (OGG loop flag / WAV forward loop); unknown names are listed in missing.",
    "files": [
     "Audio/gdl_audio_manager.gd",
     "Audio/xonotic/weapons/",
@@ -561,7 +577,7 @@
    },
    "tests": {
     "suite": "audio",
-    "checks": 5,
+    "checks": 7,
     "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
    }
   },
@@ -706,7 +722,7 @@
    "category": "Materials & Textures",
    "version": "1.0.0",
    "status": "tested",
-   "summary": "57 weapon/player textures (PNG) and 6 environment materials (albedo + normal maps).",
+   "summary": "62 weapon/player textures (PNG) and 6 environment materials (albedo + normal maps).",
    "how_it_works": "Extracted from the Xonotic data repository and copied next to the GLBs so the glTF materials resolve; the environment set (floor_clang01, floor_metal02, panel_metal01c, trim_baseboard, wall_bplate06, wall_metal01) is resolved by GdlXonoticAdapter.env_texture(); the demo arena builds a StandardMaterial3D with albedo + normal + UV scaling.",
    "files": [
     "Materials & Textures/xonotic/textures/",
@@ -814,7 +830,7 @@
    "lod": "player_erebus_lod2.glb"
   },
   "textures": {
-   "count": 57,
+   "count": 62,
    "dir": "Materials & Textures/xonotic/textures"
   },
   "env_textures": {

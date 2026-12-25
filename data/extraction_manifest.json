@@ -1,0 +1,1909 @@
+{
+ "scale": 0.03125,
+ "data_repo": "https://github.com/xonotic/xonotic-data.pk3dir",
+ "models": [
+  {
+   "format": "IQM-DarkPlaces",
+   "vertices": 4228,
+   "triangles": 6892,
+   "joints": 60,
+   "frames": 740,
+   "animations": 18,
+   "meshes": 2,
+   "source": "models/player/erebus.iqm",
+   "textures_missing": [],
+   "bytes": 9857796,
+   "output": "3D Models & Assets/xonotic/models/player_erebus.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/player_erebus__erebus.iqm",
+   "sha256": "a04b8e413d4835cedfe623e0e60bcb39c11e814ef7c03074165128a0a6e78417"
+  },
+  {
+   "format": "IQM-DarkPlaces",
+   "vertices": 556,
+   "triangles": 644,
+   "joints": 60,
+   "frames": 740,
+   "animations": 18,
+   "meshes": 2,
+   "source": "models/player/erebus_lod2.iqm",
+   "textures_missing": [],
+   "bytes": 9490192,
+   "output": "3D Models & Assets/xonotic/models/player_erebus_lod2.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/player_erebus_lod2__erebus_lod2.iqm",
+   "sha256": "02387fbee8ca55b03c92196a8091ee7fb90c61d39fa519a0e0cd0881ea75c5af"
+  },
+  {
+   "format": "MD3",
+   "vertices": 1727,
+   "triangles": 2215,
+   "joints": 0,
+   "frames": 250,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_arc.md3",
+   "textures_missing": [],
+   "bytes": 10148728,
+   "output": "3D Models & Assets/xonotic/models/weapon_arc.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_arc__v_arc.md3",
+   "sha256": "e2156cb795c02a88492ec97f039e3bfb788eb2f2adee04565293ad4455e78b2c"
+  },
+  {
+   "format": "IQM-DarkPlaces",
+   "vertices": 4431,
+   "triangles": 7190,
+   "joints": 4,
+   "frames": 0,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_laser.md3",
+   "textures_missing": [],
+   "bytes": 9476908,
+   "output": "3D Models & Assets/xonotic/models/weapon_blaster.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_blaster__v_laser.md3",
+   "sha256": "98b4a2b67c849cc881356c929c4eca4d11168d9dec1e1c1394285be485581a16"
+  },
+  {
+   "format": "IQM-DarkPlaces",
+   "vertices": 4548,
+   "triangles": 6906,
+   "joints": 1,
+   "frames": 0,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_crylink.md3",
+   "textures_missing": [],
+   "bytes": 15132076,
+   "output": "3D Models & Assets/xonotic/models/weapon_crylink.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_crylink__v_crylink.md3",
+   "sha256": "e1d4e210a1ff0b4eae6cb0da5853332f7e6f6b17f72924d8bbfd9f02bcef8397"
+  },
+  {
+   "format": "MD3",
+   "vertices": 6054,
+   "triangles": 8590,
+   "joints": 0,
+   "frames": 1,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_rl.md3",
+   "textures_missing": [],
+   "bytes": 1075596,
+   "output": "3D Models & Assets/xonotic/models/weapon_devastator.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_devastator__v_rl.md3",
+   "sha256": "1f26a10d3eefd7bce4d871cf4f9ca5ca643e07b967687a22c01b2af043578543"
+  },
+  {
+   "format": "IQM-DarkPlaces",
+   "vertices": 5613,
+   "triangles": 8778,
+   "joints": 1,
+   "frames": 0,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_electro.md3",
+   "textures_missing": [],
+   "bytes": 6679272,
+   "output": "3D Models & Assets/xonotic/models/weapon_electro.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_electro__v_electro.md3",
+   "sha256": "a201573a058ec29f4b4eb6b9d5829fee54cf87849368640836ca9c21b48e94e7"
+  },
+  {
+   "format": "MD3",
+   "vertices": 3290,
+   "triangles": 4000,
+   "joints": 0,
+   "frames": 1,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_fireball.md3",
+   "textures_missing": [],
+   "bytes": 10321364,
+   "output": "3D Models & Assets/xonotic/models/weapon_fireball.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_fireball__v_fireball.md3",
+   "sha256": "e4f2125b3cd621857dc997ff77f3630e42dd60d5e69ffb4936b9432dc4a3a38d"
+  },
+  {
+   "format": "MD3",
+   "vertices": 11978,
+   "triangles": 7550,
+   "joints": 0,
+   "frames": 1,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_hagar.md3",
+   "textures_missing": [],
+   "bytes": 10399900,
+   "output": "3D Models & Assets/xonotic/models/weapon_hagar.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_hagar__v_hagar.md3",
+   "sha256": "d333e8577e4e5842d9aaeed1f793a398fa81431735dffacf368a50289bd2afca"
+  },
+  {
+   "format": "MD3",
+   "vertices": 2879,
+   "triangles": 3530,
+   "joints": 0,
+   "frames": 1,
+   "animations": 0,
+   "meshes": 6,
+   "source": "models/weapons/v_hlac.md3",
+   "textures_missing": [
+    "hlac_glass_glow",
+    "hlac_glass_norm",
+    "hlac_metal_norm",
+    "hlac_plasma_glow",
+    "hlac_plasma_norm"
+   ],
+   "bytes": 2290120,
+   "output": "3D Models & Assets/xonotic/models/weapon_hlac.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_hlac__v_hlac.md3",
+   "sha256": "2058397bacfe13044169ba3bf53f777331684d833ccef6d0a603f468b82a8244"
+  },
+  {
+   "format": "MD3",
+   "vertices": 1078,
+   "triangles": 1516,
+   "joints": 0,
+   "frames": 1,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_hookgun.md3",
+   "textures_missing": [
+    "textures/hookgun_glow"
+   ],
+   "bytes": 1959728,
+   "output": "3D Models & Assets/xonotic/models/weapon_hook.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_hook__v_hookgun.md3",
+   "sha256": "b4cf47b5fa4f84e6ba7ad8a0d55fbd61eb72f616a6ed0b46de3b39e85d01db61"
+  },
+  {
+   "format": "MD3",
+   "vertices": 1112,
+   "triangles": 1376,
+   "joints": 0,
+   "frames": 1,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_uzi.md3",
+   "textures_missing": [],
+   "bytes": 2025464,
+   "output": "3D Models & Assets/xonotic/models/weapon_machinegun.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_machinegun__v_uzi.md3",
+   "sha256": "c528c19b189ed950fb60953f70cfa9d1abae70503fb3aee8f1c29031c9353034"
+  },
+  {
+   "format": "MD3",
+   "vertices": 3393,
+   "triangles": 2774,
+   "joints": 0,
+   "frames": 1,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_minelayer.md3",
+   "textures_missing": [],
+   "bytes": 8044020,
+   "output": "3D Models & Assets/xonotic/models/weapon_minelayer.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_minelayer__v_minelayer.md3",
+   "sha256": "f2d5ccb2f915854b793e7aa9d52418033767a34e08dfbcce4d9c9841207ce941"
+  },
+  {
+   "format": "IQM-DarkPlaces",
+   "vertices": 7136,
+   "triangles": 8350,
+   "joints": 2,
+   "frames": 0,
+   "animations": 0,
+   "meshes": 2,
+   "source": "models/weapons/v_gl.md3",
+   "textures_missing": [
+    "glsight01_norm"
+   ],
+   "bytes": 8593436,
+   "output": "3D Models & Assets/xonotic/models/weapon_mortar.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_mortar__v_gl.md3",
+   "sha256": "2910967c590d4dd7b7eb8f65858ee346b833837a191e68b49f5f71ea2fac68c3"
+  },
+  {
+   "format": "MD3",
+   "vertices": 970,
+   "triangles": 1184,
+   "joints": 0,
+   "frames": 1,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_porto.md3",
+   "textures_missing": [],
+   "bytes": 487200,
+   "output": "3D Models & Assets/xonotic/models/weapon_porto.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_porto__v_porto.md3",
+   "sha256": "e11952168cc1b2a1dd40c0d221d2a4b79c3352e6472c2bafc1deab7ec2d6d1bd"
+  },
+  {
+   "format": "MD3",
+   "vertices": 5381,
+   "triangles": 3802,
+   "joints": 0,
+   "frames": 1,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_campingrifle.md3",
+   "textures_missing": [
+    "sniperrifle_norm"
+   ],
+   "bytes": 3686676,
+   "output": "3D Models & Assets/xonotic/models/weapon_rifle.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_rifle__v_campingrifle.md3",
+   "sha256": "401ebb66c60565114c2aba3ec61b4cc57a63658d2700fce23a8c17cb007c31d1"
+  },
+  {
+   "format": "MD3",
+   "vertices": 644,
+   "triangles": 802,
+   "joints": 0,
+   "frames": 1,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_seeker.md3",
+   "textures_missing": [],
+   "bytes": 980532,
+   "output": "3D Models & Assets/xonotic/models/weapon_seeker.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_seeker__v_seeker.md3",
+   "sha256": "3d4a9d6ac2427432f34a14e314125af5dce350448e366aafade20c7553f7bcb8"
+  },
+  {
+   "format": "MD3",
+   "vertices": 2230,
+   "triangles": 2411,
+   "joints": 0,
+   "frames": 1,
+   "animations": 0,
+   "meshes": 2,
+   "source": "models/weapons/v_shotgun.md3",
+   "textures_missing": [
+    "shotgun_sight_norm"
+   ],
+   "bytes": 2011328,
+   "output": "3D Models & Assets/xonotic/models/weapon_shotgun.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_shotgun__v_shotgun.md3",
+   "sha256": "16cee063e959776b1fc6c36fbe994a87d075ac6cac3d81ec2e8c21fbc508302f"
+  },
+  {
+   "format": "MD3",
+   "vertices": 5366,
+   "triangles": 6720,
+   "joints": 0,
+   "frames": 1,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_tuba.md3",
+   "textures_missing": [
+    "tuba_norm"
+   ],
+   "bytes": 324976,
+   "output": "3D Models & Assets/xonotic/models/weapon_tuba.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_tuba__v_tuba.md3",
+   "sha256": "7bf4599ed75cd31ebf14a99101e40a6dfa773aaf6592a0b705ca5e43427e05aa"
+  },
+  {
+   "format": "IQM-DarkPlaces",
+   "vertices": 4017,
+   "triangles": 2934,
+   "joints": 1,
+   "frames": 0,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_minstanex.md3",
+   "textures_missing": [],
+   "bytes": 4212620,
+   "output": "3D Models & Assets/xonotic/models/weapon_vaporizer.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_vaporizer__v_minstanex.md3",
+   "sha256": "433916adb725a23a28ec2998a21c5049cc81f0987639b1a8675fe409b7f9b9bc"
+  },
+  {
+   "format": "MD3",
+   "vertices": 3554,
+   "triangles": 4094,
+   "joints": 0,
+   "frames": 1,
+   "animations": 0,
+   "meshes": 1,
+   "source": "models/weapons/v_nex.md3",
+   "textures_missing": [],
+   "bytes": 6994264,
+   "output": "3D Models & Assets/xonotic/models/weapon_vortex.glb",
+   "original_copy": "3D Models & Assets/xonotic/original/weapon_vortex__v_nex.md3",
+   "sha256": "51fa28682ca2fc05723fb40ef0fb02a029cb48d6eae4e96e96672fb5cd475056"
+  }
+ ],
+ "textures": [
+  {
+   "path": "Materials & Textures/xonotic/textures/erebusfullbright.png",
+   "source": "textures/erebusfullbright.tga",
+   "sha256": "4d94c2b9d171f7ba3685523c083e8d0ed03dd04102f1fc2f5e661540f6d9a0f4",
+   "bytes": 3398854
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/erebusfullbright_glow.png",
+   "source": "textures/erebusfullbright_glow.tga",
+   "sha256": "086b7f8459ecc47d72b4c47b7dfa4dca3acd3aaaedbb542c3b09a7639ef35c98",
+   "bytes": 268467
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/erebusfullbright_norm.png",
+   "source": "textures/erebusfullbright_norm.tga",
+   "sha256": "a1b69e31c4d0f99e6eeaed9886b0ec607a079859349779287a5ecee7c4b81455",
+   "bytes": 3615842
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/shadowhead.png",
+   "source": "textures/shadowhead.tga",
+   "sha256": "93944b96f55239359fecb17e99c38ab99ab268d39650067dd3c6fe72aed6517a",
+   "bytes": 838881
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/shadowhead_glow.png",
+   "source": "textures/shadowhead_glow.tga",
+   "sha256": "f5d9e14fd83406c29ed4454098c92bd3afe1aea99379a0f2780a31e835dfb016",
+   "bytes": 38081
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/shadowhead_norm.png",
+   "source": "textures/shadowhead_norm.tga",
+   "sha256": "32eeb038d75cbeb9f5f67dc8c33e93f819d798b9b9d41d0ea5f5acce1a9b22c2",
+   "bytes": 806220
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/arc.png",
+   "source": "textures/arc.tga",
+   "sha256": "138b78557d516bd0b443a72b83fdd90c07d7d5daf739c97f679e7801079cefab",
+   "bytes": 6626445
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/arc_glow.png",
+   "source": "textures/arc_glow.tga",
+   "sha256": "11e75a985a3839db3e58ec5d644393460a1e899917e6f5a1c15ae08215cadc5c",
+   "bytes": 87674
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/arc_norm.png",
+   "source": "textures/arc_norm.tga",
+   "sha256": "249293542bca59e91762b761d21574ba88e2cf6527ad04eeaa1317c6400ae185",
+   "bytes": 3350777
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/laser.png",
+   "source": "models/weapons/laser.tga",
+   "sha256": "0179dd6898d39dc294a458d0b4c58bc4f188233c636609b3a195a921e7ebcf52",
+   "bytes": 3069922
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/crylink_new.png",
+   "source": "textures/crylink_new.tga",
+   "sha256": "8e7f2fd30ecdfc7d0aa453e3a45724c039b713b623700ce494b8638b8cd3ac6d",
+   "bytes": 4954826
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/rl2.png",
+   "source": "textures/rl2.tga",
+   "sha256": "d604dc49c411cbd50251a21e9e5ddfc4da0fb3d543b4ed4f19ca44c5b85abf1a",
+   "bytes": 297020
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/rl2_glow.png",
+   "source": "textures/rl2_glow.tga",
+   "sha256": "6e4392e8c333b180156483472e15302ab1ba19f691c0f3dedb17692a45d5a75a",
+   "bytes": 3695
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/rl2_norm.png",
+   "source": "textures/rl2_norm.tga",
+   "sha256": "b801cdb43c29cfac7ec3fcb322edac4b24769998a7fe81afd7dbcaf26df50a27",
+   "bytes": 476039
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/fireball.png",
+   "source": "textures/fireball.tga",
+   "sha256": "d9c9a2ab411f1e44b94c922e59770057515e49634413bd1698bb2c4a77b96c63",
+   "bytes": 4764043
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/fireball_glow.png",
+   "source": "textures/fireball_glow.tga",
+   "sha256": "aad6ed6b9f2f366e5c47af26183b1a36f7fa8fe503218510a1c0e591d5fd6b72",
+   "bytes": 68448
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/fireball_norm.png",
+   "source": "textures/fireball_norm.tga",
+   "sha256": "8efd6a670e12625c667e495616cb6df675b81d6f8f62fc9019450c2141f29eda",
+   "bytes": 5333535
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hagar.png",
+   "source": "textures/hagar.tga",
+   "sha256": "574d012f35fdd04a894a0f27ef7c13d327ba15ea7019e17dd368980409058d5a",
+   "bytes": 3287041
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hagar_glow.png",
+   "source": "textures/hagar_glow.tga",
+   "sha256": "3e1965139cc68be7220ca7b67973c5bb38f13c2ba83856dabba9ead27fffc677",
+   "bytes": 8098
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hagar_norm.png",
+   "source": "textures/hagar_norm.tga",
+   "sha256": "131f47aa3331e925c6a3a8d89fa11edc5eeeec1aa25a4631c60a1aa450a38883",
+   "bytes": 6628801
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hlac_accessory.png",
+   "source": "textures/hlac_accessory.tga",
+   "sha256": "41e571abbe78b10ccca95a5bdac8bf716590904ef0b70a618a53f5829b1254a6",
+   "bytes": 156134
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hlac_accessory_glow.png",
+   "source": "textures/hlac_accessory_glow.tga",
+   "sha256": "b01a8ef54940ed876760a2ac406bdaaef5abff7458b515aff0695fd54bf00635",
+   "bytes": 55096
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hlac_accessory_norm.png",
+   "source": "textures/hlac_accessory_norm.tga",
+   "sha256": "b54726c58f66d1f34057e2c3666cf09aa0ad64765712556045025360aea44aac",
+   "bytes": 242683
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hlac_glass.png",
+   "source": "textures/hlac_glass.tga",
+   "sha256": "e9da9f726494e6fd6ff54a411885ae766d058117a0ab457e655157bc1ae3ee93",
+   "bytes": 5484
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hlac_body.png",
+   "source": "textures/hlac_body.tga",
+   "sha256": "7718786e19517e1b589fbf0bf0f6a813fdba7f53dac00dc0ab022910f63f60db",
+   "bytes": 519749
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hlac_body_glow.png",
+   "source": "textures/hlac_body_glow.tga",
+   "sha256": "fbc75b0d07f482076db6a272017844b64ff15c73874ee712fe1ca0adeb265670",
+   "bytes": 85431
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hlac_body_norm.png",
+   "source": "textures/hlac_body_norm.tga",
+   "sha256": "48bea52464da99e893d56ce751d3703cae76302de3d541b764f0129ec6530adc",
+   "bytes": 1072066
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hlac_metal.png",
+   "source": "textures/hlac_metal.tga",
+   "sha256": "361c17622a9154a6d96a868eb5d6bf4425b1d8fd956d11b588b5db4e0ddf4a40",
+   "bytes": 5350
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hlac_metal_glow.png",
+   "source": "textures/hlac_metal_glow.tga",
+   "sha256": "d479a164988c5a1348f4458bda0b4696fcfff87ab0b7e82822a7f633d854354e",
+   "bytes": 433
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hlac_plasma.png",
+   "source": "textures/hlac_plasma.tga",
+   "sha256": "96e65ac34445e9be98e3b451524da218b3ba78c406489b060c6f77ffca8fb46e",
+   "bytes": 5777
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hookgun.png",
+   "source": "textures/hookgun.tga",
+   "sha256": "82e6aaba60c12ed65be51bb6e46252ff5c905d290365758356ab6397a512fc9c",
+   "bytes": 399592
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/hookgun_norm.png",
+   "source": "textures/hookgun_norm.tga",
+   "sha256": "3d74762c475a5128a9802b5cab36c6291e2b5e8f46093d3704bd58bb92471c48",
+   "bytes": 1505607
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/uzi.png",
+   "source": "textures/uzi.tga",
+   "sha256": "54642b0a9406fd6a7f20fbe5df52a99adcf17ce9162a7d8053f5319dc5d49eee",
+   "bytes": 756089
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/uzi_glow.png",
+   "source": "textures/uzi_glow.tga",
+   "sha256": "4444b7ceddf70b37ba20e6c72861afc6d5e01d877f25750c4aaba275807dfd24",
+   "bytes": 9732
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/uzi_norm.png",
+   "source": "textures/uzi_norm.tga",
+   "sha256": "584e90d01a6cd3778dce8c79c945c656fcee592d3ef13d2ec23d0a1a2c605f0f",
+   "bytes": 1205576
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/minelayer.png",
+   "source": "textures/minelayer.tga",
+   "sha256": "82eab9ba25f9b7cbaf71f5505345772e1e51d9dc10f57a678a8d0cede8485555",
+   "bytes": 2633365
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/grenadelauncher.png",
+   "source": "textures/grenadelauncher.tga",
+   "sha256": "c595dd3aca6176c50d4ff63b596ac877441334d8945fbd3e5007081807369763",
+   "bytes": 2693939
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/grenadelauncher_glow.png",
+   "source": "textures/grenadelauncher_glow.tga",
+   "sha256": "eec42f834b0216b166c847bdf91a34efac7eb855a22adf99790fbc99da2d7338",
+   "bytes": 16592
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/grenadelauncher_norm.png",
+   "source": "textures/grenadelauncher_norm.tga",
+   "sha256": "0728185e8551f8b971ecf2e5678bc5a67e204cac2a969bf5a2973c21b19cee1d",
+   "bytes": 5190878
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/portalgun.png",
+   "source": "textures/portalgun.tga",
+   "sha256": "4341a3e907c34641b366e1d7bdb8bb44f8446e374b76c25bb34e058d8961762c",
+   "bytes": 326119
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/portalgun_glow.png",
+   "source": "textures/portalgun_glow.tga",
+   "sha256": "8d02021d391fff34dc8b671b060ba997389a0661aa3284339fcca3aaae7e06d9",
+   "bytes": 3113
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/portalgun_norm.png",
+   "source": "textures/portalgun_norm.tga",
+   "sha256": "9f381b203a3aa1bab714957a2e5c1565499f1e39a55eb0a4c448c4f40c6395b0",
+   "bytes": 110685
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/sniperrifle.png",
+   "source": "textures/sniperrifle.tga",
+   "sha256": "d0692c0417d842c21024bf80a9defe2eda6fda8cecb51f49d0e5fa93304d45eb",
+   "bytes": 3368046
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/sniperrifle_glow.png",
+   "source": "textures/sniperrifle_glow.tga",
+   "sha256": "32ce393ab0f15b11f5b4d1c942afac219d3657a4867fce8770c3dd79aa1071ff",
+   "bytes": 98953
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/seeker.png",
+   "source": "textures/seeker.tga",
+   "sha256": "78481577ae28e74eb212bfd1b3833d0be7a8252da0c5b04848afeb457afc7343",
+   "bytes": 214115
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/seeker_glow.png",
+   "source": "textures/seeker_glow.tga",
+   "sha256": "17625668c9d202190870bba4405156ef8005661f42ff9c1a75467593d0f3b35f",
+   "bytes": 4735
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/seeker_norm.png",
+   "source": "textures/seeker_norm.tga",
+   "sha256": "927a9511d09801cd06439ba8c4a5176b22bb0e8290e72efa1fe157a3b23c7604",
+   "bytes": 729474
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/shotgun2.png",
+   "source": "textures/shotgun2.tga",
+   "sha256": "d6271ffa2aa914ff1d8d5e3ad3a1faea6ab29b0860ddc881a1291a4751fa661b",
+   "bytes": 791831
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/shotgun2_glow.png",
+   "source": "textures/shotgun2_glow.tga",
+   "sha256": "d16f165c627bdbc1cc2fe0224044a8d1fa96292eec829b46300935e9adbc1022",
+   "bytes": 27161
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/shotgun2_norm.png",
+   "source": "textures/shotgun2_norm.tga",
+   "sha256": "7dae2e1b5d11f8c1bfafded022e736b7f78ac78ea6ed4b4289152dab03fd2067",
+   "bytes": 1075412
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/shotgun_sight.png",
+   "source": "textures/shotgun_sight.tga",
+   "sha256": "4f144a75e39e7002158fac286db889367f9307d43809acd912add649536f441d",
+   "bytes": 6494
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/shotgun_sight_glow.png",
+   "source": "textures/shotgun_sight_glow.tga",
+   "sha256": "9d95c9074e9dc86e0cb3750be10faacdc8031c143ff729c763ce7490fc8db3b9",
+   "bytes": 6956
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/tuba.png",
+   "source": "textures/tuba.tga",
+   "sha256": "f2effdf534db9870669af76b619ef1dc34d7acd313e86aee9d9b12670c283e5b",
+   "bytes": 60749
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/tuba_glow.png",
+   "source": "textures/tuba_glow.tga",
+   "sha256": "367ae81433469df7c0d54aac28e5d5d072ead1cddb3d6d5da5589835a57412b2",
+   "bytes": 9999
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/nexgun.png",
+   "source": "textures/nexgun.tga",
+   "sha256": "66325e337704d50ef0acbec166373b065730ae774fc604e00db037855383c016",
+   "bytes": 4707231
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/nexgun_glow.png",
+   "source": "textures/nexgun_glow.tga",
+   "sha256": "6c2391500826b845df0c35d3430065ae4eda1ba443bd46eac3a4a89f85d2c9c8",
+   "bytes": 76316
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/nexgun_norm.png",
+   "source": "textures/nexgun_norm.tga",
+   "sha256": "d63872c3d774953bffdd1ddf0f36f0cf1ea2ecfed2ec0177ea826e7e3271e074",
+   "bytes": 2045811
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/glsight01.png",
+   "source": "textures/glsight01.tga",
+   "bytes": 73,
+   "sha256": "2e0a9a2d5f28563463f634d5b81ec2ef90d91afe472a0c6e2c6ef4082f93ec5f"
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/glsight01_glow.png",
+   "source": "textures/glsight01_glow.tga",
+   "bytes": 15479,
+   "sha256": "551c16ffb9dd730f4b51f407ff0c880cde319ad600870d404a78db93324ea442"
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/mnex.png",
+   "source": "models/weapons/mnex.tga",
+   "bytes": 1525153,
+   "sha256": "fcadaa9bc801ceb4ef1c79a5d6ad73b545509467791ebf0476bf0b3e06cae2b8"
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/mnex_glow.png",
+   "source": "models/weapons/mnex_glow.tga",
+   "bytes": 36958,
+   "sha256": "5f314bc1cb5567b4cf8a423ff8a4769a68525b2fb01badaa117dfe60a03d4786"
+  },
+  {
+   "path": "Materials & Textures/xonotic/textures/mnex_norm.png",
+   "source": "models/weapons/mnex_norm.tga",
+   "bytes": 2451854,
+   "sha256": "50d015d6085820e293de0741de93bdd12865d4e62b5950a7d422a2f6cccd9280"
+  }
+ ],
+ "sounds": [
+  {
+   "path": "Audio/xonotic/weapons/arc_fire.ogg",
+   "source": "sound/weapons/arc_fire.ogg",
+   "sha256": "864bad80a3551b8894b00919b8a36ed01cb98629225137d471c2d6065071d6dd",
+   "bytes": 98673
+  },
+  {
+   "path": "Audio/xonotic/weapons/arc_loop.ogg",
+   "source": "sound/weapons/arc_loop.ogg",
+   "sha256": "61ccee20ec169bf026dc559fe8110416c53a6dcbaf8791ede51d8065f92b501a",
+   "bytes": 68742
+  },
+  {
+   "path": "Audio/xonotic/weapons/arc_loop_overheat.ogg",
+   "source": "sound/weapons/arc_loop_overheat.ogg",
+   "sha256": "c906aec90db0aa5b5e97ecc8ab68b7344afd8f2cc1660c300b19738097f56995",
+   "bytes": 524723
+  },
+  {
+   "path": "Audio/xonotic/weapons/arc_stop.ogg",
+   "source": "sound/weapons/arc_stop.ogg",
+   "sha256": "8f08c03eba9d92e9270551116386ce7acaeadd9fc9c8e3e4557e49552bdadd44",
+   "bytes": 71041
+  },
+  {
+   "path": "Audio/xonotic/weapons/brass1.ogg",
+   "source": "sound/weapons/brass1.ogg",
+   "sha256": "9bf8326049703a68f9a2347596b31f0c64db0b2c63f1ae600d5a67f7e8aa0a7c",
+   "bytes": 9915
+  },
+  {
+   "path": "Audio/xonotic/weapons/brass2.ogg",
+   "source": "sound/weapons/brass2.ogg",
+   "sha256": "b781aeb42a83ef08ca47dbb205e72ce54cb6aa2a691edd7387e511c508b891ac",
+   "bytes": 12342
+  },
+  {
+   "path": "Audio/xonotic/weapons/brass3.ogg",
+   "source": "sound/weapons/brass3.ogg",
+   "sha256": "752f744d4e2db1aed6dfe0d19adac76ca468baea308216bc8feb3dfd5a47a9f0",
+   "bytes": 12783
+  },
+  {
+   "path": "Audio/xonotic/weapons/campingrifle_fire.ogg",
+   "source": "sound/weapons/campingrifle_fire.ogg",
+   "sha256": "f91110b870ad27c77a82db937120bbbb3d754c529935fe8a726eac22f1f0e8f6",
+   "bytes": 38712
+  },
+  {
+   "path": "Audio/xonotic/weapons/campingrifle_fire2.ogg",
+   "source": "sound/weapons/campingrifle_fire2.ogg",
+   "sha256": "445585994962cc15b0d31d622ac72ee70cc0b72f13bbe2f38be24ffdc84b8994",
+   "bytes": 37179
+  },
+  {
+   "path": "Audio/xonotic/weapons/casings1.ogg",
+   "source": "sound/weapons/casings1.ogg",
+   "sha256": "494c159942b40c2e4ceef86393f77d2544553555b0268c107fd1d47a3f38a44e",
+   "bytes": 11253
+  },
+  {
+   "path": "Audio/xonotic/weapons/casings2.ogg",
+   "source": "sound/weapons/casings2.ogg",
+   "sha256": "b6161a7b42e04635a921e70eb238ba87ae7c339da7483b80ae8fa06aafa6bb07",
+   "bytes": 12591
+  },
+  {
+   "path": "Audio/xonotic/weapons/casings3.ogg",
+   "source": "sound/weapons/casings3.ogg",
+   "sha256": "fb3a1dfa5b2680a7660aa8b4c8476161eacf8d8ed3805173448464edfc4a70bc",
+   "bytes": 11339
+  },
+  {
+   "path": "Audio/xonotic/weapons/crylink_fire.ogg",
+   "source": "sound/weapons/crylink_fire.ogg",
+   "sha256": "2a876042db55cfdf4d29614b5d35c97db26c4a518f8aaa4e04ae117ff7de607a",
+   "bytes": 35894
+  },
+  {
+   "path": "Audio/xonotic/weapons/crylink_fire2.ogg",
+   "source": "sound/weapons/crylink_fire2.ogg",
+   "sha256": "1c9516e297e4cb4c157f9cf20750b36bd6924e24d37c95f4847941bb34324d5d",
+   "bytes": 28717
+  },
+  {
+   "path": "Audio/xonotic/weapons/crylink_impact.ogg",
+   "source": "sound/weapons/crylink_impact.ogg",
+   "sha256": "7cd162f61cc33210857e0d862c2b48b4428b4f495ad03a3baa30cb7bd3682c6a",
+   "bytes": 9941
+  },
+  {
+   "path": "Audio/xonotic/weapons/crylink_impact2.ogg",
+   "source": "sound/weapons/crylink_impact2.ogg",
+   "sha256": "47288ca079544c718065f819885d8af1be20d0c9cee06101694f2134d278f202",
+   "bytes": 13453
+  },
+  {
+   "path": "Audio/xonotic/weapons/crylink_linkjoin.ogg",
+   "source": "sound/weapons/crylink_linkjoin.ogg",
+   "sha256": "939917eaf46295988aec160b3a07d510ef7927029303a4e0d5f5a786778a3833",
+   "bytes": 9117
+  },
+  {
+   "path": "Audio/xonotic/weapons/dryfire.wav",
+   "source": "sound/weapons/dryfire.wav",
+   "sha256": "0e30adde0d9486fef47b6602b842df0afa8501e75fa4274f4a8fc7fdd3107cf3",
+   "bytes": 33550
+  },
+  {
+   "path": "Audio/xonotic/weapons/electro_bounce.ogg",
+   "source": "sound/weapons/electro_bounce.ogg",
+   "sha256": "756706a10abaeae673a3a3c3d5d23981dcb276046ee4383ef3d8191bf2a7fbb1",
+   "bytes": 10292
+  },
+  {
+   "path": "Audio/xonotic/weapons/electro_fire.ogg",
+   "source": "sound/weapons/electro_fire.ogg",
+   "sha256": "789975cbc5d2c6d4f014e833757f0784c952e23ce5c9c612284fd425e03fa769",
+   "bytes": 39058
+  },
+  {
+   "path": "Audio/xonotic/weapons/electro_fire2.ogg",
+   "source": "sound/weapons/electro_fire2.ogg",
+   "sha256": "73b2f85251777d0d3965ccb394f45a917e7f8735cd5c28fc86cf0aace1488888",
+   "bytes": 26643
+  },
+  {
+   "path": "Audio/xonotic/weapons/electro_fly.ogg",
+   "source": "sound/weapons/electro_fly.ogg",
+   "sha256": "b2df810db6a95ef6d508eb454bb2d803e0808d55e2f098f6e19d4d389d784784",
+   "bytes": 63298
+  },
+  {
+   "path": "Audio/xonotic/weapons/electro_impact.ogg",
+   "source": "sound/weapons/electro_impact.ogg",
+   "sha256": "937bf0a9fef268d11e897a0d771c26dbb24da2ea3e4199ce96fd745ce72f4740",
+   "bytes": 11064
+  },
+  {
+   "path": "Audio/xonotic/weapons/electro_impact_combo.ogg",
+   "source": "sound/weapons/electro_impact_combo.ogg",
+   "sha256": "6b5c9c38df87a843f5116ae3933355090d696bc06bb2d80d1e612321de4477c6",
+   "bytes": 45267
+  },
+  {
+   "path": "Audio/xonotic/weapons/fireball_fire.ogg",
+   "source": "sound/weapons/fireball_fire.ogg",
+   "sha256": "13175cf1708eb2dbc6178e87c25adc8dba7a978e36a4d7a7c19f7dca70866991",
+   "bytes": 52645
+  },
+  {
+   "path": "Audio/xonotic/weapons/fireball_fire2.ogg",
+   "source": "sound/weapons/fireball_fire2.ogg",
+   "sha256": "56ac1f9b2420ea29e39189b25dcf6ec74209cccccc96687569cd9a1bb58327cb",
+   "bytes": 59531
+  },
+  {
+   "path": "Audio/xonotic/weapons/fireball_fly.ogg",
+   "source": "sound/weapons/fireball_fly.ogg",
+   "sha256": "0d108d12d925ee291cee8a698b83de7e5c82b751d07a9a982e4fa1f48812d47f",
+   "bytes": 79768
+  },
+  {
+   "path": "Audio/xonotic/weapons/fireball_fly2.ogg",
+   "source": "sound/weapons/fireball_fly2.ogg",
+   "sha256": "8f1bde76bc737653395eb016c4ff197c71c5648eb055e2afeb0b8fd063af7c25",
+   "bytes": 87145
+  },
+  {
+   "path": "Audio/xonotic/weapons/fireball_impact2.ogg",
+   "source": "sound/weapons/fireball_impact2.ogg",
+   "sha256": "40a3d2470082a8a0f781fdd3a59a5683db1dcc6db44fd5efd425224cdad3678e",
+   "bytes": 75712
+  },
+  {
+   "path": "Audio/xonotic/weapons/fireball_prefire2.ogg",
+   "source": "sound/weapons/fireball_prefire2.ogg",
+   "sha256": "f1fc257f6fe18b3f0bdd2298fd999a6a70d74aab2f8d43a83c33e03a5247139c",
+   "bytes": 28895
+  },
+  {
+   "path": "Audio/xonotic/weapons/flac_fire.ogg",
+   "source": "sound/weapons/flac_fire.ogg",
+   "sha256": "d36a67a5ee424adb8ceb4de309dd4ef80ce935002bc1b69c88ae72a1e9c6fad3",
+   "bytes": 12035
+  },
+  {
+   "path": "Audio/xonotic/weapons/flacexp1.ogg",
+   "source": "sound/weapons/flacexp1.ogg",
+   "sha256": "1d8dcee1d7a0dcce1b541c7b43b891409c58d6ad94e0f2ed247ff93802e0c549",
+   "bytes": 18692
+  },
+  {
+   "path": "Audio/xonotic/weapons/flacexp2.ogg",
+   "source": "sound/weapons/flacexp2.ogg",
+   "sha256": "bb799490b414a5f82275d2ddfb2d4d207f566023de21d57b81820bd6e312e619",
+   "bytes": 15898
+  },
+  {
+   "path": "Audio/xonotic/weapons/flacexp3.ogg",
+   "source": "sound/weapons/flacexp3.ogg",
+   "sha256": "68ce929f4362253eab53c8e1dfd3a48ab0949da449efa36b86948f09ae98ad4b",
+   "bytes": 19023
+  },
+  {
+   "path": "Audio/xonotic/weapons/gauntlet_fire.ogg",
+   "source": "sound/weapons/gauntlet_fire.ogg",
+   "sha256": "99ef497ea35b4576802c46fa1157683732d751bb750aab01abe4ba295cdf813d",
+   "bytes": 28251
+  },
+  {
+   "path": "Audio/xonotic/weapons/gauntletbeam_fly.ogg",
+   "source": "sound/weapons/gauntletbeam_fly.ogg",
+   "sha256": "8576ea62e9289f4af76dcac1651a826395ad7e2fff4f0d18105d8d3c9baf9170",
+   "bytes": 172246
+  },
+  {
+   "path": "Audio/xonotic/weapons/grenade_bounce1.ogg",
+   "source": "sound/weapons/grenade_bounce1.ogg",
+   "sha256": "ef75549471e29db4a019858b942c5152620c13d70b3071f476b64bf4eddb4d85",
+   "bytes": 9003
+  },
+  {
+   "path": "Audio/xonotic/weapons/grenade_bounce2.ogg",
+   "source": "sound/weapons/grenade_bounce2.ogg",
+   "sha256": "32a23de9c2eab5778701ae71719e1dff5a018c5ec71d0e23ecb8fc349e96bcfc",
+   "bytes": 9146
+  },
+  {
+   "path": "Audio/xonotic/weapons/grenade_bounce3.ogg",
+   "source": "sound/weapons/grenade_bounce3.ogg",
+   "sha256": "5b0b7d132f704d3a015b9c4a933caa5e79d0f50e228beab5e05f64ff9a626bd0",
+   "bytes": 8478
+  },
+  {
+   "path": "Audio/xonotic/weapons/grenade_bounce4.ogg",
+   "source": "sound/weapons/grenade_bounce4.ogg",
+   "sha256": "143a348b1736d33ea1f469429d956ca59abd8c8078bee6b980dad78f245ccaaa",
+   "bytes": 9032
+  },
+  {
+   "path": "Audio/xonotic/weapons/grenade_bounce5.ogg",
+   "source": "sound/weapons/grenade_bounce5.ogg",
+   "sha256": "5a4b6a54d1225cbeb9a3a43c437c11ae1f5ab672d44326ea174e2015042db534",
+   "bytes": 9085
+  },
+  {
+   "path": "Audio/xonotic/weapons/grenade_bounce6.ogg",
+   "source": "sound/weapons/grenade_bounce6.ogg",
+   "sha256": "468a37543acc9c95096d5ea517b6cf9c9f09c24c9cedeea6e50e87eeb6988074",
+   "bytes": 8600
+  },
+  {
+   "path": "Audio/xonotic/weapons/grenade_fire.ogg",
+   "source": "sound/weapons/grenade_fire.ogg",
+   "sha256": "5fd3e24f3f200f24cc85705bf164106dbc19d0cb56ac902f30b6f8adc0d5bc14",
+   "bytes": 35250
+  },
+  {
+   "path": "Audio/xonotic/weapons/grenade_impact.ogg",
+   "source": "sound/weapons/grenade_impact.ogg",
+   "sha256": "e6d00148279569c0bf003045567b71d792b90222347d7786f247b9d2da038fb8",
+   "bytes": 69958
+  },
+  {
+   "path": "Audio/xonotic/weapons/grenade_stick.wav",
+   "source": "sound/weapons/grenade_stick.wav",
+   "sha256": "7d546569d5c92e2609e8a7784053ccb516aa3394e5f9d49caf9c2a4d28a36f56",
+   "bytes": 52458
+  },
+  {
+   "path": "Audio/xonotic/weapons/hagar_beep.ogg",
+   "source": "sound/weapons/hagar_beep.ogg",
+   "sha256": "44f9fcf6fedb920d2316586ff6fd74ce05cd353256ee63c6ba86fe87bb95330b",
+   "bytes": 5500
+  },
+  {
+   "path": "Audio/xonotic/weapons/hagar_fire.ogg",
+   "source": "sound/weapons/hagar_fire.ogg",
+   "sha256": "5bac08a7a53c8985e0f1022eea8e4a7c730ae07551f5587ac60ccbfe41af285f",
+   "bytes": 26917
+  },
+  {
+   "path": "Audio/xonotic/weapons/hagar_load.ogg",
+   "source": "sound/weapons/hagar_load.ogg",
+   "sha256": "e157ca0eddbe3c4443419686a5287a1e903eef00069874b35d5ee0d93dbb6c72",
+   "bytes": 13436
+  },
+  {
+   "path": "Audio/xonotic/weapons/hagexp1.ogg",
+   "source": "sound/weapons/hagexp1.ogg",
+   "sha256": "62987b614fe6955168ab0cf4bfb8ee8ac8e6c43c75d210d539279e1d31eb05db",
+   "bytes": 50627
+  },
+  {
+   "path": "Audio/xonotic/weapons/hagexp2.ogg",
+   "source": "sound/weapons/hagexp2.ogg",
+   "sha256": "d5187924d047931e5aad8f2aaa1653f5dbad37d6a924e0f6534ccf4e2751c5f8",
+   "bytes": 47667
+  },
+  {
+   "path": "Audio/xonotic/weapons/hagexp3.ogg",
+   "source": "sound/weapons/hagexp3.ogg",
+   "sha256": "86252687856a671b92d05166c338bbda5f6d1e7a2dff0786227a758a8c81ceaf",
+   "bytes": 55262
+  },
+  {
+   "path": "Audio/xonotic/weapons/hook_fire.ogg",
+   "source": "sound/weapons/hook_fire.ogg",
+   "sha256": "f80bace2a9d89d4de91c52eb47f990df5626ba232645fe41cc7d9acb046b05eb",
+   "bytes": 13928
+  },
+  {
+   "path": "Audio/xonotic/weapons/hook_impact.ogg",
+   "source": "sound/weapons/hook_impact.ogg",
+   "sha256": "0b0c973227229dd81b8b8dd493a8fc58f83bae31290412a7ce4a4038689d7161",
+   "bytes": 18911
+  },
+  {
+   "path": "Audio/xonotic/weapons/hookbomb_fire.ogg",
+   "source": "sound/weapons/hookbomb_fire.ogg",
+   "sha256": "b1cecbb0279e2c5ea86e352825f11a5b004111cf44295b37fe32c89aae213112",
+   "bytes": 46803
+  },
+  {
+   "path": "Audio/xonotic/weapons/hookbomb_impact.ogg",
+   "source": "sound/weapons/hookbomb_impact.ogg",
+   "sha256": "249e516bc5275a1948158f8ce19c9b13a645149cac67f65f5a319c82fa31541c",
+   "bytes": 34634
+  },
+  {
+   "path": "Audio/xonotic/weapons/lasergun_fire.ogg",
+   "source": "sound/weapons/lasergun_fire.ogg",
+   "sha256": "40b1fd77ba78402da369eba836ef30d645c22fe4e466368412dcd29980daf3bd",
+   "bytes": 25973
+  },
+  {
+   "path": "Audio/xonotic/weapons/laserimpact.ogg",
+   "source": "sound/weapons/laserimpact.ogg",
+   "sha256": "b48ecc1c532253bf95d5cb392bac1ccf915be9230337dde7b8e9e31066f67f5d",
+   "bytes": 9111
+  },
+  {
+   "path": "Audio/xonotic/weapons/lgbeam_fire.ogg",
+   "source": "sound/weapons/lgbeam_fire.ogg",
+   "sha256": "1e57fbd526a2acb37cce7cd2fe275a3c1a6ed4fd2915a002be264a1937bb28a5",
+   "bytes": 100811
+  },
+  {
+   "path": "Audio/xonotic/weapons/lgbeam_fly.ogg",
+   "source": "sound/weapons/lgbeam_fly.ogg",
+   "sha256": "46d6fca17309d013603bf3a9c8869ca9dbd329c8ca8ad46e728d6cc3238b7fe2",
+   "bytes": 76876
+  },
+  {
+   "path": "Audio/xonotic/weapons/mine_det.ogg",
+   "source": "sound/weapons/mine_det.ogg",
+   "sha256": "e5e0790e79abccbac735983ced927472cb3a13467b40b8b6cb41bd0fc0a6739e",
+   "bytes": 10447
+  },
+  {
+   "path": "Audio/xonotic/weapons/mine_exp.ogg",
+   "source": "sound/weapons/mine_exp.ogg",
+   "sha256": "3d50b2cdc77f0412cac676e361969f2d83dcf62df379fc29e269146a94df464f",
+   "bytes": 18564
+  },
+  {
+   "path": "Audio/xonotic/weapons/mine_fire.ogg",
+   "source": "sound/weapons/mine_fire.ogg",
+   "sha256": "ebfe14056fb19725faff49141800a4ef6c3ff683a4f094b0a1f9f3ce041cd81f",
+   "bytes": 14547
+  },
+  {
+   "path": "Audio/xonotic/weapons/mine_stick.wav",
+   "source": "sound/weapons/mine_stick.wav",
+   "sha256": "a70b50ff6e0981505b54557d9f09b43f8565564c4bacbf43ac5d4317465e69b6",
+   "bytes": 52458
+  },
+  {
+   "path": "Audio/xonotic/weapons/mine_trigger.wav",
+   "source": "sound/weapons/mine_trigger.wav",
+   "sha256": "f2db3eb9d54a823d4a4cda0ac0f8532a51fed76df878b0eecfbc866294ec7963",
+   "bytes": 32732
+  },
+  {
+   "path": "Audio/xonotic/weapons/minstanexfire.ogg",
+   "source": "sound/weapons/minstanexfire.ogg",
+   "sha256": "ed216c8882bf9e2d310123658a9b1406befc60beb3c49ab5d677acaa813a4f14",
+   "bytes": 46636
+  },
+  {
+   "path": "Audio/xonotic/weapons/missile_fly.ogg",
+   "source": "sound/weapons/missile_fly.ogg",
+   "sha256": "c4601e424ec91211f6bf0d26d89e5279febf4d751c7abb9b54d95654e0c060c8",
+   "bytes": 43759
+  },
+  {
+   "path": "Audio/xonotic/weapons/nexcharge.ogg",
+   "source": "sound/weapons/nexcharge.ogg",
+   "sha256": "1c2c8702a0d2ee7e9d6440917f3d7a6dc2f9300ff86b668e9c35f59a83344d0a",
+   "bytes": 43024
+  },
+  {
+   "path": "Audio/xonotic/weapons/nexfire.ogg",
+   "source": "sound/weapons/nexfire.ogg",
+   "sha256": "3cc3571094a2cfe8d7b8e34228fbe724e9d1d8556232a936cb4bd4bfb533db75",
+   "bytes": 33381
+  },
+  {
+   "path": "Audio/xonotic/weapons/neximpact.ogg",
+   "source": "sound/weapons/neximpact.ogg",
+   "sha256": "7a565d28398803e3f5f0ff3488d87a42bb2c1a2a9717969b82309508562c6c89",
+   "bytes": 31706
+  },
+  {
+   "path": "Audio/xonotic/weapons/nexwhoosh1.ogg",
+   "source": "sound/weapons/nexwhoosh1.ogg",
+   "sha256": "95966e8b0e94992603dbce3f81b1d9e6bee9cddef158990a6f8e3dba7193740e",
+   "bytes": 39564
+  },
+  {
+   "path": "Audio/xonotic/weapons/nexwhoosh2.ogg",
+   "source": "sound/weapons/nexwhoosh2.ogg",
+   "sha256": "8325814e9fa834aa140f81ebb55ea33080d320629704828689cea969c4b44aa4",
+   "bytes": 37513
+  },
+  {
+   "path": "Audio/xonotic/weapons/nexwhoosh3.ogg",
+   "source": "sound/weapons/nexwhoosh3.ogg",
+   "sha256": "5a9cfba25c035be8389700bc5af4bce23b1b066fc9c88d8157a145d5cfd457e4",
+   "bytes": 43476
+  },
+  {
+   "path": "Audio/xonotic/weapons/reload.ogg",
+   "source": "sound/weapons/reload.ogg",
+   "sha256": "5efa1b5c17d64a0259fdc2f1013496a9a4d60b2f8071f3c6399d9a49d41ac9c4",
+   "bytes": 39218
+  },
+  {
+   "path": "Audio/xonotic/weapons/ric1.ogg",
+   "source": "sound/weapons/ric1.ogg",
+   "sha256": "49c50a2a94c99a5bd7642e6f972bc50ba2a78b3e09d528d9444c64f492c0218d",
+   "bytes": 27436
+  },
+  {
+   "path": "Audio/xonotic/weapons/ric2.ogg",
+   "source": "sound/weapons/ric2.ogg",
+   "sha256": "fbc3c1a0dfc1e3df04378e722a0ea35b1622e3d2653dae95f49f7804a523dae2",
+   "bytes": 23690
+  },
+  {
+   "path": "Audio/xonotic/weapons/ric3.ogg",
+   "source": "sound/weapons/ric3.ogg",
+   "sha256": "8e0a32a47ecd3af04584d697484804e949a8d89b256f5029e92062544ca0f0a2",
+   "bytes": 16306
+  },
+  {
+   "path": "Audio/xonotic/weapons/rocket_det.ogg",
+   "source": "sound/weapons/rocket_det.ogg",
+   "sha256": "e5e0790e79abccbac735983ced927472cb3a13467b40b8b6cb41bd0fc0a6739e",
+   "bytes": 10447
+  },
+  {
+   "path": "Audio/xonotic/weapons/rocket_fire.ogg",
+   "source": "sound/weapons/rocket_fire.ogg",
+   "sha256": "7094245df730b07267ace696cf2a69a246d2ee123714647d913c419648eddd3d",
+   "bytes": 49200
+  },
+  {
+   "path": "Audio/xonotic/weapons/rocket_fly.ogg",
+   "source": "sound/weapons/rocket_fly.ogg",
+   "sha256": "c0b74334adc04401f97c962d928e9681c6f951346cb91940aeaff4a370245a27",
+   "bytes": 29066
+  },
+  {
+   "path": "Audio/xonotic/weapons/rocket_impact.ogg",
+   "source": "sound/weapons/rocket_impact.ogg",
+   "sha256": "78a7d16468e0fd8c48175018bb41940fb6b7a36a3d8906cd4d418cc0f6ed0d74",
+   "bytes": 32751
+  },
+  {
+   "path": "Audio/xonotic/weapons/rocket_mode.ogg",
+   "source": "sound/weapons/rocket_mode.ogg",
+   "sha256": "efa96f7bb1d22ba3ae3529377017a0c130b697839a67dd0aa00c0b65b2cb707d",
+   "bytes": 12964
+  },
+  {
+   "path": "Audio/xonotic/weapons/seeker_fire.ogg",
+   "source": "sound/weapons/seeker_fire.ogg",
+   "sha256": "409c802e8e0764711d3789c6e3497240022bb6c8e854c237d3c55d819825b7d3",
+   "bytes": 12223
+  },
+  {
+   "path": "Audio/xonotic/weapons/seekerexp1.ogg",
+   "source": "sound/weapons/seekerexp1.ogg",
+   "sha256": "1d8dcee1d7a0dcce1b541c7b43b891409c58d6ad94e0f2ed247ff93802e0c549",
+   "bytes": 18692
+  },
+  {
+   "path": "Audio/xonotic/weapons/seekerexp2.ogg",
+   "source": "sound/weapons/seekerexp2.ogg",
+   "sha256": "bb799490b414a5f82275d2ddfb2d4d207f566023de21d57b81820bd6e312e619",
+   "bytes": 15898
+  },
+  {
+   "path": "Audio/xonotic/weapons/seekerexp3.ogg",
+   "source": "sound/weapons/seekerexp3.ogg",
+   "sha256": "68ce929f4362253eab53c8e1dfd3a48ab0949da449efa36b86948f09ae98ad4b",
+   "bytes": 19023
+  },
+  {
+   "path": "Audio/xonotic/weapons/shotgun_fire.ogg",
+   "source": "sound/weapons/shotgun_fire.ogg",
+   "sha256": "3a3ad9f5e8942143b82767555663e0cdafdd67759d8079557bd074af17ca711e",
+   "bytes": 38824
+  },
+  {
+   "path": "Audio/xonotic/weapons/shotgun_melee.ogg",
+   "source": "sound/weapons/shotgun_melee.ogg",
+   "sha256": "3707369dfe9f41c13233b6a3520eae317e577f24fbe5f74ae2028c3d7c6c8410",
+   "bytes": 18293
+  },
+  {
+   "path": "Audio/xonotic/weapons/strength_fire.ogg",
+   "source": "sound/weapons/strength_fire.ogg",
+   "sha256": "ab7c9ae8cf09e4dea4d164cc1842b8ab72b494e32fb8adf2227e28221ff6801f",
+   "bytes": 37131
+  },
+  {
+   "path": "Audio/xonotic/weapons/tag_fire.ogg",
+   "source": "sound/weapons/tag_fire.ogg",
+   "sha256": "d36a67a5ee424adb8ceb4de309dd4ef80ce935002bc1b69c88ae72a1e9c6fad3",
+   "bytes": 12035
+  },
+  {
+   "path": "Audio/xonotic/weapons/tag_impact.ogg",
+   "source": "sound/weapons/tag_impact.ogg",
+   "sha256": "b48ecc1c532253bf95d5cb392bac1ccf915be9230337dde7b8e9e31066f67f5d",
+   "bytes": 9111
+  },
+  {
+   "path": "Audio/xonotic/weapons/tag_rocket_fly.ogg",
+   "source": "sound/weapons/tag_rocket_fly.ogg",
+   "sha256": "5407c0ed89a8e8473b2b316367c7bbd2796973af2e803186fa96575c05388b0f",
+   "bytes": 23685
+  },
+  {
+   "path": "Audio/xonotic/weapons/tagexp1.ogg",
+   "source": "sound/weapons/tagexp1.ogg",
+   "sha256": "1034a37e1a58b853743824bb9f144eaa0e4e8e5fa972df3e14a10645da015aa9",
+   "bytes": 18644
+  },
+  {
+   "path": "Audio/xonotic/weapons/tagexp2.ogg",
+   "source": "sound/weapons/tagexp2.ogg",
+   "sha256": "2e759ff3de401c1915727db1d5689c10f8a92316fa8519b5a722a0044c10b514",
+   "bytes": 16737
+  },
+  {
+   "path": "Audio/xonotic/weapons/tagexp3.ogg",
+   "source": "sound/weapons/tagexp3.ogg",
+   "sha256": "ef0fcb28482390f25cfb3bacac3dff845c0af6edadfa4de204cc82a0cdd8c849",
+   "bytes": 19695
+  },
+  {
+   "path": "Audio/xonotic/weapons/tink1.ogg",
+   "source": "sound/weapons/tink1.ogg",
+   "sha256": "e7a991bcbcb023412e35bfb6cbb23fa9bd9dec4fa3fd36f67c29421f5027b112",
+   "bytes": 3690
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba1_loopnote-12.ogg",
+   "source": "sound/weapons/tuba1_loopnote-12.ogg",
+   "sha256": "30d5777dd6a3e3e18b8023177e3811973b2a13307edfe21a87caf7846777bfd4",
+   "bytes": 38212
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba1_loopnote-18.ogg",
+   "source": "sound/weapons/tuba1_loopnote-18.ogg",
+   "sha256": "e2b78c05f4eb3fd4361dd4b7ad43e24d2c9ef7b06ef313b82eeb44990cee96c4",
+   "bytes": 36955
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba1_loopnote-6.ogg",
+   "source": "sound/weapons/tuba1_loopnote-6.ogg",
+   "sha256": "1bebca5f9129ad25dd5e87b9e53ccd42f035fed8146b9925a1bba6149d36c7c3",
+   "bytes": 40080
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba1_loopnote0.ogg",
+   "source": "sound/weapons/tuba1_loopnote0.ogg",
+   "sha256": "ad9d9876f2ff354ef5d38060f8640a49140c9e1c63ca18d96b39b92e1c52e00c",
+   "bytes": 44078
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba1_loopnote12.ogg",
+   "source": "sound/weapons/tuba1_loopnote12.ogg",
+   "sha256": "1729360ec220fe1e1848a903a034ea6c139267345c7a4c458a29119512abe0aa",
+   "bytes": 41105
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba1_loopnote18.ogg",
+   "source": "sound/weapons/tuba1_loopnote18.ogg",
+   "sha256": "f88be1362b3e6ef693c980894b6cc544f2e96528bd6950e7ded55d0743531c17",
+   "bytes": 44201
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba1_loopnote24.ogg",
+   "source": "sound/weapons/tuba1_loopnote24.ogg",
+   "sha256": "4547374c0e814f60b10b1f3f3edd4de78c17f1162685bd7a8c4ede646630f1fc",
+   "bytes": 41654
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba1_loopnote6.ogg",
+   "source": "sound/weapons/tuba1_loopnote6.ogg",
+   "sha256": "9afb046b1034e1bb5be0830df225c1eb2ccfa3d51cc9aac9d92322e0fc39f421",
+   "bytes": 43797
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba2_loopnote-12.ogg",
+   "source": "sound/weapons/tuba2_loopnote-12.ogg",
+   "sha256": "e89c3409dd42079679de290718f17a1fffbc6e02adeabfd219c04ef984ab159c",
+   "bytes": 64471
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba2_loopnote-18.ogg",
+   "source": "sound/weapons/tuba2_loopnote-18.ogg",
+   "sha256": "55febaeee594fb7bfdc9ca6a08bf1dd957423c334eafc3809ed3d259f555fb90",
+   "bytes": 59674
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba2_loopnote-6.ogg",
+   "source": "sound/weapons/tuba2_loopnote-6.ogg",
+   "sha256": "9e527a7d504ca7c51f5e1f23122a6dcaf8bed66cfd3cce94d9eb7a2534f4f074",
+   "bytes": 68848
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba2_loopnote0.ogg",
+   "source": "sound/weapons/tuba2_loopnote0.ogg",
+   "sha256": "dd2fb91b9c979e23c6ab68131135c715e3e66ae5dbf3a15290079852d438eb92",
+   "bytes": 71361
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba2_loopnote12.ogg",
+   "source": "sound/weapons/tuba2_loopnote12.ogg",
+   "sha256": "c1656e5a6b328eb2d0d8b7a25bfc0491d686d8e9015ece4a755c659b6a18eda4",
+   "bytes": 75063
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba2_loopnote18.ogg",
+   "source": "sound/weapons/tuba2_loopnote18.ogg",
+   "sha256": "d467464956cb5cf3532de22b63f6c1cce2e0782b37c070d874ce871b59cec5bb",
+   "bytes": 48573
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba2_loopnote24.ogg",
+   "source": "sound/weapons/tuba2_loopnote24.ogg",
+   "sha256": "798529d00fc7c53493ec710432129feb1b927f89fd50fb184022953631809f8f",
+   "bytes": 51003
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba2_loopnote6.ogg",
+   "source": "sound/weapons/tuba2_loopnote6.ogg",
+   "sha256": "ba255a702c201b08bcf9fa807d4f54e621463021719374183687e27c566f35ef",
+   "bytes": 73382
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba_loopnote-12.ogg",
+   "source": "sound/weapons/tuba_loopnote-12.ogg",
+   "sha256": "265beb257854a74974b056d448dc3913ef54c95ce870b18c7095160d41b54532",
+   "bytes": 44222
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba_loopnote-18.ogg",
+   "source": "sound/weapons/tuba_loopnote-18.ogg",
+   "sha256": "0a023b9952e759386531784064b19f2df3588ef619d7b08b4203858820953385",
+   "bytes": 43079
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba_loopnote-6.ogg",
+   "source": "sound/weapons/tuba_loopnote-6.ogg",
+   "sha256": "f101ff55188beeea19dbdda37b3e6a7fc9e7060cacb6a385f21efde8960247a8",
+   "bytes": 34574
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba_loopnote0.ogg",
+   "source": "sound/weapons/tuba_loopnote0.ogg",
+   "sha256": "ce914dcd307494c3cc7531f503cc09afce0883a195d761265dd6df6881252aee",
+   "bytes": 33404
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba_loopnote12.ogg",
+   "source": "sound/weapons/tuba_loopnote12.ogg",
+   "sha256": "a22af3a79b9dba2cf429569cd3e7d23d8ce9c90ed722d553a57e95197cf1c1ca",
+   "bytes": 31757
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba_loopnote18.ogg",
+   "source": "sound/weapons/tuba_loopnote18.ogg",
+   "sha256": "d468d680bf030523169e6f5b8760d0a5c0c9f1d3042b623563998caa6fbd10c2",
+   "bytes": 33963
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba_loopnote24.ogg",
+   "source": "sound/weapons/tuba_loopnote24.ogg",
+   "sha256": "b7a37c04864d6bf32b934e42b91649346fee28ca6dae7782fad8cfbc1129e9d0",
+   "bytes": 35119
+  },
+  {
+   "path": "Audio/xonotic/weapons/tuba_loopnote6.ogg",
+   "source": "sound/weapons/tuba_loopnote6.ogg",
+   "sha256": "8e16ff7dd21c0fdac606ccb560e1cde14d21a46896273d5bfc40c892c4613178",
+   "bytes": 32870
+  },
+  {
+   "path": "Audio/xonotic/weapons/unavailable.ogg",
+   "source": "sound/weapons/unavailable.ogg",
+   "sha256": "a9862421ac4f496f694c31781cee48a1f09fb124e70717c5b020e7922f7b790f",
+   "bytes": 11042
+  },
+  {
+   "path": "Audio/xonotic/weapons/uzi_fire.ogg",
+   "source": "sound/weapons/uzi_fire.ogg",
+   "sha256": "fcdd1671696584803dd60af804170ffae10ec3608a1a5b9e20ed53930e98d4a4",
+   "bytes": 22295
+  },
+  {
+   "path": "Audio/xonotic/weapons/weapon_switch.ogg",
+   "source": "sound/weapons/weapon_switch.ogg",
+   "sha256": "dfa218617709eb271d942811561fecb80d35aa7cae7af618c17dc6e1abaf9cda",
+   "bytes": 18088
+  },
+  {
+   "path": "Audio/xonotic/weapons/weaponpickup.ogg",
+   "source": "sound/weapons/weaponpickup.ogg",
+   "sha256": "9557f624193332fdb5787c8cbbaac00edbd9d4c6bdf5b87b3d157e3f617d8ab7",
+   "bytes": 18545
+  },
+  {
+   "path": "Audio/xonotic/weapons/weaponpickup_new_toys.ogg",
+   "source": "sound/weapons/weaponpickup_new_toys.ogg",
+   "sha256": "2fd78a393dead5f176bc5695866efe5f118bbf3d8877bfbe053221a39a342607",
+   "bytes": 24787
+  },
+  {
+   "path": "Audio/xonotic/misc/armor1.ogg",
+   "source": "sound/misc/armor1.ogg",
+   "sha256": "cbb33357bb38c4cf65ad95f93a507a54fb0c03b0309d609da47321de039a9e38",
+   "bytes": 10156
+  },
+  {
+   "path": "Audio/xonotic/misc/armor10.ogg",
+   "source": "sound/misc/armor10.ogg",
+   "sha256": "1e8b94b6b7ce8b3dbfe962031c394ebaf01d457e24800f5d7156408258316a08",
+   "bytes": 14181
+  },
+  {
+   "path": "Audio/xonotic/misc/armor17_5.ogg",
+   "source": "sound/misc/armor17_5.ogg",
+   "sha256": "486c42fc26e3b0332b6903feca02603e461e120b644a802000090a3be3b7764c",
+   "bytes": 15880
+  },
+  {
+   "path": "Audio/xonotic/misc/armor25.ogg",
+   "source": "sound/misc/armor25.ogg",
+   "sha256": "c3bcaba8a888303f10589cecda7c251b96c30a67735b23f10db7b02a4ba6c0a5",
+   "bytes": 17636
+  },
+  {
+   "path": "Audio/xonotic/misc/armorimpact.ogg",
+   "source": "sound/misc/armorimpact.ogg",
+   "sha256": "379e6c78d9b70f0f046d92ab3037fb38b1ae491bc37c7f9b98f6499f6d9c770e",
+   "bytes": 9325
+  },
+  {
+   "path": "Audio/xonotic/misc/blind.ogg",
+   "source": "sound/misc/blind.ogg",
+   "sha256": "9f2c6470bf9225379fedc1ddc8975a1956b46f4b9ba9d503f2ceee0bedc1ea38",
+   "bytes": 9539
+  },
+  {
+   "path": "Audio/xonotic/misc/bodyimpact1.wav",
+   "source": "sound/misc/bodyimpact1.wav",
+   "sha256": "383eead5723bd2fe6fe6d83ebf23dde1d266a36abea444fe2aaa6f3cfdb6bf47",
+   "bytes": 13514
+  },
+  {
+   "path": "Audio/xonotic/misc/bodyimpact2.wav",
+   "source": "sound/misc/bodyimpact2.wav",
+   "sha256": "af9e9eac9f1612ec92f169196f69bbc5817f15a108668dcd5e2ca284d9499f36",
+   "bytes": 15142
+  },
+  {
+   "path": "Audio/xonotic/misc/decreasevalue.wav",
+   "source": "sound/misc/decreasevalue.wav",
+   "sha256": "824f2486e883a73a93c05f68764dff0720f390e42791f7d92d74b94f107ab837",
+   "bytes": 12940
+  },
+  {
+   "path": "Audio/xonotic/misc/footstep01.ogg",
+   "source": "sound/misc/footstep01.ogg",
+   "sha256": "8f8555b4a70e5bb3d0e8b92b72325dae78d5f1e72c5b6c2fa1c7af37732c13c5",
+   "bytes": 5798
+  },
+  {
+   "path": "Audio/xonotic/misc/footstep02.ogg",
+   "source": "sound/misc/footstep02.ogg",
+   "sha256": "d92eccb204f09e04ecfa9728574042385f7143399e6b43607fbaf40b80bba6f9",
+   "bytes": 5888
+  },
+  {
+   "path": "Audio/xonotic/misc/footstep03.ogg",
+   "source": "sound/misc/footstep03.ogg",
+   "sha256": "d5b3ec0b5cb92f064d1d6172985dc57a72632d3e1eaecd4254c681d7eafe3d70",
+   "bytes": 6767
+  },
+  {
+   "path": "Audio/xonotic/misc/footstep04.ogg",
+   "source": "sound/misc/footstep04.ogg",
+   "sha256": "40f2b31b21a71eadf66b5647c5fce140a376e0c391d301a39895d4f400f1f9eb",
+   "bytes": 6805
+  },
+  {
+   "path": "Audio/xonotic/misc/footstep05.ogg",
+   "source": "sound/misc/footstep05.ogg",
+   "sha256": "fe8430d7540835b5a61a7b904ec66498805520a68a66c0e9ec57186524d919d8",
+   "bytes": 6038
+  },
+  {
+   "path": "Audio/xonotic/misc/footstep06.ogg",
+   "source": "sound/misc/footstep06.ogg",
+   "sha256": "be6cf7a2edaf0d5289053ac441ee2e6d519bf1588a86b3256e18c6d5d4261703",
+   "bytes": 7157
+  },
+  {
+   "path": "Audio/xonotic/misc/gib.ogg",
+   "source": "sound/misc/gib.ogg",
+   "sha256": "d238199f224c6c3e02202c68c93321861c11d9bc3b957e56889a526bf07e3765",
+   "bytes": 21838
+  },
+  {
+   "path": "Audio/xonotic/misc/gib_splat01.ogg",
+   "source": "sound/misc/gib_splat01.ogg",
+   "sha256": "727b6a4f3ca31229d2d38b3a9e0133e1ab0c7836f606464efb99dcd2c761c07b",
+   "bytes": 20467
+  },
+  {
+   "path": "Audio/xonotic/misc/gib_splat02.ogg",
+   "source": "sound/misc/gib_splat02.ogg",
+   "sha256": "5edf24c0a8d9b50e6397f4cbc78656b01ed7cf65acab6b115fadab605bb2766f",
+   "bytes": 16996
+  },
+  {
+   "path": "Audio/xonotic/misc/gib_splat03.ogg",
+   "source": "sound/misc/gib_splat03.ogg",
+   "sha256": "68eafa88fb234cf2ad32995d480043888b56507019d4b89b14f1a3520d1d9e36",
+   "bytes": 26782
+  },
+  {
+   "path": "Audio/xonotic/misc/gib_splat04.ogg",
+   "source": "sound/misc/gib_splat04.ogg",
+   "sha256": "b8ab87fbe25cd0918f408d1eefd204824393c3144d098a55eee10289cc43e9d6",
+   "bytes": 12468
+  },
+  {
+   "path": "Audio/xonotic/misc/hit.wav",
+   "source": "sound/misc/hit.wav",
+   "sha256": "8a061b9ec418b0f8269003e4d84d35d519c0863d8d2cf2bce1196c18a9363909",
+   "bytes": 22894
+  },
+  {
+   "path": "Audio/xonotic/misc/hitground1.ogg",
+   "source": "sound/misc/hitground1.ogg",
+   "sha256": "b64732a59ff25269dfbc9320ac4939a1c1174e243739a05a8a0bb5a322e17bd9",
+   "bytes": 11757
+  },
+  {
+   "path": "Audio/xonotic/misc/hitground2.ogg",
+   "source": "sound/misc/hitground2.ogg",
+   "sha256": "79fe9163a8d43cb9d718f1ca8e599097b457bd1bebcbd95971f74a21fbbd19ba",
+   "bytes": 9569
+  },
+  {
+   "path": "Audio/xonotic/misc/hitground3.ogg",
+   "source": "sound/misc/hitground3.ogg",
+   "sha256": "938cae3d5713224571c60d1987916242e4cb698cddd0e1665dbc80737d0c084f",
+   "bytes": 9309
+  },
+  {
+   "path": "Audio/xonotic/misc/hitground4.ogg",
+   "source": "sound/misc/hitground4.ogg",
+   "sha256": "6e21659074bfde5584f38cac3a7b0bb2632742bac46ea6db740798ee02c507a5",
+   "bytes": 9781
+  },
+  {
+   "path": "Audio/xonotic/misc/increasevalue.wav",
+   "source": "sound/misc/increasevalue.wav",
+   "sha256": "71eb563b832fe29663aa5f50d826374199d753142905c9d11e78a77ec96b8811",
+   "bytes": 12940
+  },
+  {
+   "path": "Audio/xonotic/misc/invshot.wav",
+   "source": "sound/misc/invshot.wav",
+   "sha256": "d0080a1d95b516cb6d24e47c6c43801d2f38cbf5e1eb2f2e50540d3879a975ea",
+   "bytes": 66042
+  },
+  {
+   "path": "Audio/xonotic/misc/itempickup.ogg",
+   "source": "sound/misc/itempickup.ogg",
+   "sha256": "c7772be0a0e524ca03acac5f7ed0d11704843c2cdc00ab740bc8c86ffde72ecd",
+   "bytes": 17250
+  },
+  {
+   "path": "Audio/xonotic/misc/itemrespawn.ogg",
+   "source": "sound/misc/itemrespawn.ogg",
+   "sha256": "619af814cd0ae090e4a3af87e54c520119be81149d4c78aad6abd68969a945d7",
+   "bytes": 20032
+  },
+  {
+   "path": "Audio/xonotic/misc/itemrespawncountdown.ogg",
+   "source": "sound/misc/itemrespawncountdown.ogg",
+   "sha256": "ea8fc2bcbc23c469cb044b6215be1bcfa1e689f72ab93d1bda2d21de1d7f8599",
+   "bytes": 10100
+  },
+  {
+   "path": "Audio/xonotic/misc/jetpack_fly.ogg",
+   "source": "sound/misc/jetpack_fly.ogg",
+   "sha256": "1a800e67c7e9bdb345f7ca6da14d72732cdad5c90570448a8d03b163f5b01a32",
+   "bytes": 27414
+  },
+  {
+   "path": "Audio/xonotic/misc/jumppad.ogg",
+   "source": "sound/misc/jumppad.ogg",
+   "sha256": "f604b306f4189f5210ad13bc31e0c0c177d1f796f872f6c55a8a79d84d51ac9d",
+   "bytes": 21189
+  },
+  {
+   "path": "Audio/xonotic/misc/kill.wav",
+   "source": "sound/misc/kill.wav",
+   "sha256": "46db5844d7d204b05b37357f0681ca1d1430ae710b2394f91a9344f7687ba806",
+   "bytes": 221298
+  },
+  {
+   "path": "Audio/xonotic/misc/mediumhealth.ogg",
+   "source": "sound/misc/mediumhealth.ogg",
+   "sha256": "b01871dd761da2ea9d1ca7a6ead1bf2bdc22d1871bafa804d47b18e8bf7864bb",
+   "bytes": 21823
+  },
+  {
+   "path": "Audio/xonotic/misc/megahealth.ogg",
+   "source": "sound/misc/megahealth.ogg",
+   "sha256": "e45aaa78794e3dbcff14bdb730e6b41080c8f47ff4189e32b6b0213c8f5039ba",
+   "bytes": 30251
+  },
+  {
+   "path": "Audio/xonotic/misc/metalfootstep01.wav",
+   "source": "sound/misc/metalfootstep01.wav",
+   "sha256": "5911db08c6676c1cea1810f3d942f297ff9641235fd7cd138271f0dd93a2c5b3",
+   "bytes": 35332
+  },
+  {
+   "path": "Audio/xonotic/misc/metalfootstep02.wav",
+   "source": "sound/misc/metalfootstep02.wav",
+   "sha256": "f077868b863cd9675d7bb2705772c133edc66906d7b5503594753b828e7d3996",
+   "bytes": 35332
+  },
+  {
+   "path": "Audio/xonotic/misc/metalfootstep03.wav",
+   "source": "sound/misc/metalfootstep03.wav",
+   "sha256": "932121423a3dabf3abd2ad840f4b85ef33824e860efc52c4a0acd80eb84cee45",
+   "bytes": 37314
+  },
+  {
+   "path": "Audio/xonotic/misc/metalfootstep04.wav",
+   "source": "sound/misc/metalfootstep04.wav",
+   "sha256": "bf75c108f81a0a60fde7d90c0b534930f322309a97db99445179a6301c63079a",
+   "bytes": 44870
+  },
+  {
+   "path": "Audio/xonotic/misc/metalfootstep05.wav",
+   "source": "sound/misc/metalfootstep05.wav",
+   "sha256": "a9477f06964687e140ac68cf88a7cfc3f601b35ae112c3ab8bf3e2bc09163b72",
+   "bytes": 28790
+  },
+  {
+   "path": "Audio/xonotic/misc/metalfootstep06.wav",
+   "source": "sound/misc/metalfootstep06.wav",
+   "sha256": "9dc434636eb1babe5956da7ec9092398f22cc6c3a1aaa4f7a2dfb9a5c3c27c94",
+   "bytes": 46324
+  },
+  {
+   "path": "Audio/xonotic/misc/metalhitground1.ogg",
+   "source": "sound/misc/metalhitground1.ogg",
+   "sha256": "e5e13b55e3cd90ad8f774a5267db0f6e4ca2683cd013c159616460820d5339c6",
+   "bytes": 9194
+  },
+  {
+   "path": "Audio/xonotic/misc/metalhitground2.ogg",
+   "source": "sound/misc/metalhitground2.ogg",
+   "sha256": "b31e2f3e478f0b2322f16b25b0a96fbda7e9c79116b3ed2c613f564bd353ec7c",
+   "bytes": 8589
+  },
+  {
+   "path": "Audio/xonotic/misc/metalhitground3.ogg",
+   "source": "sound/misc/metalhitground3.ogg",
+   "sha256": "51a8b48cd1f1092fd632f967079bab08d4bf30bd7c69020e0ea00bb85575e209",
+   "bytes": 9064
+  },
+  {
+   "path": "Audio/xonotic/misc/metalhitground4.ogg",
+   "source": "sound/misc/metalhitground4.ogg",
+   "sha256": "5129c4706d6811d6935de981457f86f0d4852814c17fb84ed20d27ac26020941",
+   "bytes": 9136
+  },
+  {
+   "path": "Audio/xonotic/misc/minihealth.ogg",
+   "source": "sound/misc/minihealth.ogg",
+   "sha256": "09d4450da44bd61a682c0684efd5b504eff9481f10618f12ab1ed4495757c1db",
+   "bytes": 16163
+  },
+  {
+   "path": "Audio/xonotic/misc/missile_fly.ogg",
+   "source": "sound/misc/missile_fly.ogg",
+   "sha256": "c4601e424ec91211f6bf0d26d89e5279febf4d751c7abb9b54d95654e0c060c8",
+   "bytes": 43759
+  },
+  {
+   "path": "Audio/xonotic/misc/null.wav",
+   "source": "sound/misc/null.wav",
+   "sha256": "c0d12f410f041eb30ea69eac661d8e6ed70a2f74a7abc70a506ea830b9c01aeb",
+   "bytes": 48
+  },
+  {
+   "path": "Audio/xonotic/misc/outwater.wav",
+   "source": "sound/misc/outwater.wav",
+   "sha256": "06c514c401579be09662a9b124af93f90266ec55e97d3a4fe6dcc1f595e447ce",
+   "bytes": 67980
+  },
+  {
+   "path": "Audio/xonotic/misc/poweroff.ogg",
+   "source": "sound/misc/poweroff.ogg",
+   "sha256": "a15d93c538d40f49c2f96ac37a550f86ad4691645dc20f4c046e6114860709d4",
+   "bytes": 31074
+  },
+  {
+   "path": "Audio/xonotic/misc/powerup.ogg",
+   "source": "sound/misc/powerup.ogg",
+   "sha256": "aff19a8533d7a82d123c6259e7b54c4491c0e749179492b7df68455b652d556c",
+   "bytes": 521335
+  },
+  {
+   "path": "Audio/xonotic/misc/powerup_shield.ogg",
+   "source": "sound/misc/powerup_shield.ogg",
+   "sha256": "18d5e5223f10230c879220bc77163aee87b2ce54f2e746095501d65fcde4f097",
+   "bytes": 252394
+  },
+  {
+   "path": "Audio/xonotic/misc/shield_respawn.ogg",
+   "source": "sound/misc/shield_respawn.ogg",
+   "sha256": "e5b17e9e5f12b97cdc5dc4e5520c69dd0ef55595b6fc59b6ba5afa184ce0a4bc",
+   "bytes": 90709
+  },
+  {
+   "path": "Audio/xonotic/misc/spawn.ogg",
+   "source": "sound/misc/spawn.ogg",
+   "sha256": "31e17dfdbdf28392ffa521058a5501ac59a540fe83da0d08503ff068b2f64526",
+   "bytes": 30776
+  },
+  {
+   "path": "Audio/xonotic/misc/strength_respawn.ogg",
+   "source": "sound/misc/strength_respawn.ogg",
+   "sha256": "535ae3ca08481e7d40bf49f9742733ca84735defe14cfeeed9a18f4571aee9f7",
+   "bytes": 69115
+  },
+  {
+   "path": "Audio/xonotic/misc/talk.wav",
+   "source": "sound/misc/talk.wav",
+   "sha256": "3320fac507c11efb51917cc618c5318e45cf7f4db8e1f12e0d3d818cae4c71da",
+   "bytes": 4130
+  },
+  {
+   "path": "Audio/xonotic/misc/talk2.wav",
+   "source": "sound/misc/talk2.wav",
+   "sha256": "d0080a1d95b516cb6d24e47c6c43801d2f38cbf5e1eb2f2e50540d3879a975ea",
+   "bytes": 66042
+  },
+  {
+   "path": "Audio/xonotic/misc/teleport.ogg",
+   "source": "sound/misc/teleport.ogg",
+   "sha256": "d14577d403a41566b11627579e508d16b0ec748cbcb3b0b503c9c6264349ffc1",
+   "bytes": 49887
+  },
+  {
+   "path": "Audio/xonotic/misc/typehit.ogg",
+   "source": "sound/misc/typehit.ogg",
+   "sha256": "57a7a820287f73d2dc3d7e348bb80529c562b1ba85ca604a60bfbcd0e41a6ec4",
+   "bytes": 23396
+  }
+ ],
+ "env_textures": [
+  {
+   "path": "Materials & Textures/xonotic/env/floor_clang01.png",
+   "source": "https://raw.githubusercontent.com/xonotic/xonotic-maps.pk3dir/master/textures/exx/floor/floor_clang01.tga",
+   "license": "GPL-3.0-or-later (xonotic-maps.pk3dir)",
+   "sha256": "a74e65e2e425a4d260b5f5fc2015ac25a65fdba970537bef702f70eed02e4b94",
+   "bytes": 516202
+  },
+  {
+   "path": "Materials & Textures/xonotic/env/floor_clang01_norm.png",
+   "source": "https://raw.githubusercontent.com/xonotic/xonotic-maps.pk3dir/master/textures/exx/floor/floor_clang01_norm.tga",
+   "license": "GPL-3.0-or-later (xonotic-maps.pk3dir)",
+   "sha256": "1edc0891e7643b394f89a93fdbad8476e3c933aee311bdadc5a9eb3d0b4da8cf",
+   "bytes": 70554
+  },
+  {
+   "path": "Materials & Textures/xonotic/env/floor_metal02.png",
+   "source": "https://raw.githubusercontent.com/xonotic/xonotic-maps.pk3dir/master/textures/exx/floor/floor_metal02.tga",
+   "license": "GPL-3.0-or-later (xonotic-maps.pk3dir)",
+   "sha256": "96d538fc09348bcf9259bb2e69a99a7e0eefe7ef81fd867807fc5bef80be09a3",
+   "bytes": 421078
+  },
+  {
+   "path": "Materials & Textures/xonotic/env/floor_metal02_norm.png",
+   "source": "https://raw.githubusercontent.com/xonotic/xonotic-maps.pk3dir/master/textures/exx/floor/floor_metal02_norm.tga",
+   "license": "GPL-3.0-or-later (xonotic-maps.pk3dir)",
+   "sha256": "7cbff1a850883dca4fff75ad07b2f88507c6fcc824ab423115513f8a4673e11b",
+   "bytes": 37266
+  },
+  {
+   "path": "Materials & Textures/xonotic/env/wall_metal01.png",
+   "source": "https://raw.githubusercontent.com/xonotic/xonotic-maps.pk3dir/master/textures/exx/wall/wall_metal01.tga",
+   "license": "GPL-3.0-or-later (xonotic-maps.pk3dir)",
+   "sha256": "865d754cfb28399e6e64b4b35dca7158e870a233f2dd193fcee096e0b5bfa3ff",
+   "bytes": 424227
+  },
+  {
+   "path": "Materials & Textures/xonotic/env/wall_metal01_norm.png",
+   "source": "https://raw.githubusercontent.com/xonotic/xonotic-maps.pk3dir/master/textures/exx/wall/wall_metal01_norm.tga",
+   "license": "GPL-3.0-or-later (xonotic-maps.pk3dir)",
+   "sha256": "4b37a454af6fa1dbc2199ce9cbd3809e1b64c996d496557d3d0d0178dbc86a7c",
+   "bytes": 29046
+  },
+  {
+   "path": "Materials & Textures/xonotic/env/wall_bplate06.png",
+   "source": "https://raw.githubusercontent.com/xonotic/xonotic-maps.pk3dir/master/textures/exx/wall/wall_bplate06.tga",
+   "license": "GPL-3.0-or-later (xonotic-maps.pk3dir)",
+   "sha256": "e412e19db281c1fca5b5e68d0fcc7b5f8f7206f78e597b55990b1042de956cd4",
+   "bytes": 414283
+  },
+  {
+   "path": "Materials & Textures/xonotic/env/wall_bplate06_norm.png",
+   "source": "https://raw.githubusercontent.com/xonotic/xonotic-maps.pk3dir/master/textures/exx/wall/wall_bplate06_norm.tga",
+   "license": "GPL-3.0-or-later (xonotic-maps.pk3dir)",
+   "sha256": "d06009042eee69a185847742857737beaafbadd0c585e00bfe38963e425195de",
+   "bytes": 21065
+  },
+  {
+   "path": "Materials & Textures/xonotic/env/panel_metal01c.png",
+   "source": "https://raw.githubusercontent.com/xonotic/xonotic-maps.pk3dir/master/textures/exx/panel/panel_metal01c.tga",
+   "license": "GPL-3.0-or-later (xonotic-maps.pk3dir)",
+   "sha256": "bcad7dab6d60c473a9516a175029eccdc7dae7076444abb81ff52ac93a2bfe84",
+   "bytes": 438019
+  },
+  {
+   "path": "Materials & Textures/xonotic/env/panel_metal01c_norm.png",
+   "source": "https://raw.githubusercontent.com/xonotic/xonotic-maps.pk3dir/master/textures/exx/panel/panel_metal01c_norm.tga",
+   "license": "GPL-3.0-or-later (xonotic-maps.pk3dir)",
+   "sha256": "91cef79503b7b440a17ab00c5b91214f4109660ff51fc48906500ebce3a6d9b4",
+   "bytes": 37440
+  },
+  {
+   "path": "Materials & Textures/xonotic/env/trim_baseboard.png",
+   "source": "https://raw.githubusercontent.com/xonotic/xonotic-maps.pk3dir/master/textures/exx/trim/trim_baseboard.tga",
+   "license": "GPL-3.0-or-later (xonotic-maps.pk3dir)",
+   "sha256": "3b0af6539928f2794cabfbb683fb3376daf50a8853909135477adcd8df058f60",
+   "bytes": 210744
+  },
+  {
+   "path": "Materials & Textures/xonotic/env/trim_baseboard_norm.png",
+   "source": "https://raw.githubusercontent.com/xonotic/xonotic-maps.pk3dir/master/textures/exx/trim/trim_baseboard_norm.tga",
+   "license": "GPL-3.0-or-later (xonotic-maps.pk3dir)",
+   "sha256": "95cdeccb0e2ffc758b3008950f2364776abdb3b3c55fcca9773ad518fd21bdbd",
+   "bytes": 9470
+  }
+ ],
+ "provenance": {
+  "source_repository": "https://github.com/xonotic/xonotic-data.pk3dir (master)",
+  "data_commit": "71039905714b83467fc01e12fc5e7c4d5b97d1db",
+  "maps_repository": "https://github.com/xonotic/xonotic-maps.pk3dir (master, environment textures only)",
+  "license_code_and_assets": "GNU GPL v3 or later (Xonotic COPYING; CONTRIBUTING.md)"
+ },
+ "integrity": {
+  "algorithm": "sha256",
+  "entries": 278,
+  "total_bytes": 216095970,
+  "note": "sha256 computed from the files stored in this library; run Tools/verify_manifest.py to re-check"
+ }
+}

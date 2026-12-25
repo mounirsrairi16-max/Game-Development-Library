@@ -13,11 +13,11 @@ List the game's systems and map each one to a library package using `catalog.jso
 | first/third-person moving character, camera | `movement`, `camera`, `player` |
 | shooting, melee, projectiles, explosions | `weapon_system`, `projectile`, `weapons.json` |
 | health, damage, armor, respawn | `combatant`, `damage_info` |
-| enemy behaviour | `bot_brain`, `ai_graph` |
-| animations, character model | `animation`, `player_erebus.glb` |
-| effects, sound, interface | `vfx`, `audio`, `hud` |
-| multiplayer | `net` |
-| units/coordinates | `units`, `adapter` |
+| enemy behaviour | `bot_brain`, `waypoint_graph` |
+| animations, character model | `anim_driver`, `player_erebus.glb` |
+| effects, sound, interface | `vfx`, `audio_manager`, `hud` |
+| multiplayer | `net_movement` |
+| units/coordinates | `units`, `xonotic_adapter` |
 
 ## Step 2 — Reuse
 
@@ -25,8 +25,8 @@ List the game's systems and map each one to a library package using `catalog.jso
    paths in `data/*.json` and the helper constants remain valid), or copy the whole library and add
    the new game next to `Examples/`.
 2. Run `godot --headless --path NewGame --import` once.
-3. Call `GdlXonoticAdapter.register_input_map()` if the game uses the `gdl_*` input actions.
-4. Follow `godot.usage` in `catalog.json` for each chosen component (short examples are in
+3. Register `GdlXonoticAdapter.register_input_map()` if the game uses the `gdl_*` input actions.
+4. Follow `usage` in `catalog.json` for each chosen component (short examples are in
    `Examples/demo_arena/demo_arena.gd`, which wires every system together).
 
 ## Step 3 — Build only what is missing
@@ -47,7 +47,7 @@ game), move it into the library after it passes tests.
 1. Put code/data/assets in the right folder, keep provenance and license in the file header or
    entry (Xonotic GPL-3.0-or-later, or the new component's own license).
 2. Add a `catalog.json` entry (name, function, how it works, files, dependencies, source, import,
-   usage, test result, readiness) — `Tools/make_catalog.py` regenerates the file.
+   usage, test result, readiness).
 3. Add rows to `MASTER_INDEX.md` and the test report, commit with a structured message.
 
 ## Step 6 — "Build me a game X" checklist

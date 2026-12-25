@@ -50,6 +50,6 @@ signal, footsteps.
 ## Value equivalence checks in the suite
 
 The test suite asserts the converted values directly: gravity 25, max speed 11.25, jump apex
-≈ 1.32 m (v²/2g = 8.125²/50; measured 1.254 m), acceleration to max speed in < 0.5 s, friction stop
-in 23 frames, step up onto a 0.5 m box and stay on top (y = 0.50), wall collision stopping the body,
-air strafe from 11.25 to 16.02 m/s.
+≈ 1.32 m (v²/2g = 8.125²/50), acceleration to max speed in < 0.5 s, friction stop from 11.25 m/s in
+≈ 0.6 s, step up 0.5 m onto a box (step height 0.97 m) and not 1.2 m, air-strafe speed gain on a
+jump, wall collision stopping the body.

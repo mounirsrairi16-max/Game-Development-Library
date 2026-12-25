@@ -1,0 +1,2310 @@
+{
+  "data": {
+    "animation_groups": 31,
+    "effect_presets": 13,
+    "manifest_checked": 278,
+    "manifest_entries": 278,
+    "manifest_mismatches": 0,
+    "weapons": 19
+  },
+  "engine": "4.8-stable (official)",
+  "env_textures": [
+    {
+      "file": "floor_clang01.png",
+      "height": 512,
+      "size_bytes": 516202,
+      "width": 512
+    },
+    {
+      "file": "floor_clang01_norm.png",
+      "height": 512,
+      "size_bytes": 70554,
+      "width": 512
+    },
+    {
+      "file": "floor_metal02.png",
+      "height": 512,
+      "size_bytes": 421078,
+      "width": 512
+    },
+    {
+      "file": "floor_metal02_norm.png",
+      "height": 512,
+      "size_bytes": 37266,
+      "width": 512
+    },
+    {
+      "file": "panel_metal01c.png",
+      "height": 512,
+      "size_bytes": 438019,
+      "width": 512
+    },
+    {
+      "file": "panel_metal01c_norm.png",
+      "height": 512,
+      "size_bytes": 37440,
+      "width": 512
+    },
+    {
+      "file": "trim_baseboard.png",
+      "height": 256,
+      "size_bytes": 210744,
+      "width": 512
+    },
+    {
+      "file": "trim_baseboard_norm.png",
+      "height": 256,
+      "size_bytes": 9470,
+      "width": 512
+    },
+    {
+      "file": "wall_bplate06.png",
+      "height": 512,
+      "size_bytes": 414283,
+      "width": 512
+    },
+    {
+      "file": "wall_bplate06_norm.png",
+      "height": 512,
+      "size_bytes": 21065,
+      "width": 512
+    },
+    {
+      "file": "wall_metal01.png",
+      "height": 512,
+      "size_bytes": 424227,
+      "width": 512
+    },
+    {
+      "file": "wall_metal01_norm.png",
+      "height": 512,
+      "size_bytes": 29046,
+      "width": 512
+    }
+  ],
+  "models": [
+    {
+      "animation_names": [
+        "backleft",
+        "backright",
+        "dieone",
+        "dietwo",
+        "draw",
+        "duck",
+        "duckidle",
+        "duckjump",
+        "duckwalk",
+        "duckwalkbackleft",
+        "duckwalkbackright",
+        "duckwalkbackwards",
+        "duckwalkforwardleft",
+        "duckwalkforwardright",
+        "duckwalkstrafeleft",
+        "duckwalkstraferight",
+        "forwardleft",
+        "forwardright",
+        "idle",
+        "jump",
+        "melee",
+        "painone",
+        "paintwo",
+        "run",
+        "runbackwards",
+        "shoot",
+        "strafeleft",
+        "straferight",
+        "taunt"
+      ],
+      "animations": 29,
+      "bones": 60,
+      "file": "player_erebus.glb",
+      "materials": 2,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 9857796,
+      "skinned": true,
+      "surfaces": 2,
+      "triangles": 6892,
+      "vertices": 4243
+    },
+    {
+      "animation_names": [
+        "backleft",
+        "backright",
+        "dieone",
+        "dietwo",
+        "draw",
+        "duck",
+        "duckidle",
+        "duckjump",
+        "duckwalk",
+        "duckwalkbackleft",
+        "duckwalkbackright",
+        "duckwalkbackwards",
+        "duckwalkforwardleft",
+        "duckwalkforwardright",
+        "duckwalkstrafeleft",
+        "duckwalkstraferight",
+        "forwardleft",
+        "forwardright",
+        "idle",
+        "jump",
+        "melee",
+        "painone",
+        "paintwo",
+        "run",
+        "runbackwards",
+        "shoot",
+        "strafeleft",
+        "straferight",
+        "taunt"
+      ],
+      "animations": 29,
+      "bones": 60,
+      "file": "player_erebus_lod2.glb",
+      "materials": 2,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 9490192,
+      "skinned": true,
+      "surfaces": 2,
+      "triangles": 644,
+      "vertices": 577
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 0,
+      "file": "weapon_arc.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 10148728,
+      "skinned": false,
+      "surfaces": 1,
+      "triangles": 2215,
+      "vertices": 1785
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 4,
+      "file": "weapon_blaster.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 9476908,
+      "skinned": true,
+      "surfaces": 1,
+      "triangles": 7190,
+      "vertices": 4755
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 1,
+      "file": "weapon_crylink.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 15132076,
+      "skinned": true,
+      "surfaces": 1,
+      "triangles": 6906,
+      "vertices": 4548
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 0,
+      "file": "weapon_devastator.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 1075596,
+      "skinned": false,
+      "surfaces": 1,
+      "triangles": 8590,
+      "vertices": 6054
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 1,
+      "file": "weapon_electro.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 6679272,
+      "skinned": true,
+      "surfaces": 1,
+      "triangles": 8778,
+      "vertices": 5613
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 0,
+      "file": "weapon_fireball.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 10321364,
+      "skinned": false,
+      "surfaces": 1,
+      "triangles": 4000,
+      "vertices": 3596
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 0,
+      "file": "weapon_hagar.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 10399900,
+      "skinned": false,
+      "surfaces": 1,
+      "triangles": 7550,
+      "vertices": 11978
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 0,
+      "file": "weapon_hlac.glb",
+      "materials": 5,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 2290120,
+      "skinned": false,
+      "surfaces": 6,
+      "triangles": 3530,
+      "vertices": 3123
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 0,
+      "file": "weapon_hook.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 1959728,
+      "skinned": false,
+      "surfaces": 1,
+      "triangles": 1516,
+      "vertices": 1089
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 0,
+      "file": "weapon_machinegun.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 2025464,
+      "skinned": false,
+      "surfaces": 1,
+      "triangles": 1376,
+      "vertices": 1270
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 0,
+      "file": "weapon_minelayer.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 8044020,
+      "skinned": false,
+      "surfaces": 1,
+      "triangles": 2774,
+      "vertices": 3656
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 2,
+      "file": "weapon_mortar.glb",
+      "materials": 2,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 8593436,
+      "skinned": true,
+      "surfaces": 2,
+      "triangles": 8350,
+      "vertices": 7138
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 0,
+      "file": "weapon_porto.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 487200,
+      "skinned": false,
+      "surfaces": 1,
+      "triangles": 1184,
+      "vertices": 983
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 0,
+      "file": "weapon_rifle.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 3686676,
+      "skinned": false,
+      "surfaces": 1,
+      "triangles": 3802,
+      "vertices": 5684
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 0,
+      "file": "weapon_seeker.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 980532,
+      "skinned": false,
+      "surfaces": 1,
+      "triangles": 802,
+      "vertices": 644
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 0,
+      "file": "weapon_shotgun.glb",
+      "materials": 2,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 2011328,
+      "skinned": false,
+      "surfaces": 2,
+      "triangles": 2411,
+      "vertices": 2336
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 0,
+      "file": "weapon_tuba.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 324976,
+      "skinned": false,
+      "surfaces": 1,
+      "triangles": 6720,
+      "vertices": 5370
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 1,
+      "file": "weapon_vaporizer.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 4212620,
+      "skinned": true,
+      "surfaces": 1,
+      "triangles": 2934,
+      "vertices": 4241
+    },
+    {
+      "animation_names": [],
+      "animations": 0,
+      "bones": 0,
+      "file": "weapon_vortex.glb",
+      "materials": 1,
+      "meshes": 1,
+      "ok": true,
+      "size_bytes": 6994264,
+      "skinned": false,
+      "surfaces": 1,
+      "triangles": 4094,
+      "vertices": 3678
+    }
+  ],
+  "original_shaders": [
+    {
+      "chars": 114,
+      "file": "crylink.shader",
+      "ok": true
+    },
+    {
+      "chars": 294,
+      "file": "electro.shader",
+      "ok": true
+    },
+    {
+      "chars": 726,
+      "file": "explosiveammo.shader",
+      "ok": true
+    },
+    {
+      "chars": 572,
+      "file": "player_erebus.shader",
+      "ok": true
+    },
+    {
+      "chars": 2105,
+      "file": "projectiles.shader",
+      "ok": true
+    },
+    {
+      "chars": 299,
+      "file": "rl.shader",
+      "ok": true
+    },
+    {
+      "chars": 111,
+      "file": "shotgun.shader",
+      "ok": true
+    },
+    {
+      "chars": 1346,
+      "file": "weapons.shader",
+      "ok": true
+    }
+  ],
+  "originals": [
+    {
+      "file": "player_erebus.skin",
+      "magic": "text",
+      "ok": true,
+      "size_bytes": 48
+    },
+    {
+      "file": "player_erebus__erebus.iqm",
+      "magic": "INTERQUAKEMODEL (IQM)",
+      "ok": true,
+      "size_bytes": 1054448
+    },
+    {
+      "file": "player_erebus_lod2.skin",
+      "magic": "text",
+      "ok": true,
+      "size_bytes": 48
+    },
+    {
+      "file": "player_erebus_lod2__erebus_lod2.iqm",
+      "magic": "INTERQUAKEMODEL (IQM)",
+      "ok": true,
+      "size_bytes": 692944
+    },
+    {
+      "file": "weapon_arc__v_arc.md3",
+      "magic": "IDP3 (MD3)",
+      "ok": true,
+      "size_bytes": 3508680
+    },
+    {
+      "file": "weapon_blaster__v_laser.md3",
+      "magic": "INTERQUAKEMODEL (IQM)",
+      "ok": true,
+      "size_bytes": 421256
+    },
+    {
+      "file": "weapon_crylink__v_crylink.md3",
+      "magic": "INTERQUAKEMODEL (IQM)",
+      "ok": true,
+      "size_bytes": 420792
+    },
+    {
+      "file": "weapon_devastator__v_rl.md3",
+      "magic": "IDP3 (MD3)",
+      "ok": true,
+      "size_bytes": 200332
+    },
+    {
+      "file": "weapon_electro__v_electro.md3",
+      "magic": "INTERQUAKEMODEL (IQM)",
+      "ok": true,
+      "size_bytes": 525340
+    },
+    {
+      "file": "weapon_fireball__v_fireball.md3",
+      "magic": "IDP3 (MD3)",
+      "ok": true,
+      "size_bytes": 101028
+    },
+    {
+      "file": "weapon_hagar__v_hagar.md3",
+      "magic": "IDP3 (MD3)",
+      "ok": true,
+      "size_bytes": 282636
+    },
+    {
+      "file": "weapon_hlac__v_hlac.md3",
+      "magic": "IDP3 (MD3)",
+      "ok": true,
+      "size_bytes": 89644
+    },
+    {
+      "file": "weapon_hook__v_hookgun.md3",
+      "magic": "IDP3 (MD3)",
+      "ok": true,
+      "size_bytes": 35780
+    },
+    {
+      "file": "weapon_machinegun__v_uzi.md3",
+      "magic": "IDP3 (MD3)",
+      "ok": true,
+      "size_bytes": 34644
+    },
+    {
+      "file": "weapon_minelayer__v_minelayer.md3",
+      "magic": "IDP3 (MD3)",
+      "ok": true,
+      "size_bytes": 87916
+    },
+    {
+      "file": "weapon_mortar__v_gl.md3",
+      "magic": "INTERQUAKEMODEL (IQM)",
+      "ok": true,
+      "size_bytes": 600456
+    },
+    {
+      "file": "weapon_porto__v_porto.md3",
+      "magic": "IDP3 (MD3)",
+      "ok": true,
+      "size_bytes": 30068
+    },
+    {
+      "file": "weapon_rifle__v_campingrifle.md3",
+      "magic": "IDP3 (MD3)",
+      "ok": true,
+      "size_bytes": 132060
+    },
+    {
+      "file": "weapon_seeker__v_seeker.md3",
+      "magic": "IDP3 (MD3)",
+      "ok": true,
+      "size_bytes": 20268
+    },
+    {
+      "file": "weapon_shotgun__v_shotgun.md3",
+      "magic": "IDP3 (MD3)",
+      "ok": true,
+      "size_bytes": 65128
+    },
+    {
+      "file": "weapon_tuba__v_tuba.md3",
+      "magic": "IDP3 (MD3)",
+      "ok": true,
+      "size_bytes": 166884
+    },
+    {
+      "file": "weapon_vaporizer__v_minstanex.md3",
+      "magic": "INTERQUAKEMODEL (IQM)",
+      "ok": true,
+      "size_bytes": 295728
+    },
+    {
+      "file": "weapon_vortex__v_nex.md3",
+      "magic": "IDP3 (MD3)",
+      "ok": true,
+      "size_bytes": 106380
+    }
+  ],
+  "problems": [],
+  "shaders": [
+    {
+      "code_chars": 1398,
+      "file": "gdl_arena_grid.gdshader",
+      "ok": true
+    },
+    {
+      "code_chars": 936,
+      "file": "gdl_fresnel_glow.gdshader",
+      "ok": true
+    },
+    {
+      "code_chars": 706,
+      "file": "gdl_fullbright.gdshader",
+      "ok": true
+    }
+  ],
+  "sounds": [
+    {
+      "dir": "weapons",
+      "file": "arc_fire.ogg",
+      "format": "ogg",
+      "length_s": 2.971,
+      "size_bytes": 98673
+    },
+    {
+      "dir": "weapons",
+      "file": "arc_loop.ogg",
+      "format": "ogg",
+      "length_s": 2.017,
+      "size_bytes": 68742
+    },
+    {
+      "dir": "weapons",
+      "file": "arc_loop_overheat.ogg",
+      "format": "ogg",
+      "length_s": 9.159,
+      "size_bytes": 524723
+    },
+    {
+      "dir": "weapons",
+      "file": "arc_stop.ogg",
+      "format": "ogg",
+      "length_s": 2.43,
+      "size_bytes": 71041
+    },
+    {
+      "dir": "weapons",
+      "file": "brass1.ogg",
+      "format": "ogg",
+      "length_s": 0.816,
+      "size_bytes": 9915
+    },
+    {
+      "dir": "weapons",
+      "file": "brass2.ogg",
+      "format": "ogg",
+      "length_s": 0.992,
+      "size_bytes": 12342
+    },
+    {
+      "dir": "weapons",
+      "file": "brass3.ogg",
+      "format": "ogg",
+      "length_s": 1.001,
+      "size_bytes": 12783
+    },
+    {
+      "dir": "weapons",
+      "file": "campingrifle_fire.ogg",
+      "format": "ogg",
+      "length_s": 4.639,
+      "size_bytes": 38712
+    },
+    {
+      "dir": "weapons",
+      "file": "campingrifle_fire2.ogg",
+      "format": "ogg",
+      "length_s": 2.539,
+      "size_bytes": 37179
+    },
+    {
+      "dir": "weapons",
+      "file": "casings1.ogg",
+      "format": "ogg",
+      "length_s": 0.897,
+      "size_bytes": 11253
+    },
+    {
+      "dir": "weapons",
+      "file": "casings2.ogg",
+      "format": "ogg",
+      "length_s": 1.043,
+      "size_bytes": 12591
+    },
+    {
+      "dir": "weapons",
+      "file": "casings3.ogg",
+      "format": "ogg",
+      "length_s": 0.88,
+      "size_bytes": 11339
+    },
+    {
+      "dir": "weapons",
+      "file": "crylink_fire.ogg",
+      "format": "ogg",
+      "length_s": 2.0,
+      "size_bytes": 35894
+    },
+    {
+      "dir": "weapons",
+      "file": "crylink_fire2.ogg",
+      "format": "ogg",
+      "length_s": 1.5,
+      "size_bytes": 28717
+    },
+    {
+      "dir": "weapons",
+      "file": "crylink_impact.ogg",
+      "format": "ogg",
+      "length_s": 1.0,
+      "size_bytes": 9941
+    },
+    {
+      "dir": "weapons",
+      "file": "crylink_impact2.ogg",
+      "format": "ogg",
+      "length_s": 1.0,
+      "size_bytes": 13453
+    },
+    {
+      "dir": "weapons",
+      "file": "crylink_linkjoin.ogg",
+      "format": "ogg",
+      "length_s": 0.813,
+      "size_bytes": 9117
+    },
+    {
+      "dir": "weapons",
+      "file": "dryfire.wav",
+      "format": "wav",
+      "length_s": 0.38,
+      "size_bytes": 33550
+    },
+    {
+      "dir": "weapons",
+      "file": "electro_bounce.ogg",
+      "format": "ogg",
+      "length_s": 0.901,
+      "size_bytes": 10292
+    },
+    {
+      "dir": "weapons",
+      "file": "electro_fire.ogg",
+      "format": "ogg",
+      "length_s": 2.0,
+      "size_bytes": 39058
+    },
+    {
+      "dir": "weapons",
+      "file": "electro_fire2.ogg",
+      "format": "ogg",
+      "length_s": 1.45,
+      "size_bytes": 26643
+    },
+    {
+      "dir": "weapons",
+      "file": "electro_fly.ogg",
+      "format": "ogg",
+      "length_s": 6.0,
+      "size_bytes": 63298
+    },
+    {
+      "dir": "weapons",
+      "file": "electro_impact.ogg",
+      "format": "ogg",
+      "length_s": 0.957,
+      "size_bytes": 11064
+    },
+    {
+      "dir": "weapons",
+      "file": "electro_impact_combo.ogg",
+      "format": "ogg",
+      "length_s": 2.384,
+      "size_bytes": 45267
+    },
+    {
+      "dir": "weapons",
+      "file": "fireball_fire.ogg",
+      "format": "ogg",
+      "length_s": 3.333,
+      "size_bytes": 52645
+    },
+    {
+      "dir": "weapons",
+      "file": "fireball_fire2.ogg",
+      "format": "ogg",
+      "length_s": 3.632,
+      "size_bytes": 59531
+    },
+    {
+      "dir": "weapons",
+      "file": "fireball_fly.ogg",
+      "format": "ogg",
+      "length_s": 5.0,
+      "size_bytes": 79768
+    },
+    {
+      "dir": "weapons",
+      "file": "fireball_fly2.ogg",
+      "format": "ogg",
+      "length_s": 5.0,
+      "size_bytes": 87145
+    },
+    {
+      "dir": "weapons",
+      "file": "fireball_impact2.ogg",
+      "format": "ogg",
+      "length_s": 4.5,
+      "size_bytes": 75712
+    },
+    {
+      "dir": "weapons",
+      "file": "fireball_prefire2.ogg",
+      "format": "ogg",
+      "length_s": 2.0,
+      "size_bytes": 28895
+    },
+    {
+      "dir": "weapons",
+      "file": "flac_fire.ogg",
+      "format": "ogg",
+      "length_s": 1.138,
+      "size_bytes": 12035
+    },
+    {
+      "dir": "weapons",
+      "file": "flacexp1.ogg",
+      "format": "ogg",
+      "length_s": 1.952,
+      "size_bytes": 18692
+    },
+    {
+      "dir": "weapons",
+      "file": "flacexp2.ogg",
+      "format": "ogg",
+      "length_s": 1.759,
+      "size_bytes": 15898
+    },
+    {
+      "dir": "weapons",
+      "file": "flacexp3.ogg",
+      "format": "ogg",
+      "length_s": 2.082,
+      "size_bytes": 19023
+    },
+    {
+      "dir": "weapons",
+      "file": "gauntlet_fire.ogg",
+      "format": "ogg",
+      "length_s": 0.705,
+      "size_bytes": 28251
+    },
+    {
+      "dir": "weapons",
+      "file": "gauntletbeam_fly.ogg",
+      "format": "ogg",
+      "length_s": 5.821,
+      "size_bytes": 172246
+    },
+    {
+      "dir": "weapons",
+      "file": "grenade_bounce1.ogg",
+      "format": "ogg",
+      "length_s": 0.667,
+      "size_bytes": 9003
+    },
+    {
+      "dir": "weapons",
+      "file": "grenade_bounce2.ogg",
+      "format": "ogg",
+      "length_s": 0.673,
+      "size_bytes": 9146
+    },
+    {
+      "dir": "weapons",
+      "file": "grenade_bounce3.ogg",
+      "format": "ogg",
+      "length_s": 0.619,
+      "size_bytes": 8478
+    },
+    {
+      "dir": "weapons",
+      "file": "grenade_bounce4.ogg",
+      "format": "ogg",
+      "length_s": 0.671,
+      "size_bytes": 9032
+    },
+    {
+      "dir": "weapons",
+      "file": "grenade_bounce5.ogg",
+      "format": "ogg",
+      "length_s": 0.67,
+      "size_bytes": 9085
+    },
+    {
+      "dir": "weapons",
+      "file": "grenade_bounce6.ogg",
+      "format": "ogg",
+      "length_s": 0.601,
+      "size_bytes": 8600
+    },
+    {
+      "dir": "weapons",
+      "file": "grenade_fire.ogg",
+      "format": "ogg",
+      "length_s": 1.389,
+      "size_bytes": 35250
+    },
+    {
+      "dir": "weapons",
+      "file": "grenade_impact.ogg",
+      "format": "ogg",
+      "length_s": 3.11,
+      "size_bytes": 69958
+    },
+    {
+      "dir": "weapons",
+      "file": "grenade_stick.wav",
+      "format": "wav",
+      "length_s": 0.594,
+      "size_bytes": 52458
+    },
+    {
+      "dir": "weapons",
+      "file": "hagar_beep.ogg",
+      "format": "ogg",
+      "length_s": 0.093,
+      "size_bytes": 5500
+    },
+    {
+      "dir": "weapons",
+      "file": "hagar_fire.ogg",
+      "format": "ogg",
+      "length_s": 1.155,
+      "size_bytes": 26917
+    },
+    {
+      "dir": "weapons",
+      "file": "hagar_load.ogg",
+      "format": "ogg",
+      "length_s": 0.6,
+      "size_bytes": 13436
+    },
+    {
+      "dir": "weapons",
+      "file": "hagexp1.ogg",
+      "format": "ogg",
+      "length_s": 1.899,
+      "size_bytes": 50627
+    },
+    {
+      "dir": "weapons",
+      "file": "hagexp2.ogg",
+      "format": "ogg",
+      "length_s": 1.824,
+      "size_bytes": 47667
+    },
+    {
+      "dir": "weapons",
+      "file": "hagexp3.ogg",
+      "format": "ogg",
+      "length_s": 2.179,
+      "size_bytes": 55262
+    },
+    {
+      "dir": "weapons",
+      "file": "hook_fire.ogg",
+      "format": "ogg",
+      "length_s": 1.439,
+      "size_bytes": 13928
+    },
+    {
+      "dir": "weapons",
+      "file": "hook_impact.ogg",
+      "format": "ogg",
+      "length_s": 0.9,
+      "size_bytes": 18911
+    },
+    {
+      "dir": "weapons",
+      "file": "hookbomb_fire.ogg",
+      "format": "ogg",
+      "length_s": 2.5,
+      "size_bytes": 46803
+    },
+    {
+      "dir": "weapons",
+      "file": "hookbomb_impact.ogg",
+      "format": "ogg",
+      "length_s": 3.473,
+      "size_bytes": 34634
+    },
+    {
+      "dir": "weapons",
+      "file": "lasergun_fire.ogg",
+      "format": "ogg",
+      "length_s": 1.25,
+      "size_bytes": 25973
+    },
+    {
+      "dir": "weapons",
+      "file": "laserimpact.ogg",
+      "format": "ogg",
+      "length_s": 0.766,
+      "size_bytes": 9111
+    },
+    {
+      "dir": "weapons",
+      "file": "lgbeam_fire.ogg",
+      "format": "ogg",
+      "length_s": 6.085,
+      "size_bytes": 100811
+    },
+    {
+      "dir": "weapons",
+      "file": "lgbeam_fly.ogg",
+      "format": "ogg",
+      "length_s": 4.564,
+      "size_bytes": 76876
+    },
+    {
+      "dir": "weapons",
+      "file": "mine_det.ogg",
+      "format": "ogg",
+      "length_s": 0.536,
+      "size_bytes": 10447
+    },
+    {
+      "dir": "weapons",
+      "file": "mine_exp.ogg",
+      "format": "ogg",
+      "length_s": 1.939,
+      "size_bytes": 18564
+    },
+    {
+      "dir": "weapons",
+      "file": "mine_fire.ogg",
+      "format": "ogg",
+      "length_s": 1.447,
+      "size_bytes": 14547
+    },
+    {
+      "dir": "weapons",
+      "file": "mine_stick.wav",
+      "format": "wav",
+      "length_s": 0.594,
+      "size_bytes": 52458
+    },
+    {
+      "dir": "weapons",
+      "file": "mine_trigger.wav",
+      "format": "wav",
+      "length_s": 0.371,
+      "size_bytes": 32732
+    },
+    {
+      "dir": "weapons",
+      "file": "minstanexfire.ogg",
+      "format": "ogg",
+      "length_s": 2.4,
+      "size_bytes": 46636
+    },
+    {
+      "dir": "weapons",
+      "file": "missile_fly.ogg",
+      "format": "ogg",
+      "length_s": 2.424,
+      "size_bytes": 43759
+    },
+    {
+      "dir": "weapons",
+      "file": "nexcharge.ogg",
+      "format": "ogg",
+      "length_s": 0.605,
+      "size_bytes": 43024
+    },
+    {
+      "dir": "weapons",
+      "file": "nexfire.ogg",
+      "format": "ogg",
+      "length_s": 1.5,
+      "size_bytes": 33381
+    },
+    {
+      "dir": "weapons",
+      "file": "neximpact.ogg",
+      "format": "ogg",
+      "length_s": 1.56,
+      "size_bytes": 31706
+    },
+    {
+      "dir": "weapons",
+      "file": "nexwhoosh1.ogg",
+      "format": "ogg",
+      "length_s": 2.001,
+      "size_bytes": 39564
+    },
+    {
+      "dir": "weapons",
+      "file": "nexwhoosh2.ogg",
+      "format": "ogg",
+      "length_s": 2.0,
+      "size_bytes": 37513
+    },
+    {
+      "dir": "weapons",
+      "file": "nexwhoosh3.ogg",
+      "format": "ogg",
+      "length_s": 2.4,
+      "size_bytes": 43476
+    },
+    {
+      "dir": "weapons",
+      "file": "reload.ogg",
+      "format": "ogg",
+      "length_s": 1.944,
+      "size_bytes": 39218
+    },
+    {
+      "dir": "weapons",
+      "file": "ric1.ogg",
+      "format": "ogg",
+      "length_s": 2.964,
+      "size_bytes": 27436
+    },
+    {
+      "dir": "weapons",
+      "file": "ric2.ogg",
+      "format": "ogg",
+      "length_s": 2.452,
+      "size_bytes": 23690
+    },
+    {
+      "dir": "weapons",
+      "file": "ric3.ogg",
+      "format": "ogg",
+      "length_s": 1.701,
+      "size_bytes": 16306
+    },
+    {
+      "dir": "weapons",
+      "file": "rocket_det.ogg",
+      "format": "ogg",
+      "length_s": 0.536,
+      "size_bytes": 10447
+    },
+    {
+      "dir": "weapons",
+      "file": "rocket_fire.ogg",
+      "format": "ogg",
+      "length_s": 2.6,
+      "size_bytes": 49200
+    },
+    {
+      "dir": "weapons",
+      "file": "rocket_fly.ogg",
+      "format": "ogg",
+      "length_s": 2.424,
+      "size_bytes": 29066
+    },
+    {
+      "dir": "weapons",
+      "file": "rocket_impact.ogg",
+      "format": "ogg",
+      "length_s": 2.96,
+      "size_bytes": 32751
+    },
+    {
+      "dir": "weapons",
+      "file": "rocket_mode.ogg",
+      "format": "ogg",
+      "length_s": 0.935,
+      "size_bytes": 12964
+    },
+    {
+      "dir": "weapons",
+      "file": "seeker_fire.ogg",
+      "format": "ogg",
+      "length_s": 1.089,
+      "size_bytes": 12223
+    },
+    {
+      "dir": "weapons",
+      "file": "seekerexp1.ogg",
+      "format": "ogg",
+      "length_s": 1.952,
+      "size_bytes": 18692
+    },
+    {
+      "dir": "weapons",
+      "file": "seekerexp2.ogg",
+      "format": "ogg",
+      "length_s": 1.759,
+      "size_bytes": 15898
+    },
+    {
+      "dir": "weapons",
+      "file": "seekerexp3.ogg",
+      "format": "ogg",
+      "length_s": 2.082,
+      "size_bytes": 19023
+    },
+    {
+      "dir": "weapons",
+      "file": "shotgun_fire.ogg",
+      "format": "ogg",
+      "length_s": 2.0,
+      "size_bytes": 38824
+    },
+    {
+      "dir": "weapons",
+      "file": "shotgun_melee.ogg",
+      "format": "ogg",
+      "length_s": 0.833,
+      "size_bytes": 18293
+    },
+    {
+      "dir": "weapons",
+      "file": "strength_fire.ogg",
+      "format": "ogg",
+      "length_s": 2.0,
+      "size_bytes": 37131
+    },
+    {
+      "dir": "weapons",
+      "file": "tag_fire.ogg",
+      "format": "ogg",
+      "length_s": 1.138,
+      "size_bytes": 12035
+    },
+    {
+      "dir": "weapons",
+      "file": "tag_impact.ogg",
+      "format": "ogg",
+      "length_s": 0.766,
+      "size_bytes": 9111
+    },
+    {
+      "dir": "weapons",
+      "file": "tag_rocket_fly.ogg",
+      "format": "ogg",
+      "length_s": 1.714,
+      "size_bytes": 23685
+    },
+    {
+      "dir": "weapons",
+      "file": "tagexp1.ogg",
+      "format": "ogg",
+      "length_s": 1.94,
+      "size_bytes": 18644
+    },
+    {
+      "dir": "weapons",
+      "file": "tagexp2.ogg",
+      "format": "ogg",
+      "length_s": 1.746,
+      "size_bytes": 16737
+    },
+    {
+      "dir": "weapons",
+      "file": "tagexp3.ogg",
+      "format": "ogg",
+      "length_s": 2.071,
+      "size_bytes": 19695
+    },
+    {
+      "dir": "weapons",
+      "file": "tink1.ogg",
+      "format": "ogg",
+      "length_s": 0.64,
+      "size_bytes": 3690
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba1_loopnote-12.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 38212
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba1_loopnote-18.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 36955
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba1_loopnote-6.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 40080
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba1_loopnote0.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 44078
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba1_loopnote12.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 41105
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba1_loopnote18.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 44201
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba1_loopnote24.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 41654
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba1_loopnote6.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 43797
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba2_loopnote-12.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 64471
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba2_loopnote-18.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 59674
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba2_loopnote-6.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 68848
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba2_loopnote0.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 71361
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba2_loopnote12.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 75063
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba2_loopnote18.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 48573
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba2_loopnote24.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 51003
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba2_loopnote6.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 73382
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba_loopnote-12.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 44222
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba_loopnote-18.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 43079
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba_loopnote-6.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 34574
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba_loopnote0.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 33404
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba_loopnote12.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 31757
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba_loopnote18.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 33963
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba_loopnote24.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 35119
+    },
+    {
+      "dir": "weapons",
+      "file": "tuba_loopnote6.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 32870
+    },
+    {
+      "dir": "weapons",
+      "file": "unavailable.ogg",
+      "format": "ogg",
+      "length_s": 0.312,
+      "size_bytes": 11042
+    },
+    {
+      "dir": "weapons",
+      "file": "uzi_fire.ogg",
+      "format": "ogg",
+      "length_s": 1.0,
+      "size_bytes": 22295
+    },
+    {
+      "dir": "weapons",
+      "file": "weapon_switch.ogg",
+      "format": "ogg",
+      "length_s": 0.718,
+      "size_bytes": 18088
+    },
+    {
+      "dir": "weapons",
+      "file": "weaponpickup.ogg",
+      "format": "ogg",
+      "length_s": 0.9,
+      "size_bytes": 18545
+    },
+    {
+      "dir": "weapons",
+      "file": "weaponpickup_new_toys.ogg",
+      "format": "ogg",
+      "length_s": 1.612,
+      "size_bytes": 24787
+    },
+    {
+      "dir": "misc",
+      "file": "armor1.ogg",
+      "format": "ogg",
+      "length_s": 0.751,
+      "size_bytes": 10156
+    },
+    {
+      "dir": "misc",
+      "file": "armor10.ogg",
+      "format": "ogg",
+      "length_s": 1.2,
+      "size_bytes": 14181
+    },
+    {
+      "dir": "misc",
+      "file": "armor17_5.ogg",
+      "format": "ogg",
+      "length_s": 1.5,
+      "size_bytes": 15880
+    },
+    {
+      "dir": "misc",
+      "file": "armor25.ogg",
+      "format": "ogg",
+      "length_s": 1.757,
+      "size_bytes": 17636
+    },
+    {
+      "dir": "misc",
+      "file": "armorimpact.ogg",
+      "format": "ogg",
+      "length_s": 0.745,
+      "size_bytes": 9325
+    },
+    {
+      "dir": "misc",
+      "file": "blind.ogg",
+      "format": "ogg",
+      "length_s": 0.436,
+      "size_bytes": 9539
+    },
+    {
+      "dir": "misc",
+      "file": "bodyimpact1.wav",
+      "format": "wav",
+      "length_s": 0.153,
+      "size_bytes": 13514
+    },
+    {
+      "dir": "misc",
+      "file": "bodyimpact2.wav",
+      "format": "wav",
+      "length_s": 0.171,
+      "size_bytes": 15142
+    },
+    {
+      "dir": "misc",
+      "file": "decreasevalue.wav",
+      "format": "wav",
+      "length_s": 0.292,
+      "size_bytes": 12940
+    },
+    {
+      "dir": "misc",
+      "file": "footstep01.ogg",
+      "format": "ogg",
+      "length_s": 0.343,
+      "size_bytes": 5798
+    },
+    {
+      "dir": "misc",
+      "file": "footstep02.ogg",
+      "format": "ogg",
+      "length_s": 0.326,
+      "size_bytes": 5888
+    },
+    {
+      "dir": "misc",
+      "file": "footstep03.ogg",
+      "format": "ogg",
+      "length_s": 0.5,
+      "size_bytes": 6767
+    },
+    {
+      "dir": "misc",
+      "file": "footstep04.ogg",
+      "format": "ogg",
+      "length_s": 0.508,
+      "size_bytes": 6805
+    },
+    {
+      "dir": "misc",
+      "file": "footstep05.ogg",
+      "format": "ogg",
+      "length_s": 0.321,
+      "size_bytes": 6038
+    },
+    {
+      "dir": "misc",
+      "file": "footstep06.ogg",
+      "format": "ogg",
+      "length_s": 0.525,
+      "size_bytes": 7157
+    },
+    {
+      "dir": "misc",
+      "file": "gib.ogg",
+      "format": "ogg",
+      "length_s": 2.0,
+      "size_bytes": 21838
+    },
+    {
+      "dir": "misc",
+      "file": "gib_splat01.ogg",
+      "format": "ogg",
+      "length_s": 1.324,
+      "size_bytes": 20467
+    },
+    {
+      "dir": "misc",
+      "file": "gib_splat02.ogg",
+      "format": "ogg",
+      "length_s": 1.313,
+      "size_bytes": 16996
+    },
+    {
+      "dir": "misc",
+      "file": "gib_splat03.ogg",
+      "format": "ogg",
+      "length_s": 1.33,
+      "size_bytes": 26782
+    },
+    {
+      "dir": "misc",
+      "file": "gib_splat04.ogg",
+      "format": "ogg",
+      "length_s": 0.892,
+      "size_bytes": 12468
+    },
+    {
+      "dir": "misc",
+      "file": "hit.wav",
+      "format": "wav",
+      "length_s": 0.259,
+      "size_bytes": 22894
+    },
+    {
+      "dir": "misc",
+      "file": "hitground1.ogg",
+      "format": "ogg",
+      "length_s": 0.901,
+      "size_bytes": 11757
+    },
+    {
+      "dir": "misc",
+      "file": "hitground2.ogg",
+      "format": "ogg",
+      "length_s": 0.666,
+      "size_bytes": 9569
+    },
+    {
+      "dir": "misc",
+      "file": "hitground3.ogg",
+      "format": "ogg",
+      "length_s": 0.626,
+      "size_bytes": 9309
+    },
+    {
+      "dir": "misc",
+      "file": "hitground4.ogg",
+      "format": "ogg",
+      "length_s": 0.666,
+      "size_bytes": 9781
+    },
+    {
+      "dir": "misc",
+      "file": "increasevalue.wav",
+      "format": "wav",
+      "length_s": 0.292,
+      "size_bytes": 12940
+    },
+    {
+      "dir": "misc",
+      "file": "invshot.wav",
+      "format": "wav",
+      "length_s": 1.496,
+      "size_bytes": 66042
+    },
+    {
+      "dir": "misc",
+      "file": "itempickup.ogg",
+      "format": "ogg",
+      "length_s": 0.75,
+      "size_bytes": 17250
+    },
+    {
+      "dir": "misc",
+      "file": "itemrespawn.ogg",
+      "format": "ogg",
+      "length_s": 1.0,
+      "size_bytes": 20032
+    },
+    {
+      "dir": "misc",
+      "file": "itemrespawncountdown.ogg",
+      "format": "ogg",
+      "length_s": 1.635,
+      "size_bytes": 10100
+    },
+    {
+      "dir": "misc",
+      "file": "jetpack_fly.ogg",
+      "format": "ogg",
+      "length_s": 2.438,
+      "size_bytes": 27414
+    },
+    {
+      "dir": "misc",
+      "file": "jumppad.ogg",
+      "format": "ogg",
+      "length_s": 2.441,
+      "size_bytes": 21189
+    },
+    {
+      "dir": "misc",
+      "file": "kill.wav",
+      "format": "wav",
+      "length_s": 1.254,
+      "size_bytes": 221298
+    },
+    {
+      "dir": "misc",
+      "file": "mediumhealth.ogg",
+      "format": "ogg",
+      "length_s": 1.123,
+      "size_bytes": 21823
+    },
+    {
+      "dir": "misc",
+      "file": "megahealth.ogg",
+      "format": "ogg",
+      "length_s": 1.8,
+      "size_bytes": 30251
+    },
+    {
+      "dir": "misc",
+      "file": "metalfootstep01.wav",
+      "format": "wav",
+      "length_s": 0.4,
+      "size_bytes": 35332
+    },
+    {
+      "dir": "misc",
+      "file": "metalfootstep02.wav",
+      "format": "wav",
+      "length_s": 0.4,
+      "size_bytes": 35332
+    },
+    {
+      "dir": "misc",
+      "file": "metalfootstep03.wav",
+      "format": "wav",
+      "length_s": 0.423,
+      "size_bytes": 37314
+    },
+    {
+      "dir": "misc",
+      "file": "metalfootstep04.wav",
+      "format": "wav",
+      "length_s": 0.508,
+      "size_bytes": 44870
+    },
+    {
+      "dir": "misc",
+      "file": "metalfootstep05.wav",
+      "format": "wav",
+      "length_s": 0.326,
+      "size_bytes": 28790
+    },
+    {
+      "dir": "misc",
+      "file": "metalfootstep06.wav",
+      "format": "wav",
+      "length_s": 0.525,
+      "size_bytes": 46324
+    },
+    {
+      "dir": "misc",
+      "file": "metalhitground1.ogg",
+      "format": "ogg",
+      "length_s": 0.666,
+      "size_bytes": 9194
+    },
+    {
+      "dir": "misc",
+      "file": "metalhitground2.ogg",
+      "format": "ogg",
+      "length_s": 0.597,
+      "size_bytes": 8589
+    },
+    {
+      "dir": "misc",
+      "file": "metalhitground3.ogg",
+      "format": "ogg",
+      "length_s": 0.666,
+      "size_bytes": 9064
+    },
+    {
+      "dir": "misc",
+      "file": "metalhitground4.ogg",
+      "format": "ogg",
+      "length_s": 0.666,
+      "size_bytes": 9136
+    },
+    {
+      "dir": "misc",
+      "file": "minihealth.ogg",
+      "format": "ogg",
+      "length_s": 0.856,
+      "size_bytes": 16163
+    },
+    {
+      "dir": "misc",
+      "file": "missile_fly.ogg",
+      "format": "ogg",
+      "length_s": 2.424,
+      "size_bytes": 43759
+    },
+    {
+      "dir": "misc",
+      "file": "null.wav",
+      "format": "wav",
+      "length_s": 0.0,
+      "size_bytes": 48
+    },
+    {
+      "dir": "misc",
+      "file": "outwater.wav",
+      "format": "wav",
+      "length_s": 1.449,
+      "size_bytes": 67980
+    },
+    {
+      "dir": "misc",
+      "file": "poweroff.ogg",
+      "format": "ogg",
+      "length_s": 1.5,
+      "size_bytes": 31074
+    },
+    {
+      "dir": "misc",
+      "file": "powerup.ogg",
+      "format": "ogg",
+      "length_s": 31.31,
+      "size_bytes": 521335
+    },
+    {
+      "dir": "misc",
+      "file": "powerup_shield.ogg",
+      "format": "ogg",
+      "length_s": 36.0,
+      "size_bytes": 252394
+    },
+    {
+      "dir": "misc",
+      "file": "shield_respawn.ogg",
+      "format": "ogg",
+      "length_s": 5.5,
+      "size_bytes": 90709
+    },
+    {
+      "dir": "misc",
+      "file": "spawn.ogg",
+      "format": "ogg",
+      "length_s": 3.333,
+      "size_bytes": 30776
+    },
+    {
+      "dir": "misc",
+      "file": "strength_respawn.ogg",
+      "format": "ogg",
+      "length_s": 3.6,
+      "size_bytes": 69115
+    },
+    {
+      "dir": "misc",
+      "file": "talk.wav",
+      "format": "wav",
+      "length_s": 0.093,
+      "size_bytes": 4130
+    },
+    {
+      "dir": "misc",
+      "file": "talk2.wav",
+      "format": "wav",
+      "length_s": 1.496,
+      "size_bytes": 66042
+    },
+    {
+      "dir": "misc",
+      "file": "teleport.ogg",
+      "format": "ogg",
+      "length_s": 2.7,
+      "size_bytes": 49887
+    },
+    {
+      "dir": "misc",
+      "file": "typehit.ogg",
+      "format": "ogg",
+      "length_s": 0.609,
+      "size_bytes": 23396
+    }
+  ],
+  "textures": [
+    {
+      "file": "arc.png",
+      "height": 2048,
+      "size_bytes": 6626445,
+      "width": 2048
+    },
+    {
+      "file": "arc_glow.png",
+      "height": 2048,
+      "size_bytes": 87674,
+      "width": 2048
+    },
+    {
+      "file": "arc_norm.png",
+      "height": 2048,
+      "size_bytes": 3350777,
+      "width": 2048
+    },
+    {
+      "file": "crylink_new.png",
+      "height": 2048,
+      "size_bytes": 4954826,
+      "width": 2048
+    },
+    {
+      "file": "erebusfullbright.png",
+      "height": 2048,
+      "size_bytes": 3398854,
+      "width": 2048
+    },
+    {
+      "file": "erebusfullbright_glow.png",
+      "height": 2048,
+      "size_bytes": 268467,
+      "width": 2048
+    },
+    {
+      "file": "erebusfullbright_norm.png",
+      "height": 2048,
+      "size_bytes": 3615842,
+      "width": 2048
+    },
+    {
+      "file": "fireball.png",
+      "height": 2048,
+      "size_bytes": 4764043,
+      "width": 2048
+    },
+    {
+      "file": "fireball_glow.png",
+      "height": 2048,
+      "size_bytes": 68448,
+      "width": 2048
+    },
+    {
+      "file": "fireball_norm.png",
+      "height": 2048,
+      "size_bytes": 5333535,
+      "width": 2048
+    },
+    {
+      "file": "glsight01.png",
+      "height": 16,
+      "size_bytes": 73,
+      "width": 16
+    },
+    {
+      "file": "glsight01_glow.png",
+      "height": 256,
+      "size_bytes": 15479,
+      "width": 256
+    },
+    {
+      "file": "grenadelauncher.png",
+      "height": 2048,
+      "size_bytes": 2693939,
+      "width": 2048
+    },
+    {
+      "file": "grenadelauncher_glow.png",
+      "height": 2048,
+      "size_bytes": 16592,
+      "width": 2048
+    },
+    {
+      "file": "grenadelauncher_norm.png",
+      "height": 2048,
+      "size_bytes": 5190878,
+      "width": 2048
+    },
+    {
+      "file": "hagar.png",
+      "height": 2048,
+      "size_bytes": 3287041,
+      "width": 2048
+    },
+    {
+      "file": "hagar_glow.png",
+      "height": 1024,
+      "size_bytes": 8098,
+      "width": 1024
+    },
+    {
+      "file": "hagar_norm.png",
+      "height": 2048,
+      "size_bytes": 6628801,
+      "width": 2048
+    },
+    {
+      "file": "hlac_accessory.png",
+      "height": 512,
+      "size_bytes": 156134,
+      "width": 512
+    },
+    {
+      "file": "hlac_accessory_glow.png",
+      "height": 512,
+      "size_bytes": 55096,
+      "width": 512
+    },
+    {
+      "file": "hlac_accessory_norm.png",
+      "height": 512,
+      "size_bytes": 242683,
+      "width": 512
+    },
+    {
+      "file": "hlac_body.png",
+      "height": 1024,
+      "size_bytes": 519749,
+      "width": 1024
+    },
+    {
+      "file": "hlac_body_glow.png",
+      "height": 512,
+      "size_bytes": 85431,
+      "width": 512
+    },
+    {
+      "file": "hlac_body_norm.png",
+      "height": 1024,
+      "size_bytes": 1072066,
+      "width": 1024
+    },
+    {
+      "file": "hlac_glass.png",
+      "height": 64,
+      "size_bytes": 5484,
+      "width": 64
+    },
+    {
+      "file": "hlac_metal.png",
+      "height": 128,
+      "size_bytes": 5350,
+      "width": 128
+    },
+    {
+      "file": "hlac_metal_glow.png",
+      "height": 128,
+      "size_bytes": 433,
+      "width": 128
+    },
+    {
+      "file": "hlac_plasma.png",
+      "height": 64,
+      "size_bytes": 5777,
+      "width": 64
+    },
+    {
+      "file": "hookgun.png",
+      "height": 1024,
+      "size_bytes": 399592,
+      "width": 1024
+    },
+    {
+      "file": "hookgun_norm.png",
+      "height": 1024,
+      "size_bytes": 1505607,
+      "width": 1024
+    },
+    {
+      "file": "laser.png",
+      "height": 2048,
+      "size_bytes": 3069922,
+      "width": 2048
+    },
+    {
+      "file": "minelayer.png",
+      "height": 2048,
+      "size_bytes": 2633365,
+      "width": 2048
+    },
+    {
+      "file": "mnex.png",
+      "height": 2048,
+      "size_bytes": 1525153,
+      "width": 2048
+    },
+    {
+      "file": "mnex_glow.png",
+      "height": 2048,
+      "size_bytes": 36958,
+      "width": 2048
+    },
+    {
+      "file": "mnex_norm.png",
+      "height": 2048,
+      "size_bytes": 2451854,
+      "width": 2048
+    },
+    {
+      "file": "nexgun.png",
+      "height": 2048,
+      "size_bytes": 4707231,
+      "width": 2048
+    },
+    {
+      "file": "nexgun_glow.png",
+      "height": 2048,
+      "size_bytes": 76316,
+      "width": 2048
+    },
+    {
+      "file": "nexgun_norm.png",
+      "height": 2048,
+      "size_bytes": 2045811,
+      "width": 2048
+    },
+    {
+      "file": "portalgun.png",
+      "height": 512,
+      "size_bytes": 326119,
+      "width": 512
+    },
+    {
+      "file": "portalgun_glow.png",
+      "height": 256,
+      "size_bytes": 3113,
+      "width": 256
+    },
+    {
+      "file": "portalgun_norm.png",
+      "height": 512,
+      "size_bytes": 110685,
+      "width": 512
+    },
+    {
+      "file": "rl2.png",
+      "height": 512,
+      "size_bytes": 297020,
+      "width": 512
+    },
+    {
+      "file": "rl2_glow.png",
+      "height": 256,
+      "size_bytes": 3695,
+      "width": 256
+    },
+    {
+      "file": "rl2_norm.png",
+      "height": 512,
+      "size_bytes": 476039,
+      "width": 512
+    },
+    {
+      "file": "seeker.png",
+      "height": 512,
+      "size_bytes": 214115,
+      "width": 512
+    },
+    {
+      "file": "seeker_glow.png",
+      "height": 256,
+      "size_bytes": 4735,
+      "width": 256
+    },
+    {
+      "file": "seeker_norm.png",
+      "height": 512,
+      "size_bytes": 729474,
+      "width": 512
+    },
+    {
+      "file": "shadowhead.png",
+      "height": 1024,
+      "size_bytes": 838881,
+      "width": 1024
+    },
+    {
+      "file": "shadowhead_glow.png",
+      "height": 1024,
+      "size_bytes": 38081,
+      "width": 1024
+    },
+    {
+      "file": "shadowhead_norm.png",
+      "height": 1024,
+      "size_bytes": 806220,
+      "width": 1024
+    },
+    {
+      "file": "shotgun2.png",
+      "height": 1024,
+      "size_bytes": 791831,
+      "width": 1024
+    },
+    {
+      "file": "shotgun2_glow.png",
+      "height": 1024,
+      "size_bytes": 27161,
+      "width": 1024
+    },
+    {
+      "file": "shotgun2_norm.png",
+      "height": 1024,
+      "size_bytes": 1075412,
+      "width": 1024
+    },
+    {
+      "file": "shotgun_sight.png",
+      "height": 256,
+      "size_bytes": 6494,
+      "width": 256
+    },
+    {
+      "file": "shotgun_sight_glow.png",
+      "height": 256,
+      "size_bytes": 6956,
+      "width": 256
+    },
+    {
+      "file": "sniperrifle.png",
+      "height": 2048,
+      "size_bytes": 3368046,
+      "width": 2048
+    },
+    {
+      "file": "sniperrifle_glow.png",
+      "height": 2048,
+      "size_bytes": 98953,
+      "width": 2048
+    },
+    {
+      "file": "tuba.png",
+      "height": 512,
+      "size_bytes": 60749,
+      "width": 512
+    },
+    {
+      "file": "tuba_glow.png",
+      "height": 512,
+      "size_bytes": 9999,
+      "width": 512
+    },
+    {
+      "file": "uzi.png",
+      "height": 1024,
+      "size_bytes": 756089,
+      "width": 1024
+    },
+    {
+      "file": "uzi_glow.png",
+      "height": 1024,
+      "size_bytes": 9732,
+      "width": 1024
+    },
+    {
+      "file": "uzi_norm.png",
+      "height": 1024,
+      "size_bytes": 1205576,
+      "width": 1024
+    }
+  ],
+  "totals": {
+    "audited_bytes": 224968478,
+    "env_textures": 12,
+    "gdshaders": 3,
+    "glb_models": 21,
+    "original_shaders": 8,
+    "originals": 23,
+    "problems": 0,
+    "sound_seconds": 362.0,
+    "sounds": 183,
+    "textures": 62
+  }
+}

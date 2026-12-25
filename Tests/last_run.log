@@ -1,0 +1,217 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+=== GDL TEST SUITE START ===
+PASS [units/data] 1 Xonotic unit = 1/32 m 
+PASS [units/data] gravity 800 u -> 25 m/s^2 25.0
+PASS [units/data] maxspeed 360 u -> 11.25 m/s 
+PASS [units/data] 19 weapons loaded from data/weapons.json n=19
+PASS [units/data] blaster speed 6000 u -> 187.5 m/s 
+PASS [units/data] blaster damage 20 
+PASS [units/data] blaster refire 0.7 s 
+PASS [units/data] shotgun 12 pellets 
+PASS [units/data] shotgun melee range 120 u -> 3.75 m 
+PASS [units/data] machinegun sustained damage 6 
+PASS [units/data] electro combo radius 300 u -> 9.375 m 
+PASS [units/data] move params: gravity 25, maxspeed 11.25, jump 8.125 g=25.000 ms=11.250 jv=8.125
+PASS [units/data] eye height 50 u -> 1.5625 m 1.5625
+PASS [combat] armor blocks 70%: 50 dmg -> armor -35, health -15 hp=85.0 ap=65.0
+PASS [combat] damage result reports health 15 / armor 35 { "health": 15.0, "armor": 35.0, "killed": false, "ignored": false }
+PASS [combat] lethal damage kills and clamps health to 0 hp=0.0
+PASS [combat] died signal emitted once n=1
+PASS [combat] reset() revives with 100 health / 0 armor hp=100.0 ap=0.0
+PASS [combat] health capped at 200 200.0
+PASS [combat] armor capped at 200 200.0
+PASS [combat] heal ignores overflow 
+PASS [movement] body rests on the floor (on_ground) 
+PASS [movement] feet origin sits at y=0 on flat ground y=0.0001
+PASS [movement] ground run reaches Xonotic maxspeed 11.25 m/s speed=11.250
+PASS [movement] 3 s run covers ~33 m dist=33.40
+PASS [movement] friction stops the body (speed < 0.05 within 1.7 s) speed=0.0000 stop_frames=23
+PASS [movement] jump apex ~ 8.125^2/(2*25) = 1.32 m apex=1.254 m
+PASS [movement] lands back on the floor 
+PASS [movement] crouch flag set while crouch held 
+PASS [movement] stand up when crouch released 
+PASS [movement] ground speed before jump ~11.25 v=11.250
+PASS [movement] air strafing accelerates above ground maxspeed (air control) ground=11.250 air_max=16.018 frames=37
+PASS [movement] walks up onto a 0.5 m step and stays on top (stepheight 0.97 m) y=0.501 z=31.40
+PASS [movement] blocked by a wall (body radius keeps it out of the wall) z=30.700 (wall face 30.25)
+PASS [camera] camera node created 
+PASS [camera] yaw 0 looks along -Z (0.0, 0.0, -1.0)
+PASS [camera] mouse motion right turns the view yaw=-0.440
+PASS [camera] pitch clamped to +-89 deg pitch=89.0 deg
+PASS [camera] add_punch sets a punch angle 
+PASS [camera] punch decays over time punch=5.00
+PASS [camera] zoom sets FOV to zoom_fov fov=35.0
+PASS [camera] unzoom restores base FOV fov=90.0
+PASS [camera] aim dir is normalized 
+PASS [camera] yaw -90 deg looks along +X (1.0, 0.0, -0.0)
+PASS [projectile] devastator launches one rocket spawned=1
+PASS [projectile] direct rocket hit deals 80 damage target dmg=80.0 hp=20.0
+PASS [projectile] nearby target takes radial edge damage (less than direct) near dmg=48.2
+PASS [projectile] explosion knockback pushes the nearby body moved=0.266 m
+PASS [projectile] mortar projectile bounces off the floor (upward velocity restored) vy_after=3.96
+PASS [projectile] projectile expires after its lifetime 
+PASS [projectile] minelayer mine sticks to the floor stuck=true
+PASS [projectile] mine detonates when an enemy enters its proximity radius 
+PASS [projectile] mine explosion damages the enemy hp=67.1
+PASS [weapons] blaster fires (energy weapon, no ammo) fired=1
+PASS [weapons] refire cooldown blocks an immediate second shot 
+PASS [weapons] shotgun uses 1 shell shells 50 -> 49
+PASS [weapons] shotgun hitscan pellets hit the target (<= 12 x 4 = 48 dmg) dmg=8.0
+PASS [weapons] machinegun uses 1 bullet bullets 200 -> 199
+PASS [weapons] machinegun first shot deals up to 14 hitscan damage dmg=6.0 res={ "hits": 1, "damage": 6.0, "killed": 0, "first_hit": (-0.011206, 1.595526, 0.491221) }
+PASS [weapons] vortex uses 6 cells cells 50 -> 44
+PASS [weapons] vortex hitscan deals exactly 80 damage dmg=80.00 hp=20.00
+PASS [weapons] rifle secondary fires a 4-shot burst hits=4 dmg=80.0
+PASS [weapons] shotgun secondary melee deals 70 damage at 2 m dmg=70.0
+PASS [weapons] melee does not use shells 
+PASS [weapons] blaster secondary switches to the previous weapon current=vortex
+PASS [weapons] vortex secondary toggles scope zoom 
+PASS [weapons] electro primary launches a bouncing bolt bolts=1
+PASS [weapons] second electro shot detonates the live bolt (combo) detonated=1 exploded=1
+PASS [weapons] combo shot used ammo cells=52 (was 56)
+PASS [weapons] combo explosion uses the combo radius 9.375 m from weapons.json radius=9.375
+PASS [weapons] electro secondary launches 3 bouncing balls spawned=3
+PASS [weapons] blaster fires ammo_used=0
+PASS [weapons] mortar fires ammo_used=2
+PASS [weapons] mortar consumes rockets used=2
+PASS [weapons] devastator fires ammo_used=4
+PASS [weapons] devastator consumes rockets used=4
+PASS [weapons] hagar fires ammo_used=1
+PASS [weapons] hagar consumes rockets used=1
+PASS [weapons] crylink fires ammo_used=3
+PASS [weapons] crylink consumes cells used=3
+PASS [weapons] seeker fires ammo_used=1
+PASS [weapons] seeker consumes rockets used=1
+PASS [weapons] arc fires ammo_used=6
+PASS [weapons] arc consumes cells used=6
+PASS [weapons] hlac fires ammo_used=1
+PASS [weapons] hlac consumes cells used=1
+PASS [weapons] vaporizer fires ammo_used=10
+PASS [weapons] vaporizer consumes cells used=10
+PASS [weapons] fireball fires ammo_used=0
+PASS [weapons] porto fires ammo_used=0
+PASS [weapons] minelayer fires ammo_used=4
+PASS [weapons] minelayer consumes rockets used=4
+PASS [weapons] hook fires ammo_used=5
+PASS [weapons] hook consumes fuel used=5
+PASS [weapons] tuba has no fire mode (skipped honestly) 
+PASS [weapons] firing without ammo dry-fires and emits dry_fire dry=1
+PASS [weapons] next_weapon selects another owned weapon vortex -> arc
+PASS [weapons] prev_weapon returns to the previous weapon arc -> vortex
+PASS [weapons] cannot select an unowned weapon 
+PASS [animation] player_erebus.glb loads as PackedScene 
+PASS [animation] GdlAnimDriver finds the AnimationPlayer in the GLB 
+PASS [animation] Skeleton3D present in the player model 
+PASS [animation] player model has the Xonotic framegroup animations (>= 18) anims=29
+PASS [animation] clip 'idle' exists 
+PASS [animation] clip 'run' exists 
+PASS [animation] clip 'jump' exists 
+PASS [animation] clip 'strafeleft' exists 
+PASS [animation] clip 'straferight' exists 
+PASS [animation] clip 'runbackwards' exists 
+PASS [animation] clip 'duckidle' exists 
+PASS [animation] clip 'dieone' exists 
+PASS [animation] state -> idle 
+PASS [animation] moving forward -> run 
+PASS [animation] moving backward -> runbackwards 
+PASS [animation] moving left -> strafeleft 
+PASS [animation] moving right -> straferight 
+PASS [animation] airborne -> jump 
+PASS [animation] crouch idle -> duckidle 
+PASS [animation] crouch walk -> duckwalk 
+PASS [animation] dead -> dieone 
+PASS [animation] update() plays the 'run' clip run
+PASS [animation] update() crossfades to 'idle' idle
+PASS [animation] play_one_shot plays 'painone' painone
+PASS [animation] one-shot returns to the movement clip idle
+PASS [animation] death plays 'dieone' dieone
+PASS [animation] death during a one-shot switches to 'dieone' dieone
+PASS [animation] GdlPlayer plays 'shoot' when a weapon fires shoot
+PASS [animation] GdlPlayer plays 'painone' when damaged painone
+PASS [ai] rectangle graph has 17 waypoints n=17
+PASS [ai] A* finds a path between opposite waypoints nodes=3 length=39.6 m
+PASS [ai] find_path returns world-space waypoints n=2
+PASS [ai] nearest_index finds the centre waypoint 
+PASS [ai] bot acquires the enemy combatant target=Player
+PASS [ai] bot enters CHASE/ATTACK state [3]
+PASS [ai] bot fires at the enemy shots=5
+PASS [ai] bot navigates (moves from its spawn) moved=21.32 m
+PASS [ai] bot hits the enemy hp=0.0 deaths=1 shots=5
+PASS [ai] path planner ran (info) replans=3
+PASS [vfx] effect presets loaded from data/effects.json presets=13
+PASS [vfx] explode() spawns an effect active=1
+PASS [vfx] impact() spawns flash + sparks 
+PASS [vfx] muzzle() spawns a flash 
+PASS [vfx] sparks() starts a one-shot particle burst amount=12
+PASS [vfx] beam() creates a beam mesh 
+PASS [vfx] play_preset('laser_impact') works from effectinfo data 
+PASS [vfx] unknown preset returns false 
+PASS [vfx] effects_spawned counter tracks created effects n=7
+PASS [audio] audio bank indexes the extracted Xonotic sounds sounds=182
+PASS [audio] first sound resolves to a stream rocket_det
+PASS [audio] play() returns an AudioStreamPlayer playing=true
+PASS [audio] play_at() returns a positional AudioStreamPlayer3D playing=true
+PASS [audio] play(..., loop=true) uses a looping 2D stream loop=true
+PASS [audio] play_at(..., loop=true) uses a looping positional stream loop=true
+PASS [audio] unknown sound names are reported in missing 
+PASS [hud] HUD binds to the player 
+PASS [hud] HUD snapshot shows health 100 / armor 0 100.0/0.0
+PASS [hud] HUD shows blaster with infinite ammo blaster ∞
+PASS [hud] crosshair gap computed gap=4.0
+PASS [hud] crosshair opens with movement speed 4.0 -> 16.1
+PASS [hud] notify() queues a HUD message 
+PASS [hud] HUD reflects damage taken health=70.0
+PASS [hud] damage flash activated flash=0.96
+PASS [networking] 30 commands predicted and simulated on the server 
+PASS [networking] client prediction matches the server without divergence err=0.00000 m
+PASS [networking] stale snapshot (seq 20) triggers a correction err=2.225 m
+PASS [networking] 10 unacknowledged commands replayed reruns=10
+PASS [networking] after reconciliation + replay the client matches the server again err=0.00000 m
+PASS [networking] in-sync snapshot does not trigger a correction err=0.00000 m
+PASS [networking] acknowledged commands were dropped from the pending buffer pending=0
+PASS [networking] diverged client is snapped back to the authoritative position err_before=3.00 m after=0.00000 m
+PASS [networking] reconciliation counter n=2
+PASS [assets] 21 converted weapon/player GLBs present n=21
+PASS [assets] all 21 GLBs load as PackedScene 21/21
+PASS [assets] player_erebus.glb: animations baked anims=29
+PASS [assets] player_erebus.glb: skeleton bones bones=60
+PASS [assets] player_erebus.glb: skinned mesh present 
+PASS [assets] 12 environment textures (6 albedo + 6 normal PNG) n=12
+PASS [assets] env_texture() resolves albedo + normal maps 
+PASS [assets] 57 extracted weapon/item/player textures n=62
+PASS [assets] extracted OGG sounds present (weapons + misc) n=162
+PASS [assets] data file present: weapons.json 
+PASS [assets] data file present: effects.json 
+PASS [assets] data file present: animations.json 
+PASS [assets] data file present: extraction_manifest.json 
+PASS [assets] original Xonotic model files kept 
+PASS [assets] original shader files kept 
+PASS [assets] load_model('weapon_shotgun.glb') returns a scaled visual root with meshes 
+PASS [assets] input actions registered created=21
+PASS [assets] gdl_forward bound to W and Up 
+PASS [assets] make_material builds a StandardMaterial3D from a dictionary 
+PASS [assets] quake +X forward -> Godot -Z forward (0.0, 0.0, -1.0)
+PASS [assets] quake<->godot round trip 
+PASS [assets] 3 GDL shaders present 
+PASS [integration] demo_arena.tscn loads 
+PASS [integration] demo builds the human player 
+PASS [integration] demo spawns 2 bots n=2
+PASS [integration] bots have brains 
+PASS [integration] HUD, VFX and audio managers exist 
+PASS [integration] player has the animated erebus model attached 
+PASS [integration] player camera is the active camera 
+INTEGRATION STATS: {"bot_shots":[9,8],"bot_states":[3,3],"effects":55,"effects_total":59,"frames":481,"game_avg_frame_ms":16.6666666666666,"node_count":133,"orphans":0.0,"player_alive":true,"player_damage_taken":260.0,"player_deaths":2,"player_health":60.0,"seconds":8.01666666666664,"sounds":31,"sounds_total":33,"wall_ms_per_frame":0.803677754677755}
+PASS [integration] weapon shots produced VFX effects during the match effects=55
+PASS [integration] weapon shots played sounds during the match sounds=31
+PASS [integration] bots fired weapons during the match shots=17 states=[3, 3]
+PASS [integration] bots damaged the player during the match damage_taken=260.0 deaths=2
+PASS [integration] no runaway orphan nodes orphans=0 nodes=133
+PASS [integration] demo arena keeps running a second round orphans=0
+PASS [performance] movement step cost is small (< 2 ms per 60 Hz tick) 0.036 ms/step (600 steps)
+PASS [performance] weapon definition lookup < 1 ms 0.8087 ms/lookup (10000 lookups)
+=== GDL TEST SUITE RESULT: passed=208 failed=0 time=7.6s ===
+WARNING: 36 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -1,0 +1,281 @@
+{
+  "schema": "gdl.test_stats.v1",
+  "generated_by": "Tools/make_test_stats.py",
+  "sources": [
+    "Tests/run_tests.gd",
+    "Tests/last_run.log"
+  ],
+  "engine": "Godot 4.8.stable.official (headless, Linux)",
+  "command": "godot --headless --fixed-fps 60 --path <project> -s Tests/run_tests.gd",
+  "reported_by_runner": {
+    "passed": 208,
+    "failed": 0,
+    "seconds": 7.6
+  },
+  "recounted_from_log": {
+    "pass_lines": 208,
+    "fail_lines": 0,
+    "total_checks": 208,
+    "matches_runner_summary": true
+  },
+  "static_analysis": {
+    "check_call_sites": 178,
+    "note": "`func _check(` definition is not a check; only the call sites inside the suites are counted.",
+    "static_call_sites_per_suite": {
+      "units/data": 13,
+      "combat": 8,
+      "movement": 13,
+      "camera": 10,
+      "projectile": 9,
+      "weapons": 25,
+      "animation": 22,
+      "ai": 10,
+      "vfx": 9,
+      "audio": 7,
+      "hud": 8,
+      "networking": 9,
+      "assets": 20,
+      "integration": 13,
+      "performance": 2
+    }
+  },
+  "counting_rules": [
+    "One _check() call that runs N times prints N PASS/FAIL lines and counts as N checks.",
+    "The runner counts a check when _check() is executed, so the passed/failed counters equal PASS/FAIL lines in the log.",
+    "Tests/check_scripts.gd (compile check) is a separate tool and is NOT part of the suite total.",
+    "Non-check lines of the log (engine banner, START, INTEGRATION STATS, RESULT, exit warnings) are NOT checks."
+  ],
+  "loop_expanded_sites": [
+    {
+      "source_line": 540,
+      "title": "tuba has no fire mode (skipped honestly)",
+      "loop": "for wid in ammo_map.keys()  (14 weapons; tuba branch)",
+      "static_call_sites": 1,
+      "executed_checks": 1,
+      "extra_checks": 0
+    },
+    {
+      "source_line": 542,
+      "title": "%s fires",
+      "loop": "for wid in ammo_map.keys()  (13 weapons that have a fire mode)",
+      "static_call_sites": 1,
+      "executed_checks": 13,
+      "extra_checks": 12
+    },
+    {
+      "source_line": 544,
+      "title": "%s consumes %s",
+      "loop": "for wid in ammo_map.keys()  (10 weapons with an ammo type)",
+      "static_call_sites": 1,
+      "executed_checks": 10,
+      "extra_checks": 9
+    },
+    {
+      "source_line": 589,
+      "title": "clip '%s' exists",
+      "loop": "for clip in [idle, run, jump, strafeleft, straferight, runbackwards, duckidle, dieone]",
+      "static_call_sites": 1,
+      "executed_checks": 8,
+      "extra_checks": 7
+    },
+    {
+      "source_line": 866,
+      "title": "data file present: %s",
+      "loop": "for f in [weapons.json, effects.json, animations.json, extraction_manifest.json]",
+      "static_call_sites": 1,
+      "executed_checks": 4,
+      "extra_checks": 3
+    },
+    {
+      "source_line": 822,
+      "title": "GLB loads: %s",
+      "loop": "for m in models  (failure-only branch; all 21 GLBs load, so it prints nothing)",
+      "static_call_sites": 1,
+      "executed_checks": 0,
+      "extra_checks": -1
+    }
+  ],
+  "reconciliation": {
+    "formula": "executed = static_call_sites(178) - loop_call_sites(6) + loop_iterations(1+13+10+8+4+0 = 36); the failure-only GLB branch contributes 0",
+    "static_call_sites": 178,
+    "loop_call_sites": 6,
+    "loop_iterations_total": 36,
+    "never_executed_call_sites": 1,
+    "computed_total": 208
+  },
+  "suites": {
+    "units/data": {
+      "static_call_sites": 13,
+      "executed_checks": 13,
+      "passed": 13,
+      "failed": 0,
+      "loop_generated_checks": 0
+    },
+    "combat": {
+      "static_call_sites": 8,
+      "executed_checks": 8,
+      "passed": 8,
+      "failed": 0,
+      "loop_generated_checks": 0
+    },
+    "movement": {
+      "static_call_sites": 13,
+      "executed_checks": 13,
+      "passed": 13,
+      "failed": 0,
+      "loop_generated_checks": 0
+    },
+    "camera": {
+      "static_call_sites": 10,
+      "executed_checks": 10,
+      "passed": 10,
+      "failed": 0,
+      "loop_generated_checks": 0
+    },
+    "projectile": {
+      "static_call_sites": 9,
+      "executed_checks": 9,
+      "passed": 9,
+      "failed": 0,
+      "loop_generated_checks": 0
+    },
+    "weapons": {
+      "static_call_sites": 25,
+      "executed_checks": 46,
+      "passed": 46,
+      "failed": 0,
+      "loop_generated_checks": 21
+    },
+    "animation": {
+      "static_call_sites": 22,
+      "executed_checks": 29,
+      "passed": 29,
+      "failed": 0,
+      "loop_generated_checks": 7
+    },
+    "ai": {
+      "static_call_sites": 10,
+      "executed_checks": 10,
+      "passed": 10,
+      "failed": 0,
+      "loop_generated_checks": 0
+    },
+    "vfx": {
+      "static_call_sites": 9,
+      "executed_checks": 9,
+      "passed": 9,
+      "failed": 0,
+      "loop_generated_checks": 0
+    },
+    "audio": {
+      "static_call_sites": 7,
+      "executed_checks": 7,
+      "passed": 7,
+      "failed": 0,
+      "loop_generated_checks": 0
+    },
+    "hud": {
+      "static_call_sites": 8,
+      "executed_checks": 8,
+      "passed": 8,
+      "failed": 0,
+      "loop_generated_checks": 0
+    },
+    "networking": {
+      "static_call_sites": 9,
+      "executed_checks": 9,
+      "passed": 9,
+      "failed": 0,
+      "loop_generated_checks": 0
+    },
+    "assets": {
+      "static_call_sites": 20,
+      "executed_checks": 22,
+      "passed": 22,
+      "failed": 0,
+      "loop_generated_checks": 2
+    },
+    "integration": {
+      "static_call_sites": 13,
+      "executed_checks": 13,
+      "passed": 13,
+      "failed": 0,
+      "loop_generated_checks": 0
+    },
+    "performance": {
+      "static_call_sites": 2,
+      "executed_checks": 2,
+      "passed": 2,
+      "failed": 0,
+      "loop_generated_checks": 0
+    }
+  },
+  "totals": {
+    "executed_checks": 208,
+    "passed": 208,
+    "failed": 0,
+    "suites": 15
+  },
+  "compile_check": {
+    "tool": "Tests/check_scripts.gd",
+    "scripts": 22,
+    "ok": 22,
+    "bad": 0,
+    "note": "separate from the suite total; see Documentation/04_TEST_REPORT.md"
+  },
+  "integration_run_stats": {
+    "bot_shots": [
+      9,
+      8
+    ],
+    "bot_states": [
+      3,
+      3
+    ],
+    "effects": 55,
+    "effects_total": 59,
+    "frames": 481,
+    "game_avg_frame_ms": 16.6666666666666,
+    "node_count": 133,
+    "orphans": 0.0,
+    "player_alive": true,
+    "player_damage_taken": 260.0,
+    "player_deaths": 2,
+    "player_health": 60.0,
+    "seconds": 8.01666666666664,
+    "sounds": 31,
+    "sounds_total": 33,
+    "wall_ms_per_frame": 0.803677754677755
+  },
+  "log_non_check_lines": [
+    "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+    "",
+    "=== GDL TEST SUITE START ===",
+    "INTEGRATION STATS: {\"bot_shots\":[9,8],\"bot_states\":[3,3],\"effects\":55,\"effects_total\":59,\"frames\":481,\"game_avg_frame_ms\":16.6666666666666,\"node_count\":133,\"orphans\":0.0,\"player_alive\":true,\"player_damage_taken\":260.0,\"player_deaths\":2,\"player_health\":60.0,\"seconds\":8.01666666666664,\"sounds\":31,\"sounds_total\":33,\"wall_ms_per_frame\":0.803677754677755}",
+    "=== GDL TEST SUITE RESULT: passed=208 failed=0 time=7.6s ===",
+    "WARNING: 36 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "   at: cleanup (core/object/object.cpp:2609)",
+    "ERROR: 4 resources still in use at exit (run with --verbose for details).",
+    "   at: clear (core/io/resource.cpp:822)"
+  ],
+  "previous_202_contradiction": {
+    "reported_passed_before_this_audit": 202,
+    "sum_of_the_15_suite_counts_before_this_audit": 202,
+    "claimed_other_total": 209,
+    "finding": "The 15 suite rows add up to 202, not 209, and the log of that run has exactly 202 PASS lines. No file in the repository records 209 checks. 209 cannot be rebuilt from the log or from the suite table; it is not a real check count (it is 7 above the sum, consistent with adding non-check lines such as the engine banner, START/RESULT lines and the 4 exit warnings, or a sum slip). The 6 checks added in this audit (3 animation, 2 audio, 1 weapon) bring the real total to 208."
+  },
+  "audit_2026_12_25_changes": {
+    "checks_added": [
+      "weapons: prev_weapon returns to the previous weapon",
+      "animation: death during a one-shot switches to 'dieone'",
+      "animation: GdlPlayer plays 'shoot' when a weapon fires",
+      "animation: GdlPlayer plays 'painone' when damaged",
+      "audio: play(..., loop=true) uses a looping 2D stream",
+      "audio: play_at(..., loop=true) uses a looping positional stream"
+    ],
+    "notes": [
+      "Animation 26 -> 29, audio 5 -> 7, weapons 45 -> 46; all other suites unchanged.",
+      "Tests/last_run.log was replaced by the new run (208 PASS / 0 FAIL, no SCRIPT ERROR lines)."
+    ]
+  }
+}

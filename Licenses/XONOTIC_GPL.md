@@ -29,14 +29,14 @@ Consequences for this library:
 | Weapon view models (19) | `models/weapons/*.md3` | `3D Models & Assets/xonotic/original/*.md3` | `models/weapon_*.glb` | GPL-3.0-or-later |
 | Player model Erebus + LOD2 | `models/player/erebus.iqm`, `erebus_lod2.iqm`, `*.skin` | `original/player_erebus*.iqm`, `*.skin` | `models/player_erebus*.glb` | GPL-3.0-or-later |
 | Player animation framegroups | `models/player/erebus*.framegroups` | — (baked into GLB) | `data/animations.json` | GPL-3.0-or-later |
-| Weapon skin textures (57 PNG) | `textures/*` | — | `Materials & Textures/xonotic/textures/`, copied next to GLBs | GPL-3.0-or-later |
+| Weapon skin textures (62 PNG) | `textures/*`, `models/weapons/mnex*.tga` | — | `Materials & Textures/xonotic/textures/`, copied next to GLBs | GPL-3.0-or-later |
 | Environment materials (6 × albedo + normal) | `textures/*` | — | `Materials & Textures/xonotic/env/` | GPL-3.0-or-later |
 | Sounds (183) | `sound/weapons/*`, `sound/misc/*` | — | `Audio/xonotic/weapons/`, `Audio/xonotic/misc/` | GPL-3.0-or-later |
 | Shader scripts (8) | `scripts/*.shader` | `Shaders & Lighting/xonotic_originals/` | — (reference) | GPL-3.0-or-later |
 | Balance / physics data | `bal-wep-xonotic.cfg`, `balance-xonotic.cfg`, `physics.cfg`, `weapons/*.qh` | — | `data/weapons.json` | GPL-3.0-or-later |
 | Effect definitions | `effectinfo.qh`/`effects*.cfg` | — | `data/effects.json` | GPL-3.0-or-later |
 
-`data/extraction_manifest.json` lists every extracted file with its source path, size and SHA-256.
+`data/extraction_manifest.json` lists every extracted file with its source path, size and SHA-256 (278 entries, verified by `Tools/verify_manifest.py`).
 
 ## 3. What was verified before publishing
 

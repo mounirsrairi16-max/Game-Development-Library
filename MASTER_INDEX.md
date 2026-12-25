@@ -8,6 +8,9 @@ GDScript 4; all art was converted to Godot formats and the originals are kept.
 - Provenance + licenses: [`Licenses/XONOTIC_GPL.md`](Licenses/XONOTIC_GPL.md), [`Documentation/03_PROVENANCE_AND_LICENSES.md`](Documentation/03_PROVENANCE_AND_LICENSES.md)
 - Test report: [`Documentation/04_TEST_REPORT.md`](Documentation/04_TEST_REPORT.md), raw log [`Tests/last_run.log`](Tests/last_run.log)
 - How to build a new game with the library: [`Documentation/05_USAGE_WORKFLOW.md`](Documentation/05_USAGE_WORKFLOW.md)
+- Completeness audit (what is complete / partial / excluded): [`Documentation/07_COMPLETENESS_AUDIT.md`](Documentation/07_COMPLETENESS_AUDIT.md)
+- Unified test statistics: [`Tests/test_stats.json`](Tests/test_stats.json) (208 checks, 178 static call sites, 6 loop-expanded sites)
+- Published files and release assets: [`PUBLISH_STATUS.md`](PUBLISH_STATUS.md)
 
 ## 1. Quick start
 
@@ -15,8 +18,11 @@ GDScript 4; all art was converted to Godot formats and the originals are kept.
 # Godot 4.4+ (tested on 4.8 headless), open Game-Development-Library/ as a project
 godot --path Game-Development-Library --import          # import assets
 godot --path Game-Development-Library                   # run Examples/demo_arena (main scene)
-godot --headless --fixed-fps 60 --path Game-Development-Library -s Tests/run_tests.gd   # 202 checks
-godot --headless --path Game-Development-Library -s Tests/check_scripts.gd              # compile check
+godot --headless --fixed-fps 60 --path Game-Development-Library -s Tests/run_tests.gd   # 208 checks
+godot --headless --path Game-Development-Library -s Tests/check_scripts.gd              # compile check (23 scripts)
+godot --headless --path Game-Development-Library -s Tests/check_assets.gd               # asset audit (0 problems)
+python Tools/verify_manifest.py                                                           # SHA-256 of 278 files
+python Tools/make_test_stats.py                                                           # recount tests from the log
 ```
 
 Unit convention: **1 Xonotic unit (u) = 1/32 m** (`GdlUnits.SCALE = 0.03125`). Godot is Y-up; the
@@ -34,7 +40,7 @@ step height 31 u → 0.96875 m, eye height 1.5625 m, player hull 1.0 × 1.0 × 1
 | `AI/` | Waypoint graph (A*), bot brain (target, line of sight, aim, chase, fire) | `GdlWaypointGraph`, `GdlBotBrain` |
 | `Animations/` | Clip selection and playback driver over Godot `AnimationPlayer` | `GdlAnimDriver` |
 | `3D Models & Assets/` | 21 GLB (19 weapons + player Erebus + LOD2), skin textures, **originals** (MD3/IQM/skin) | `3D Models & Assets/xonotic/models/` |
-| `Materials & Textures/` | 57 weapon/player textures (PNG) + 6 environment materials (albedo + normal) | `Materials & Textures/xonotic/` |
+| `Materials & Textures/` | 62 weapon/player textures (PNG) + 6 environment materials (albedo + normal) | `Materials & Textures/xonotic/` |
 | `Shaders & Lighting/` | Fresnel glow, fullbright, arena grid + the 8 original Xonotic shader scripts | `gdl_*.gdshader`, `xonotic_originals/` |
 | `VFX/` | Data-driven effect presets (13) built from `data/effects.json`; impact, explosion, muzzle, sparks, beams, lights | `GdlVfx` |
 | `Audio/` | 183 sounds (weapons, footsteps, items, pickups) + pooled non-positional/positional manager | `GdlAudioManager` |
@@ -43,14 +49,14 @@ step height 31 u → 0.96875 m, eye height 1.5625 m, player hull 1.0 × 1.0 × 1
 | `Godot Adapters/` | Unit conversion, Quake→Godot angle/input map, model/material/texture loaders | `GdlXonoticAdapter` |
 | `Examples/` | Playable demo arena (player + 2 bots, full systems, automated stats run) | `Examples/demo_arena/demo_arena.tscn` |
 | `data/` | Extracted, unit-converted game data (JSON) + extraction manifest | `weapons.json`, `effects.json`, `animations.json`, `extraction_manifest.json` |
-| `Tools/` | Reproducible extraction and IQM/MD3 → GLB conversion | `xonotic_extract.py`, `model2gltf.py` |
-| `Tests/` | Headless test suite (202 checks), compile check, last log | `run_tests.gd` |
+| `Tools/` | Reproducible extraction and IQM/MD3 → GLB conversion, manifest verifier, test-statistics builder, catalog builder | `xonotic_extract.py`, `model2gltf.py`, `verify_manifest.py`, `make_test_stats.py`, `make_catalog.py` |
+| `Tests/` | Headless test suite (208 checks), compile check (23 scripts), asset audit, last log, `test_stats.json`, `asset_audit.json` | `run_tests.gd` |
 | `Documentation/` | Architecture, units, provenance, test report, usage workflow, limits | `Documentation/*.md` |
 | `Licenses/` | Xonotic GPL-3.0-or-later notice and per-material notes | `Licenses/XONOTIC_GPL.md` |
 
 ## 3. Components (package = code + data + assets + tests)
 
-Status legend: **tested** = exercised by `Tests/run_tests.gd` in Godot 4.8 headless (202/202 pass).
+Status legend: **tested** = exercised by `Tests/run_tests.gd` in Godot 4.8 headless (208/208 pass).
 Nothing is marked tested unless the suite ran it.
 
 | # | Package | Files | Depends on | Tested in suite | Status |
@@ -84,7 +90,7 @@ Nothing is marked tested unless the suite ran it.
 - **Add a weapon**: copy its entry of `data/weapons.json` (already in metres) or add a
   `GdlWeaponDef` and call `weapon_system.give_weapon(id)`.
 - **Explosion / impact effects**: `GdlVfx.play_preset("rocket_explode", position, normal)`.
-- **Sound**: `GdlAudioManager.play_at("weapons/rocket_fire.ogg", pos)`.
+- **Sound**: `GdlAudioManager.play("weapons/rocket_fire.ogg", position)`.
 - **Bot**: `GdlBotBrain.setup(body, weapons, graph, target)`.
 - **Network**: `GdlNetMovement.make_command/predict/reconcile` with `GdlPlayerMovement.step(dt)`.
 - **Rebuild assets from Xonotic**: `python Tools/xonotic_extract.py --help`.

@@ -1,0 +1,2027 @@
+{
+ "source": {
+  "file": "effectinfo.txt",
+  "repository": "https://github.com/xonotic/xonotic-data.pk3dir",
+  "license": "GPL-3.0-or-later",
+  "note": "Particle textures referenced by 'tex' are glyph indexes into particles/particlefont.tga (not shipped here; GDL VFX uses its own soft-dot gradient)"
+ },
+ "presets": {
+  "laser_impact": {
+   "source": "effectinfo.txt (generated from qcsrc/common/effects/effectinfo_*.qc)",
+   "note": "laser_impact blocks: decal light flash + static burst + sparks + smoke",
+   "title": "Blaster impact",
+   "emitters": [
+    {
+     "type": "decal",
+     "count": 1,
+     "tex": [
+      47,
+      47
+     ],
+     "size": [
+      24.0,
+      24.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "origin_jitter": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "light_color": [
+      8.0,
+      0.4,
+      0.4
+     ],
+     "light_radius": 200.0,
+     "light_radius_fade": 500.0
+    },
+    {
+     "type": "static",
+     "count": 1,
+     "tex": [
+      39,
+      39
+     ],
+     "size": [
+      24.0,
+      24.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      4.0
+     ],
+     "color": [
+      [
+       1.0,
+       0.12549019607843137,
+       0.06274509803921569
+      ],
+      [
+       1.0,
+       0.12549019607843137,
+       0.06274509803921569
+      ]
+     ]
+    },
+    {
+     "type": "spark",
+     "count": 128,
+     "size": [
+      4.0,
+      4.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      4.0
+     ],
+     "color": [
+      [
+       0.5019607843137255,
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.5019607843137255,
+       0.12549019607843137
+      ]
+     ],
+     "velocity_jitter": [
+      256.0,
+      256.0,
+      256.0
+     ],
+     "air_friction": 6.0
+    },
+    {
+     "type": "smoke",
+     "count": 4,
+     "tex": [
+      48,
+      55
+     ],
+     "size": [
+      12.0,
+      12.0
+     ],
+     "size_increase": 6.0,
+     "alpha": [
+      0.5,
+      1.0,
+      1.0
+     ],
+     "color": [
+      [
+       0.5019607843137255,
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.5019607843137255,
+       0.12549019607843137
+      ]
+     ],
+     "velocity_jitter": [
+      16.0,
+      16.0,
+      16.0
+     ],
+     "origin_jitter": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "velocity_multiplier": 0.01
+    }
+   ]
+  },
+  "laser_muzzleflash": {
+   "source": "effectinfo.txt (generated from qcsrc/common/effects/effectinfo_*.qc)",
+   "note": "laser_muzzleflash blocks",
+   "title": "Blaster muzzle flash",
+   "emitters": [
+    {
+     "type": "smoke",
+     "count": 1,
+     "tex": [
+      65,
+      65
+     ],
+     "size": [
+      10.0,
+      15.0
+     ],
+     "size_increase": -100.0,
+     "alpha": [
+      1.0,
+      2.0,
+      24.53125
+     ],
+     "color": [
+      [
+       0.8,
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "air_friction": 10.0,
+     "light_color": [
+      3.0,
+      0.1,
+      0.1
+     ],
+     "light_radius": 200.0,
+     "light_radius_fade": 2000.0
+    },
+    {
+     "type": "spark",
+     "count": 3,
+     "tex": [
+      43,
+      43
+     ],
+     "size": [
+      5.0,
+      7.0
+     ],
+     "size_increase": -100.0,
+     "alpha": [
+      1.0,
+      2.0,
+      24.53125
+     ],
+     "color": [
+      [
+       0.7058823529411765,
+       0.25882352941176473,
+       0.08235294117647059
+      ],
+      [
+       1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "velocity_jitter": [
+      150.0,
+      150.0,
+      150.0
+     ],
+     "origin_jitter": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "air_friction": 10.0,
+     "velocity_multiplier": 0.2
+    },
+    {
+     "type": "spark",
+     "count": 6,
+     "tex": [
+      8,
+      15
+     ],
+     "size": [
+      7.0,
+      9.0
+     ],
+     "size_increase": -100.0,
+     "alpha": [
+      1.0,
+      2.0,
+      24.53125
+     ],
+     "color": [
+      [
+       1.0,
+       0.25882352941176473,
+       0.0
+      ],
+      [
+       1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "velocity_jitter": [
+      100.0,
+      100.0,
+      100.0
+     ],
+     "origin_jitter": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "air_friction": 12.0,
+     "velocity_multiplier": 0.2
+    }
+   ]
+  },
+  "shotgun_impact": {
+   "source": "effectinfo.txt (generated from qcsrc/common/effects/effectinfo_*.qc)",
+   "note": "shotgun_impact blocks",
+   "title": "Shotgun impact",
+   "emitters": [
+    {
+     "type": "decal",
+     "count": 1,
+     "tex": [
+      56,
+      59
+     ],
+     "size": [
+      5.0,
+      8.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "origin_jitter": [
+      10.0,
+      10.0,
+      10.0
+     ]
+    },
+    {
+     "type": "alphastatic",
+     "count": 1,
+     "tex": [
+      0,
+      8
+     ],
+     "size": [
+      10.0,
+      20.0
+     ],
+     "size_increase": 25.0,
+     "alpha": [
+      1.171875,
+      2.1484375,
+      2.953125
+     ],
+     "color": [
+      [
+       0.2784313725490196,
+       0.22745098039215686,
+       0.21568627450980393
+      ],
+      [
+       0.043137254901960784,
+       0.0392156862745098,
+       0.027450980392156862
+      ]
+     ],
+     "velocity_jitter": [
+      150.0,
+      150.0,
+      150.0
+     ],
+     "air_friction": 5.0,
+     "velocity_multiplier": 0.2
+    },
+    {
+     "type": "alphastatic",
+     "count": 0,
+     "tex": [
+      36,
+      36
+     ],
+     "size": [
+      10.0,
+      11.0
+     ],
+     "size_increase": 74.0,
+     "alpha": [
+      0.78125,
+      1.3671875,
+      1.953125
+     ],
+     "color": [
+      [
+       0.12549019607843137,
+       0.11372549019607843,
+       0.10196078431372549
+      ],
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "velocity_jitter": [
+      11.0,
+      11.0,
+      11.0
+     ],
+     "air_friction": 5.0,
+     "bounce": 6.0,
+     "velocity_multiplier": 0.03
+    },
+    {
+     "type": "spark",
+     "count": 0,
+     "tex": [
+      40,
+      40
+     ],
+     "size": [
+      0.6,
+      0.6
+     ],
+     "alpha": [
+      0.0,
+      1.390625,
+      1.046875
+     ],
+     "color": [
+      [
+       0.9921568627450981,
+       1.0,
+       0.8509803921568627
+      ],
+      [
+       0.9921568627450981,
+       1.0,
+       0.8509803921568627
+      ]
+     ],
+     "velocity_jitter": [
+      200.0,
+      200.0,
+      200.0
+     ],
+     "origin_jitter": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "air_friction": 1.1,
+     "bounce": 1.5,
+     "gravity": 1.0,
+     "velocity_multiplier": 0.2
+    }
+   ]
+  },
+  "shotgun_muzzleflash": {
+   "source": "effectinfo.txt (generated from qcsrc/common/effects/effectinfo_*.qc)",
+   "note": "shotgun_muzzleflash blocks",
+   "title": "Shotgun muzzle flash",
+   "emitters": [
+    {
+     "type": "smoke",
+     "count": 1,
+     "tex": [
+      0,
+      8
+     ],
+     "size": [
+      5.0,
+      5.0
+     ],
+     "size_increase": 12.0,
+     "alpha": [
+      1.0,
+      1.0,
+      2.0
+     ],
+     "color": [
+      [
+       0.12549019607843137,
+       0.12549019607843137,
+       0.12549019607843137
+      ],
+      [
+       0.25098039215686274,
+       0.25098039215686274,
+       0.25098039215686274
+      ]
+     ],
+     "velocity_jitter": [
+      6.0,
+      6.0,
+      6.0
+     ],
+     "origin_jitter": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "velocity_multiplier": 0.05,
+     "light_color": [
+      2.0,
+      1.5,
+      0.2
+     ],
+     "light_radius": 200.0,
+     "light_radius_fade": 2000.0
+    },
+    {
+     "type": "spark",
+     "count": 16,
+     "tex": [
+      48,
+      55
+     ],
+     "size": [
+      10.0,
+      20.0
+     ],
+     "alpha": [
+      0.0,
+      0.5,
+      4.0
+     ],
+     "color": [
+      [
+       1.0,
+       0.8588235294117647,
+       0.5882352941176471
+      ],
+      [
+       1.0,
+       0.32941176470588235,
+       0.0
+      ]
+     ],
+     "velocity_jitter": [
+      100.0,
+      100.0,
+      100.0
+     ],
+     "origin_jitter": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "air_friction": 5.0,
+     "velocity_multiplier": 0.5
+    }
+   ]
+  },
+  "machinegun_impact": {
+   "source": "effectinfo.txt (generated from qcsrc/common/effects/effectinfo_*.qc)",
+   "note": "machinegun_impact blocks",
+   "title": "Machinegun impact",
+   "emitters": [
+    {
+     "type": "decal",
+     "count": 1,
+     "tex": [
+      56,
+      59
+     ],
+     "size": [
+      5.0,
+      5.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "origin_jitter": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "light_color": [
+      6.0,
+      3.6,
+      0.6
+     ],
+     "light_radius": 80.0,
+     "light_radius_fade": 800.0
+    },
+    {
+     "type": "alphastatic",
+     "count": 1,
+     "tex": [
+      0,
+      8
+     ],
+     "size": [
+      10.0,
+      20.0
+     ],
+     "size_increase": 15.0,
+     "alpha": [
+      1.171875,
+      2.1484375,
+      1.78125
+     ],
+     "color": [
+      [
+       0.2784313725490196,
+       0.22745098039215686,
+       0.21568627450980393
+      ],
+      [
+       0.043137254901960784,
+       0.0392156862745098,
+       0.027450980392156862
+      ]
+     ],
+     "velocity_jitter": [
+      150.0,
+      150.0,
+      150.0
+     ],
+     "air_friction": 5.0,
+     "velocity_multiplier": 0.1
+    },
+    {
+     "type": "alphastatic",
+     "count": 0,
+     "tex": [
+      36,
+      36
+     ],
+     "size": [
+      10.0,
+      11.0
+     ],
+     "size_increase": 74.0,
+     "alpha": [
+      0.78125,
+      1.3671875,
+      1.953125
+     ],
+     "color": [
+      [
+       0.12549019607843137,
+       0.11372549019607843,
+       0.10196078431372549
+      ],
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "velocity_jitter": [
+      11.0,
+      11.0,
+      11.0
+     ],
+     "air_friction": 5.0,
+     "bounce": 6.0,
+     "velocity_multiplier": 0.03
+    },
+    {
+     "type": "alphastatic",
+     "count": 1,
+     "tex": [
+      66,
+      68
+     ],
+     "size": [
+      1.0,
+      5.0
+     ],
+     "alpha": [
+      1.171875,
+      2.1484375,
+      1.0
+     ],
+     "color": [
+      [
+       0.38823529411764707,
+       0.28627450980392155,
+       0.24313725490196078
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ],
+     "velocity_jitter": [
+      350.0,
+      350.0,
+      350.0
+     ],
+     "air_friction": 1.0,
+     "bounce": 1.7,
+     "gravity": 1.4,
+     "velocity_multiplier": 0.2
+    },
+    {
+     "type": "spark",
+     "count": 1,
+     "tex": [
+      40,
+      40
+     ],
+     "size": [
+      0.3,
+      0.3
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      0.65625
+     ],
+     "color": [
+      [
+       0.9921568627450981,
+       1.0,
+       0.8509803921568627
+      ],
+      [
+       0.9921568627450981,
+       1.0,
+       0.8509803921568627
+      ]
+     ],
+     "velocity_jitter": [
+      300.0,
+      300.0,
+      300.0
+     ],
+     "origin_jitter": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "air_friction": 2.0,
+     "bounce": 1.0,
+     "gravity": 1.0,
+     "velocity_multiplier": 0.2
+    }
+   ]
+  },
+  "uzi_muzzleflash": {
+   "source": "effectinfo.txt (generated from qcsrc/common/effects/effectinfo_*.qc)",
+   "note": "uzi_muzzleflash blocks",
+   "title": "Machinegun muzzle flash",
+   "emitters": [
+    {
+     "type": "static",
+     "count": 1,
+     "tex": [
+      0,
+      8
+     ],
+     "size": [
+      5.0,
+      5.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      2.0
+     ],
+     "color": [
+      [
+       0.12549019607843137,
+       0.12549019607843137,
+       0.12549019607843137
+      ],
+      [
+       0.25098039215686274,
+       0.25098039215686274,
+       0.25098039215686274
+      ]
+     ],
+     "velocity_jitter": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "origin_jitter": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "gravity": -0.1,
+     "velocity_multiplier": 0.03,
+     "light_color": [
+      2.0,
+      1.5,
+      0.2
+     ],
+     "light_radius": 200.0,
+     "light_radius_fade": 2000.0
+    },
+    {
+     "type": "spark",
+     "count": 3,
+     "tex": [
+      40,
+      40
+     ],
+     "size": [
+      0.3,
+      0.4
+     ],
+     "alpha": [
+      0.0,
+      1.0,
+      23.4375
+     ],
+     "color": [
+      [
+       1.0,
+       0.611764705882353,
+       0.0
+      ],
+      [
+       1.0,
+       0.8235294117647058,
+       0.0
+      ]
+     ],
+     "velocity_jitter": [
+      555.0,
+      555.0,
+      555.0
+     ],
+     "origin_jitter": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "air_friction": 12.0,
+     "velocity_multiplier": 3.0
+    }
+   ]
+  },
+  "grenade_explode": {
+   "source": "effectinfo.txt (generated from qcsrc/common/effects/effectinfo_*.qc)",
+   "note": "grenade_explode blocks",
+   "title": "Mortar / grenade explosion",
+   "emitters": [
+    {
+     "type": "decal",
+     "count": 1,
+     "tex": [
+      8,
+      16
+     ],
+     "size": [
+      48.0,
+      48.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "origin_jitter": [
+      26.0,
+      26.0,
+      26.0
+     ],
+     "light_color": [
+      8.0,
+      3.0,
+      1.0
+     ],
+     "light_radius": 250.0,
+     "light_radius_fade": 400.0
+    },
+    {
+     "type": "static",
+     "count": 40,
+     "tex": [
+      48,
+      55
+     ],
+     "size": [
+      16.0,
+      26.0
+     ],
+     "size_increase": 20.0,
+     "alpha": [
+      0.5,
+      0.890625,
+      1.390625
+     ],
+     "color": [
+      [
+       0.8784313725490196,
+       0.24705882352941178,
+       0.0
+      ],
+      [
+       0.3686274509803922,
+       0.0,
+       0.0
+      ]
+     ],
+     "velocity_jitter": [
+      256.0,
+      256.0,
+      256.0
+     ],
+     "origin_jitter": [
+      8.0,
+      8.0,
+      8.0
+     ],
+     "air_friction": 8.0,
+     "bounce": 4.5
+    },
+    {
+     "type": "static",
+     "count": 15,
+     "tex": [
+      48,
+      55
+     ],
+     "size": [
+      6.0,
+      16.0
+     ],
+     "size_increase": 40.0,
+     "alpha": [
+      0.890625,
+      1.28125,
+      2.953125
+     ],
+     "color": [
+      [
+       0.8784313725490196,
+       0.24705882352941178,
+       0.0
+      ],
+      [
+       1.0,
+       0.8745098039215686,
+       0.5725490196078431
+      ]
+     ],
+     "velocity_jitter": [
+      256.0,
+      256.0,
+      256.0
+     ],
+     "origin_jitter": [
+      8.0,
+      8.0,
+      8.0
+     ],
+     "air_friction": 8.0,
+     "bounce": 1.0
+    },
+    {
+     "type": "alphastatic",
+     "count": 10,
+     "tex": [
+      0,
+      8
+     ],
+     "size": [
+      20.0,
+      40.0
+     ],
+     "size_increase": 34.0,
+     "alpha": [
+      1.171875,
+      2.1484375,
+      2.171875
+     ],
+     "color": [
+      [
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.06666666666666667,
+       0.06666666666666667,
+       0.06666666666666667
+      ]
+     ],
+     "velocity_jitter": [
+      256.0,
+      256.0,
+      256.0
+     ],
+     "air_friction": 5.0,
+     "bounce": 6.0
+    },
+    {
+     "type": "bubble",
+     "count": 32,
+     "tex": [
+      62,
+      62
+     ],
+     "size": [
+      3.0,
+      6.0
+     ],
+     "alpha": [
+      0.5,
+      1.0,
+      0.25
+     ],
+     "color": [
+      [
+       0.25098039215686274,
+       0.25098039215686274,
+       0.25098039215686274
+      ],
+      [
+       0.5019607843137255,
+       0.5019607843137255,
+       0.5019607843137255
+      ]
+     ],
+     "velocity_jitter": [
+      196.0,
+      196.0,
+      196.0
+     ],
+     "origin_jitter": [
+      16.0,
+      16.0,
+      16.0
+     ],
+     "bounce": 1.5,
+     "gravity": -0.125
+    },
+    {
+     "type": "smoke",
+     "count": 1,
+     "tex": [
+      33,
+      33
+     ],
+     "size": [
+      5.0,
+      5.0
+     ],
+     "size_increase": 1500.0,
+     "alpha": [
+      0.15625,
+      0.15625,
+      1.171875
+     ],
+     "velocity_multiplier": 0.3
+    },
+    {
+     "type": "spark",
+     "count": 16,
+     "tex": [
+      40,
+      40
+     ],
+     "size": [
+      1.0,
+      0.1
+     ],
+     "alpha": [
+      2.515625,
+      3.734375,
+      1.890625
+     ],
+     "color": [
+      [
+       1.0,
+       0.6392156862745098,
+       0.3568627450980392
+      ],
+      [
+       1.0,
+       0.9490196078431372,
+       0.7450980392156863
+      ]
+     ],
+     "velocity_jitter": [
+      424.0,
+      424.0,
+      624.0
+     ],
+     "origin_jitter": [
+      16.0,
+      16.0,
+      16.0
+     ],
+     "air_friction": 1.0,
+     "bounce": 1.6,
+     "gravity": 1.0
+    },
+    {
+     "type": "alphastatic",
+     "count": 12,
+     "tex": [
+      66,
+      68
+     ],
+     "size": [
+      2.0,
+      6.0
+     ],
+     "alpha": [
+      2.515625,
+      3.734375,
+      2.671875
+     ],
+     "color": [
+      [
+       0.41568627450980394,
+       0.23921568627450981,
+       0.1450980392156863
+      ],
+      [
+       0.792156862745098,
+       0.7725490196078432,
+       0.7058823529411765
+      ]
+     ],
+     "velocity_jitter": [
+      324.0,
+      324.0,
+      524.0
+     ],
+     "air_friction": 0.5,
+     "bounce": 1.6,
+     "gravity": 1.3
+    }
+   ]
+  },
+  "electro_impact": {
+   "source": "effectinfo.txt (generated from qcsrc/common/effects/effectinfo_*.qc)",
+   "note": "electro_impact blocks",
+   "title": "Electro impact",
+   "emitters": [
+    {
+     "type": "decal",
+     "count": 1,
+     "tex": [
+      59,
+      59
+     ],
+     "size": [
+      32.0,
+      32.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "origin_jitter": [
+      17.0,
+      17.0,
+      17.0
+     ],
+     "light_color": [
+      3.1,
+      4.4,
+      10.0
+     ],
+     "light_radius": 250.0,
+     "light_radius_fade": 250.0
+    },
+    {
+     "type": "smoke",
+     "count": 1,
+     "tex": [
+      33,
+      33
+     ],
+     "size": [
+      32.0,
+      32.0
+     ],
+     "size_increase": 1000.0,
+     "alpha": [
+      0.15625,
+      0.15625,
+      1.3671875
+     ],
+     "color": [
+      [
+       0.5019607843137255,
+       0.7529411764705882,
+       1.0
+      ],
+      [
+       0.5019607843137255,
+       0.7529411764705882,
+       1.0
+      ]
+     ],
+     "velocity_multiplier": 44.0
+    },
+    {
+     "type": "static",
+     "count": 1,
+     "tex": [
+      38,
+      38
+     ],
+     "size": [
+      12.0,
+      32.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      2.0
+     ],
+     "color": [
+      [
+       0.5019607843137255,
+       0.7529411764705882,
+       1.0
+      ],
+      [
+       0.5019607843137255,
+       0.7529411764705882,
+       1.0
+      ]
+     ]
+    },
+    {
+     "type": "smoke",
+     "count": 30,
+     "tex": [
+      42,
+      42
+     ],
+     "size": [
+      36.0,
+      36.0
+     ],
+     "size_increase": -50.0,
+     "alpha": [
+      1.0,
+      1.0,
+      4.0
+     ],
+     "color": [
+      [
+       0.3843137254901961,
+       0.615686274509804,
+       1.0
+      ],
+      [
+       0.0,
+       0.09411764705882353,
+       1.0
+      ]
+     ],
+     "velocity_jitter": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "origin_jitter": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "air_friction": 6.0,
+     "bounce": 2.0,
+     "gravity": -0.3
+    },
+    {
+     "type": "smoke",
+     "count": 30,
+     "tex": [
+      0,
+      8
+     ],
+     "size": [
+      20.0,
+      24.0
+     ],
+     "size_increase": 50.0,
+     "alpha": [
+      0.78125,
+      1.0,
+      2.0
+     ],
+     "color": [
+      [
+       0.3843137254901961,
+       0.615686274509804,
+       1.0
+      ],
+      [
+       0.0,
+       0.09411764705882353,
+       1.0
+      ]
+     ],
+     "velocity_jitter": [
+      320.0,
+      320.0,
+      320.0
+     ],
+     "origin_jitter": [
+      20.0,
+      20.0,
+      20.0
+     ],
+     "air_friction": 30.0
+    }
+   ]
+  },
+  "electro_muzzleflash": {
+   "source": "effectinfo.txt (generated from qcsrc/common/effects/effectinfo_*.qc)",
+   "note": "electro_muzzleflash blocks",
+   "title": "Electro muzzle flash",
+   "emitters": [
+    {
+     "type": "smoke",
+     "count": 1,
+     "tex": [
+      65,
+      65
+     ],
+     "size": [
+      15.0,
+      15.0
+     ],
+     "size_increase": -10.0,
+     "alpha": [
+      1.0,
+      1.0,
+      2.0
+     ],
+     "color": [
+      [
+       0.1568627450980392,
+       0.2196078431372549,
+       0.5019607843137255
+      ],
+      [
+       0.1568627450980392,
+       0.2196078431372549,
+       0.5019607843137255
+      ]
+     ],
+     "velocity_jitter": [
+      6.0,
+      6.0,
+      6.0
+     ],
+     "origin_jitter": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "velocity_multiplier": 0.01,
+     "light_color": [
+      1.5,
+      3.0,
+      6.0
+     ],
+     "light_radius": 200.0,
+     "light_radius_fade": 2000.0
+    },
+    {
+     "type": "spark",
+     "count": 7,
+     "tex": [
+      8,
+      15
+     ],
+     "size": [
+      5.0,
+      15.0
+     ],
+     "alpha": [
+      0.4296875,
+      0.890625,
+      7.90625
+     ],
+     "color": [
+      [
+       0.8509803921568627,
+       0.9921568627450981,
+       1.0
+      ],
+      [
+       0.8509803921568627,
+       0.9921568627450981,
+       1.0
+      ]
+     ],
+     "velocity_jitter": [
+      150.0,
+      150.0,
+      150.0
+     ],
+     "origin_jitter": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "air_friction": 2.0,
+     "velocity_multiplier": 0.5
+    },
+    {
+     "type": "spark",
+     "count": 5,
+     "tex": [
+      41,
+      41
+     ],
+     "size": [
+      7.0,
+      6.0
+     ],
+     "alpha": [
+      0.4296875,
+      0.890625,
+      4.0
+     ],
+     "color": [
+      [
+       0.8509803921568627,
+       0.9921568627450981,
+       1.0
+      ],
+      [
+       0.8509803921568627,
+       0.9921568627450981,
+       1.0
+      ]
+     ],
+     "velocity_jitter": [
+      350.0,
+      350.0,
+      350.0
+     ],
+     "origin_jitter": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "air_friction": 8.0,
+     "gravity": 1.3,
+     "velocity_multiplier": 2.5
+    }
+   ]
+  },
+  "crylink_impact": {
+   "source": "effectinfo.txt (generated from qcsrc/common/effects/effectinfo_*.qc)",
+   "note": "crylink_impact blocks",
+   "title": "Crylink impact",
+   "emitters": [
+    {
+     "type": "decal",
+     "count": 1,
+     "tex": [
+      47,
+      47
+     ],
+     "size": [
+      24.0,
+      24.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "origin_jitter": [
+      12.0,
+      12.0,
+      12.0
+     ]
+    },
+    {
+     "type": "static",
+     "count": 1,
+     "tex": [
+      39,
+      39
+     ],
+     "size": [
+      24.0,
+      24.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      2.0
+     ],
+     "color": [
+      [
+       0.3137254901960784,
+       0.25098039215686274,
+       0.3764705882352941
+      ],
+      [
+       0.3137254901960784,
+       0.25098039215686274,
+       0.3764705882352941
+      ]
+     ]
+    },
+    {
+     "type": "spark",
+     "count": 40,
+     "tex": [
+      41,
+      41
+     ],
+     "size": [
+      6.0,
+      6.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      4.0
+     ],
+     "color": [
+      [
+       0.6274509803921569,
+       0.25098039215686274,
+       0.7529411764705882
+      ],
+      [
+       0.6274509803921569,
+       0.25098039215686274,
+       0.7529411764705882
+      ]
+     ],
+     "velocity_jitter": [
+      512.0,
+      512.0,
+      512.0
+     ],
+     "bounce": 2.0
+    },
+    {
+     "type": "static",
+     "count": 1,
+     "size": [
+      16.0,
+      16.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      2.0
+     ],
+     "color": [
+      [
+       0.8784313725490196,
+       0.4392156862745098,
+       1.0
+      ],
+      [
+       0.8784313725490196,
+       0.4392156862745098,
+       1.0
+      ]
+     ],
+     "velocity_jitter": [
+      32.0,
+      32.0,
+      32.0
+     ]
+    },
+    {
+     "type": "static",
+     "count": 3,
+     "size": [
+      16.0,
+      16.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      4.0
+     ],
+     "color": [
+      [
+       0.8784313725490196,
+       0.4392156862745098,
+       1.0
+      ],
+      [
+       0.8784313725490196,
+       0.4392156862745098,
+       1.0
+      ]
+     ],
+     "velocity_jitter": [
+      256.0,
+      256.0,
+      256.0
+     ]
+    }
+   ]
+  },
+  "hagar_explode": {
+   "source": "effectinfo.txt (generated from qcsrc/common/effects/effectinfo_*.qc)",
+   "note": "hagar_explode blocks",
+   "title": "Hagar explosion",
+   "emitters": [
+    {
+     "type": "decal",
+     "count": 1,
+     "tex": [
+      8,
+      16
+     ],
+     "size": [
+      28.0,
+      38.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "origin_jitter": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "light_color": [
+      8.0,
+      4.0,
+      1.0
+     ],
+     "light_radius": 120.0,
+     "light_radius_fade": 400.0
+    },
+    {
+     "type": "smoke",
+     "count": 3,
+     "tex": [
+      48,
+      55
+     ],
+     "size": [
+      16.0,
+      26.0
+     ],
+     "size_increase": 5.0,
+     "alpha": [
+      0.3125,
+      0.78125,
+      1.390625
+     ],
+     "color": [
+      [
+       1.0,
+       0.9137254901960784,
+       0.3333333333333333
+      ],
+      [
+       1.0,
+       0.35294117647058826,
+       0.0
+      ]
+     ],
+     "velocity_jitter": [
+      156.0,
+      156.0,
+      156.0
+     ],
+     "origin_jitter": [
+      8.0,
+      8.0,
+      8.0
+     ],
+     "air_friction": 8.0,
+     "bounce": 1.5
+    },
+    {
+     "type": "static",
+     "count": 12,
+     "tex": [
+      48,
+      55
+     ],
+     "size": [
+      20.0,
+      26.0
+     ],
+     "size_increase": 15.0,
+     "alpha": [
+      0.5,
+      1.0,
+      1.78125
+     ],
+     "color": [
+      [
+       0.5607843137254902,
+       0.050980392156862744,
+       0.0
+      ],
+      [
+       1.0,
+       0.35294117647058826,
+       0.0
+      ]
+     ],
+     "velocity_jitter": [
+      286.0,
+      286.0,
+      286.0
+     ],
+     "origin_jitter": [
+      8.0,
+      8.0,
+      8.0
+     ],
+     "air_friction": 12.0,
+     "bounce": 1.5
+    },
+    {
+     "type": "alphastatic",
+     "count": 7,
+     "tex": [
+      0,
+      8
+     ],
+     "size": [
+      20.0,
+      40.0
+     ],
+     "size_increase": 20.0,
+     "alpha": [
+      0.78125,
+      1.953125,
+      2.34375
+     ],
+     "color": [
+      [
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.06666666666666667,
+       0.06666666666666667,
+       0.06666666666666667
+      ]
+     ],
+     "velocity_jitter": [
+      244.0,
+      244.0,
+      244.0
+     ],
+     "air_friction": 5.0,
+     "bounce": 2.0
+    },
+    {
+     "type": "bubble",
+     "count": 16,
+     "tex": [
+      62,
+      62
+     ],
+     "size": [
+      3.0,
+      3.0
+     ],
+     "alpha": [
+      0.5,
+      1.0,
+      0.25
+     ],
+     "color": [
+      [
+       0.25098039215686274,
+       0.25098039215686274,
+       0.25098039215686274
+      ],
+      [
+       0.5019607843137255,
+       0.5019607843137255,
+       0.5019607843137255
+      ]
+     ],
+     "velocity_jitter": [
+      96.0,
+      96.0,
+      96.0
+     ],
+     "origin_jitter": [
+      16.0,
+      16.0,
+      16.0
+     ],
+     "bounce": 1.5,
+     "gravity": -0.125
+    },
+    {
+     "type": "spark",
+     "count": 4,
+     "tex": [
+      40,
+      40
+     ],
+     "size": [
+      1.0,
+      0.1
+     ],
+     "alpha": [
+      2.515625,
+      3.734375,
+      2.671875
+     ],
+     "color": [
+      [
+       1.0,
+       0.6392156862745098,
+       0.3568627450980392
+      ],
+      [
+       1.0,
+       0.9490196078431372,
+       0.7450980392156863
+      ]
+     ],
+     "velocity_jitter": [
+      224.0,
+      224.0,
+      224.0
+     ],
+     "origin_jitter": [
+      16.0,
+      16.0,
+      16.0
+     ],
+     "air_friction": 1.0,
+     "bounce": 1.6,
+     "gravity": 1.0
+    }
+   ]
+  },
+  "blood": {
+   "source": "effectinfo.txt (generated from qcsrc/common/effects/effectinfo_*.qc)",
+   "note": "TE_BLOOD blocks",
+   "title": "Blood (TE_BLOOD)",
+   "emitters": [
+    {
+     "type": "blood",
+     "count": 0,
+     "tex": [
+      24,
+      32
+     ],
+     "size": [
+      8.0,
+      8.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      0.25
+     ],
+     "velocity_jitter": [
+      64.0,
+      64.0,
+      64.0
+     ],
+     "air_friction": 1.0,
+     "bounce": -1.0,
+     "velocity_multiplier": 1.0
+    }
+   ]
+  },
+  "explosion": {
+   "source": "effectinfo.txt (generated from qcsrc/common/effects/effectinfo_*.qc)",
+   "note": "TE_EXPLOSION blocks",
+   "title": "Rocket explosion (TE_EXPLOSION)",
+   "emitters": [
+    {
+     "type": "decal",
+     "count": 1,
+     "tex": [
+      8,
+      16
+     ],
+     "size": [
+      48.0,
+      48.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "origin_jitter": [
+      40.0,
+      40.0,
+      40.0
+     ],
+     "light_color": [
+      4.0,
+      2.0,
+      0.5
+     ],
+     "light_radius": 150.0,
+     "light_radius_fade": 300.0
+    },
+    {
+     "type": "static",
+     "count": 1,
+     "tex": [
+      35,
+      37
+     ],
+     "size": [
+      48.0,
+      48.0
+     ],
+     "alpha": [
+      0.75,
+      0.75,
+      0.25
+     ],
+     "color": [
+      [
+       0.25098039215686274,
+       0.25098039215686274,
+       0.25098039215686274
+      ],
+      [
+       0.25098039215686274,
+       0.25098039215686274,
+       0.25098039215686274
+      ]
+     ]
+    },
+    {
+     "type": "static",
+     "count": 64,
+     "tex": [
+      48,
+      55
+     ],
+     "size": [
+      16.0,
+      16.0
+     ],
+     "alpha": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "color": [
+      [
+       0.5647058823529412,
+       0.12549019607843137,
+       0.06274509803921569
+      ],
+      [
+       1.0,
+       0.8156862745098039,
+       0.5019607843137255
+      ]
+     ],
+     "velocity_jitter": [
+      256.0,
+      256.0,
+      256.0
+     ],
+     "origin_jitter": [
+      8.0,
+      8.0,
+      8.0
+     ],
+     "air_friction": 4.0,
+     "bounce": 1.5
+    },
+    {
+     "type": "bubble",
+     "count": 16,
+     "tex": [
+      62,
+      62
+     ],
+     "size": [
+      3.0,
+      3.0
+     ],
+     "alpha": [
+      0.5,
+      1.0,
+      0.25
+     ],
+     "color": [
+      [
+       0.25098039215686274,
+       0.25098039215686274,
+       0.25098039215686274
+      ],
+      [
+       0.5019607843137255,
+       0.5019607843137255,
+       0.5019607843137255
+      ]
+     ],
+     "velocity_jitter": [
+      96.0,
+      96.0,
+      96.0
+     ],
+     "origin_jitter": [
+      16.0,
+      16.0,
+      16.0
+     ],
+     "bounce": 1.5,
+     "gravity": -0.125
+    },
+    {
+     "type": "spark",
+     "count": 16,
+     "size": [
+      2.0,
+      2.0
+     ],
+     "alpha": [
+      1.0,
+      1.0,
+      1.5
+     ],
+     "color": [
+      [
+       0.5647058823529412,
+       0.18823529411764706,
+       0.06274509803921569
+      ],
+      [
+       1.0,
+       0.8156862745098039,
+       0.18823529411764706
+      ]
+     ],
+     "velocity_jitter": [
+      256.0,
+      256.0,
+      256.0
+     ],
+     "air_friction": 0.2,
+     "bounce": 1.5,
+     "gravity": 1.0
+    }
+   ]
+  }
+ },
+ "raw_effect_count": 315
+}

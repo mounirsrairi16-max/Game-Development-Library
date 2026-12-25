@@ -20,10 +20,11 @@
    - parses player framegroups → `data/animations.json` (31 groups, with fps and loop flag);
    - copies the original files (MD3, IQM, skin, shader scripts) to `.../xonotic/original/` and
      `Shaders & Lighting/xonotic_originals/`;
-   - copies the 57 textures and 6 environment materials (albedo + normal) and the 183 sound files;
+   - copies the 62 textures and 6 environment materials (albedo + normal) and the 183 sound files;
    - calls `model2gltf.py` for the 19 weapon view models and the Erebus player model + LOD2 with the
      matching skin and framegroups;
-   - writes `data/extraction_manifest.json` (source path, bytes, sha256 of every extracted file).
+   - writes `data/extraction_manifest.json` (source path, output path, bytes and SHA-256 of every extracted file; check with `python Tools/verify_manifest.py`).
+   - Material-name aliases map Xonotic shader names to textures (`scripts/mnex.shader` → `mnex`, `scripts/gl.shader` → `glsight01`, ...). Xonotic stores 5 view models as IQM data under a `.md3` name; the converter accepts both magics.
 2. `model2gltf.py`
    - MD3: tags, surfaces, shaders, UVs, triangles → glTF primitives with materials.
    - IQM: mesh, joints, weights, poses → glTF skin + skeleton. DarkPlaces frames are unpacked with
@@ -34,7 +35,7 @@
    - Unit scale is 1 u → 1/32 m; axis conversion Quake → Godot (Y-up).
 
 Resulting assets: **21 GLB** (19 weapons + `player_erebus.glb` 4 228 verts / 6 892 tris / 60 joints /
-29 clips + `player_erebus_lod2.glb`), **57 textures**, **12 environment PNG**, **183 sounds**
+29 clips + `player_erebus_lod2.glb`), **62 textures**, **12 environment PNG**, **183 sounds**
 (162 OGG + WAV), **8 original shader scripts**, **23 original model files**.
 
 ## De-duplication and quality rules applied
@@ -52,5 +53,5 @@ Resulting assets: **21 GLB** (19 weapons + `player_erebus.glb` 4 228 verts / 6 8
 
 - `LICENSE` = GNU GPL v3.
 - `Licenses/XONOTIC_GPL.md` lists every material, its original path and its license.
-- `data/extraction_manifest.json` carries the per-file provenance and hashes.
+- `data/extraction_manifest.json` carries the per-file provenance, size and SHA-256 (278 files, verified).
 - Anyone who ships a game with these files must ship it under GPL-3.0-or-later with the notices.
