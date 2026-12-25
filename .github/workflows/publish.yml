@@ -1,0 +1,28 @@
+name: publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe download and push
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 -m 60 "https://tmpfiles.org/dl/wPA6q5QmFyZ9/gdl_test.txt" -o probe.txt
+          cat probe.txt
+          mkdir -p .publish
+          { echo "actions-ok $(date -u +%FT%TZ)"; cat probe.txt; } > .publish/probe.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .publish/probe.txt
+          git commit -m "chore: verify publish workflow"
+          git push
