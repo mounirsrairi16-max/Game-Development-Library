@@ -76,14 +76,18 @@ See `PUBLISH_STATUS.md` for the publication layout and `Tests/clean_project_chec
 transcript of this verification, done on files downloaded from GitHub only:
 
 1. Clone `https://github.com/mounirsrairi16-max/Game-Development-Library`.
-2. Download the three release assets of `v1.0.0-xonotic` and extract them into the clone root.
-3. `godot --headless --path <clone> --import` → 0 errors.
-4. `godot --headless --path <clone> -s Tests/check_scripts.gd` → 23/23 ok.
-5. `godot --headless --fixed-fps 60 --path <clone> -s Tests/run_tests.gd` → 208/208, exit 0.
+2. `python3 Tools/fetch_release_assets.py` → downloads `GDL_3D_models.zip` and
+   `GDL_materials_textures.zip` from the `v1.0.0-xonotic` release, checks their SHA-256 and extracts
+   them into the clone root (prints `ASSETS_READY`).
+3. `godot --headless --path <clone> --import` → exit 0.
+4. `godot --headless --path <clone> -s Tests/check_scripts.gd` → 23 ok / 0 bad.
+5. `godot --headless --fixed-fps 60 --path <clone> -s Tests/run_tests.gd` → 208 PASS / 0 FAIL, exit 0
+   (the integration suite inside it runs the demo arena automated match: bots fire, effects and sounds
+   play, 0 orphans, second round).
 6. `godot --headless --path <clone> -s Tests/check_assets.gd` → 0 problems.
 7. `godot --headless --fixed-fps 60 --path <clone> Examples/demo_arena/demo_arena.tscn --quit-after 600`
-   (plus the automated-match runner) → arena runs, bots fire, effects/sounds play, 0 orphans.
-8. `python Tools/verify_manifest.py` → 278/278.
+   → scene runs 600 frames headless, exit 0.
+8. `python3 Tools/verify_manifest.py` → 278/278 ok.
 
 Every `res://` path used by the code is inside the library folder (`data/*.json`, `Audio/xonotic/`,
 `3D Models & Assets/xonotic/models/`, `Materials & Textures/xonotic/`, `Shaders & Lighting/`); no
