@@ -51,7 +51,6 @@ jobs:
           set -euo pipefail
           unzip -q -o /tmp/dl/gdl-repo-files.zip -d .
           rm -rf .publish
-          rm -f .github/workflows/publish.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
