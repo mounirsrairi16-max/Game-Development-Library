@@ -1,0 +1,105 @@
+# Clean-project verification log
+# Date: 2026-12-25 (UTC)
+# Method: fresh git clone of https://github.com/mounirsrairi16-max/Game-Development-Library (commit 10ec60a)
+#         + release assets downloaded by Tools/fetch_release_assets.py from the v1.0.0-xonotic release
+#         + Godot 4.8.stable headless runs. Environment: Linux container, no display.
+# Note: grep exit code 1 after the 'FAIL lines: 0' check only means no FAIL line matched.
+# Note: lines starting with 'at:' / 'GDScript backtrace' in section 5 belong to the two harmless
+#       'Invalid comment in Ogg Vorbis file' warnings (lgbeam_fire.ogg, lgbeam_fly.ogg).
+
+=== 0. repository state ===
+commit 10ec60a7cb35e6602495cc80bff92e059cee1f40 2026-12-25 21:34:38 +0000 docs(xonotic): publish status, release asset fetcher and final index updates
+26M
+
+=== 1. fetch release assets (Tools/fetch_release_assets.py) ===
+downloading GDL_3D_models.zip
+extracted GDL_3D_models.zip (239526873 bytes, sha256 660e29e11f2265a0...)
+downloading GDL_materials_textures.zip
+extracted GDL_materials_textures.zip (84617971 bytes, sha256 d35d145541a7ffda...)
+ASSETS_READY
+exit=0
+ASSETS_PRESENT
+
+=== 2. godot --headless --import ===
+[  99% ] import | Saving...
+[ DONE ] import
+
+[  99% ] reimport | Finalizing Asset Import...
+[ DONE ] reimport
+
+[   0% ] reimport | Started (Re)Importing Assets (356 steps)
+[   0% ] reimport | Executing post-reimport operations...
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started Loading editor (5 steps)
+[   0% ] loading_editor_layout | Loading editor layout...
+[  16% ] loading_editor_layout | Loading docks...
+[ DONE ] loading_editor_layout
+
+import_exit=0
+
+=== 3. Tests/check_scripts.gd ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Unicode parsing error, some characters were replaced with ? (U+FFFD): Unexpected NUL character
+Unicode parsing error, some characters were replaced with ? (U+FFFD): Unexpected NUL character
+Unicode parsing error, some characters were replaced with ? (U+FFFD): Unexpected NUL character
+CHECK_SCRIPTS ok=23 bad=0
+CHECK_DONE bad=0
+scripts_exit=0
+
+=== 4. Tests/run_tests.gd (headless, fixed-fps 60) ===
+tests_exit=0
+PASS lines: 208
+FAIL lines: 0
+PASS [assets] original shader files kept 
+PASS [assets] load_model('weapon_shotgun.glb') returns a scaled visual root with meshes 
+PASS [assets] input actions registered created=21
+PASS [assets] gdl_forward bound to W and Up 
+PASS [assets] make_material builds a StandardMaterial3D from a dictionary 
+PASS [assets] quake +X forward -> Godot -Z forward (0.0, 0.0, -1.0)
+PASS [assets] quake<->godot round trip 
+PASS [assets] 3 GDL shaders present 
+PASS [integration] demo_arena.tscn loads 
+PASS [integration] demo builds the human player 
+PASS [integration] demo spawns 2 bots n=2
+PASS [integration] bots have brains 
+PASS [integration] HUD, VFX and audio managers exist 
+PASS [integration] player has the animated erebus model attached 
+PASS [integration] player camera is the active camera 
+INTEGRATION STATS: {"bot_shots":[12,11],"bot_states":[1,3],"effects":82,"effects_total":86,"frames":481,"game_avg_frame_ms":16.6666666666666,"node_count":131,"orphans":0.0,"player_alive":true,"player_damage_taken":400.0,"player_deaths":4,"player_health":100.0,"seconds":8.01666666666664,"sounds":44,"sounds_total":46,"wall_ms_per_frame":1.00950311850312}
+PASS [integration] weapon shots produced VFX effects during the match effects=82
+PASS [integration] weapon shots played sounds during the match sounds=44
+PASS [integration] bots fired weapons during the match shots=23 states=[1, 3]
+PASS [integration] bots damaged the player during the match damage_taken=400.0 deaths=4
+PASS [integration] no runaway orphan nodes orphans=0 nodes=131
+PASS [integration] demo arena keeps running a second round orphans=0
+PASS [performance] movement step cost is small (< 2 ms per 60 Hz tick) 0.034 ms/step (600 steps)
+PASS [performance] weapon definition lookup < 1 ms 0.5636 ms/lookup (10000 lookups)
+=== GDL TEST SUITE RESULT: passed=208 failed=0 time=6.4s ===
+
+=== 5. Tests/check_assets.gd ===
+     at: maybe_update_info (modules/vorbis/audio_stream_ogg_vorbis.cpp:470)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://Tests/check_assets.gd:135)
+sounds: 183 streams audited
+gdshader: 3 audited
+originals: 23 files audited
+ASSET AUDIT: {"audited_bytes":224968478,"env_textures":12,"gdshaders":3,"glb_models":21,"original_shaders":8,"originals":23,"problems":0,"sound_seconds":362.0,"sounds":183,"textures":62}
+=== ASSET AUDIT RESULT: models=21 textures=62 env=12 sounds=183 shaders=11 originals=23 problems=0 ===
+assets_exit=0
+
+=== 6. demo arena scene (Examples/demo_arena/demo_arena.tscn, 600 frames headless) ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WARNING: 36 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 4 resources still in use at exit (run with `--verbose` for details).
+   at: clear (core/io/resource.cpp:822)
+demo_exit=0
+
+=== 7. Tools/verify_manifest.py ===
+MANIFEST checked=278 problems=0 bytes=216095970
+manifest_exit=0
+
+=== DONE ===
