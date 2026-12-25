@@ -1,0 +1,881 @@
+{
+ "schema": "gdl.catalog/1",
+ "library": "Game-Development-Library",
+ "version": "1.0.0",
+ "generated": "2026-12-25",
+ "index": "MASTER_INDEX.md",
+ "source": {
+  "game": "Xonotic",
+  "repository": "https://github.com/xonotic/xonotic",
+  "data_repository": "https://github.com/xonotic/xonotic-data.pk3dir",
+  "license": "GPL-3.0-or-later",
+  "extracted": "2026-12-25",
+  "originals_kept": [
+   "3D Models & Assets/xonotic/original/",
+   "Shaders & Lighting/xonotic_originals/"
+  ],
+  "manifest": "data/extraction_manifest.json"
+ },
+ "license": "GPL-3.0-or-later",
+ "units": {
+  "xonotic_unit_m": 0.03125,
+  "up": "Y",
+  "plane": "XZ",
+  "gravity_ms2": 25.0,
+  "maxspeed_ms": 11.25,
+  "jump_velocity_ms": 8.125,
+  "step_height_m": 0.96875,
+  "eye_height_m": 1.5625,
+  "hull_m": [
+   1.0,
+   1.0,
+   1.75
+  ],
+  "crouch_hull_height_m": 1.0
+ },
+ "engine": {
+  "godot": "4.8.stable (tested), GDScript 4, no plugin required",
+  "project": "project.godot, main scene Examples/demo_arena/demo_arena.tscn, renderer gl_compatibility"
+ },
+ "status_legend": {
+  "tested": "exercised by Tests/run_tests.gd in Godot 4.8 headless, all checks pass",
+  "loaded": "asset loads and instantiates in the suite; visual look not verified in a window",
+  "planned": "not implemented yet (see Documentation/06_ROADMAP_AND_LIMITS.md)"
+ },
+ "test_summary": {
+  "command": "godot --headless --fixed-fps 60 --path Game-Development-Library -s Tests/run_tests.gd",
+  "passed": 202,
+  "failed": 0,
+  "seconds": 7.6,
+  "engine": "Godot 4.8.stable.official headless",
+  "log": "Tests/last_run.log",
+  "report": "Documentation/04_TEST_REPORT.md",
+  "suites": {
+   "units/data": 13,
+   "combat": 8,
+   "movement": 13,
+   "camera": 10,
+   "projectile": 9,
+   "weapons": 45,
+   "animation": 26,
+   "ai": 10,
+   "vfx": 9,
+   "audio": 5,
+   "hud": 8,
+   "networking": 9,
+   "assets": 22,
+   "integration": 13,
+   "performance": 2
+  }
+ },
+ "docs": {
+  "index": "MASTER_INDEX.md",
+  "architecture": "Documentation/01_ARCHITECTURE.md",
+  "units_physics": "Documentation/02_UNITS_AND_PHYSICS.md",
+  "provenance": "Documentation/03_PROVENANCE_AND_LICENSES.md",
+  "tests": "Documentation/04_TEST_REPORT.md",
+  "workflow": "Documentation/05_USAGE_WORKFLOW.md",
+  "limits": "Documentation/06_ROADMAP_AND_LIMITS.md"
+ },
+ "components": [
+  {
+   "id": "units",
+   "name": "Units & unit contract",
+   "category": "Core Systems",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "Single conversion rule for the whole library: 1 Xonotic unit = 1/32 m, Godot Y-up.",
+   "how_it_works": "GdlUnits holds SCALE=0.03125 and the converted player constants (hull, crouch hull, eye offset); u2m/m2u convert any value; qvec maps a Quake vector to Godot (x,z,-y)*SCALE.",
+   "files": [
+    "Core Systems/gdl_units.gd"
+   ],
+   "dependencies": [],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "GdlUnits.u2m(360) -> 11.25",
+     "GdlUnits.qvec(Vector3(1,2,3))",
+     "use GdlUnits constants instead of hard-coded numbers"
+    ]
+   },
+   "tests": {
+    "suite": "units/data",
+    "checks": 13,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "combatant",
+   "name": "Health, armor, damage, death, respawn",
+   "category": "Core Systems",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "Xonotic health/armor model: armor blocks 70 % of damage, health and armor limits, died/respawned signals.",
+   "how_it_works": "GdlCombatant.take_damage(info: GdlDamageInfo) splits the damage between armor (70 %) and health (30 %), clamps to the limits (health 200, armor 200) and emits damaged / died; reset() revives. GdlDamageInfo.create() builds the event (attacker, amount, type, origin, direction, weapon, splash, self).",
+   "files": [
+    "Core Systems/gdl_damage_info.gd",
+    "Core Systems/gdl_combatant.gd"
+   ],
+   "dependencies": [
+    "units"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "c.take_damage(GdlDamageInfo.create(null, 50.0))",
+     "c.died.connect(_on_died)",
+     "GdlCombatant.of(collider)"
+    ]
+   },
+   "tests": {
+    "suite": "combat",
+    "checks": 8,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "weapon_db",
+   "name": "Weapon definitions and database",
+   "category": "Core Systems",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "19 Xonotic weapons as typed data: primary/secondary parameters in metres plus raw cvar values.",
+   "how_it_works": "GdlWeaponDB loads data/weapons.json (GdlWeaponDef per weapon: id, name, slot, type, primary, secondary, global/extra, colour, model, sound); default_db() is a shared singleton; get_def(id) / ids(). Fields named speed/radius/force/range/... are already multiplied by SCALE; raw values stay in the raw blocks.",
+   "files": [
+    "Core Systems/gdl_weapon_def.gd",
+    "Core Systems/gdl_weapon_db.gd",
+    "data/weapons.json"
+   ],
+   "dependencies": [
+    "units"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "var def := GdlWeaponDB.default_db().get_def(\"vortex\")",
+     "def.primary[\"damage\"] == 80.0"
+    ]
+   },
+   "tests": {
+    "suite": "units/data",
+    "checks": 13,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "physics",
+   "name": "Physics functions and collision layers",
+   "category": "Physics",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "DarkPlaces pmove math as pure functions: friction, accelerate, PM_Accelerate, CPM air control, ray and splash queries, plane clipping.",
+   "how_it_works": "GdlPhysics is stateless: solve_ground_friction (Quake friction with stop speed, clamped at 0), accelerate (SV_Accelerate), pm_accelerate (Q3/QW air accelerate with stretch and side friction), cpm_aircontrol, clip_velocity, ray_query / splash_query (Godot physics space queries), toss_step. Layers: WORLD=1, PLAYER=2, BOT=4, PROJECTILE=8, PICKUP=16, MASK_SOLID/SHOOTABLE=7.",
+   "files": [
+    "Physics/gdl_physics.gd"
+   ],
+   "dependencies": [
+    "units"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "GdlPhysics.accelerate(v, dir, 11.25, 10.0, dt)",
+     "GdlPhysics.ray_query(space, from, to, GdlPhysics.MASK_SHOOTABLE)",
+     "GdlPhysics.splash_query(space, pos, radius, GdlPhysics.MASK_SOLID)"
+    ]
+   },
+   "tests": {
+    "suite": "movement",
+    "checks": 13,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "movement",
+   "name": "Player movement (SV_WalkMove)",
+   "category": "Character Controllers",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "Xonotic/Quake player movement on a Godot CharacterBody3D capsule: walk, run, friction, jump, crouch, air control, air strafe, step-up, collision.",
+   "how_it_works": "GdlPlayerMovement.step(dt): crouch/uncrouch with headroom check -> jump -> ground friction + accelerate OR air PM_Accelerate + CPM air control -> gravity -> _fly_move (collide & slide, 4 planes) -> _try_step_up (up step_height, forward velocity*dt + capsule radius, down probe) -> ground state, landing, footsteps. Params come from GdlMoveParams.xonotic() (physics.cfg converted).",
+   "files": [
+    "Character Controllers/gdl_move_params.gd",
+    "Character Controllers/gdl_player_movement.gd"
+   ],
+   "dependencies": [
+    "physics",
+    "units"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "var b := GdlPlayerMovement.new(); b.params = GdlMoveParams.xonotic(); add_child(b)",
+     "b.set_move_input(world_wish_dir, jump, crouch) every physics tick",
+     "b.teleport(pos, vel, true) for respawn / reconciliation",
+     "signals: jumped, landed, footstep"
+    ]
+   },
+   "tests": {
+    "suite": "movement",
+    "checks": 13,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "camera",
+   "name": "First-person camera controller",
+   "category": "Character Controllers",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "Yaw/pitch look, recoil punch and kick, zoom FOV, aim direction vectors.",
+   "how_it_works": "GdlCameraController is a Camera3D child: set_look / add_look / mouse_motion update yaw and pitch (pitch clamped +-89 deg); add_punch / add_kick add decaying recoil in update(dt); set_zoom(bool) switches base_fov (90) and zoom_fov (35); get_aim_dir returns -basis.z, get_forward_flat / get_right_flat give horizontal movement axes.",
+   "files": [
+    "Character Controllers/gdl_camera_controller.gd"
+   ],
+   "dependencies": [
+    "movement"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "cam.mouse_motion(event.relative)",
+     "cam.set_zoom(true)",
+     "var dir := cam.get_aim_dir()"
+    ]
+   },
+   "tests": {
+    "suite": "camera",
+    "checks": 10,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "player",
+   "name": "Assembled player character",
+   "category": "Character Controllers",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "One node that combines body, camera, combatant, weapons and the animated Erebus model; playable by a human or a bot.",
+   "how_it_works": "GdlPlayer builds in _ready: GdlPlayerMovement body, GdlCameraController, GdlCombatant, GdlWeaponSystem, the converted player_erebus.glb with GdlAnimDriver, and reads input (WASD, mouse, Space, Ctrl, LMB, RMB, 1-9, wheel) when human_control is true. It keeps global_position in sync with the body, fires through try_fire and respawns through respawn(pos).",
+   "files": [
+    "Character Controllers/gdl_player.gd"
+   ],
+   "dependencies": [
+    "movement",
+    "camera",
+    "combatant",
+    "weapon_system",
+    "anim_driver",
+    "vfx",
+    "audio"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "var p := GdlPlayer.new(); p.team = 0; add_child(p)",
+     "p.human_control = false for bots/tests",
+     "p.try_fire(true) for secondary fire",
+     "p.respawn(spawn_position)"
+    ]
+   },
+   "tests": {
+    "suite": "integration",
+    "checks": 13,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "weapon_system",
+   "name": "Weapon system (19 weapons)",
+   "category": "Weapons & Combat",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "Ownership, switching, ammo, cooldowns and the firing logic of every Xonotic weapon (primary and secondary).",
+   "how_it_works": "GdlWeaponSystem.update(dt) advances cooldowns; try_fire(alt) checks cooldown and ammo (dry fire when empty), then _archetype() dispatches to hitscan, shotgun pellets, melee swing, projectile(s), burst, electro combo, zoom, hook, porto, last-weapon. _params() synthesises missing primaries from the global cvars (machinegun, arc, seeker, hook). Hitscan applies spread, damage falloff and knockback through GdlCombatant; results go to last_hit_result.",
+   "files": [
+    "Weapons & Combat/gdl_weapon_system.gd",
+    "data/weapons.json"
+   ],
+   "dependencies": [
+    "weapon_db",
+    "combatant",
+    "physics",
+    "movement",
+    "camera",
+    "projectile",
+    "vfx",
+    "audio"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "ws.give_weapon(\"vortex\")",
+     "ws.select_weapon(\"vortex\")",
+     "ws.try_fire(false)",
+     "ws.ammo[\"cells\"]",
+     "signals: fired, weapon_changed, dry_fire, projectile_spawned"
+    ]
+   },
+   "tests": {
+    "suite": "weapons",
+    "checks": 45,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "projectile",
+   "name": "Projectiles, explosions, mines, hook pull",
+   "category": "Weapons & Combat",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "Moving projectile node with gravity, bounce, stick, proximity mines, explosions with splash damage, edge damage, knockback and hook pull.",
+   "how_it_works": "GdlProjectile.setup() stores the parameter block; simulate(dt) ray-moves each tick, reflects velocity on bounce (v' = v - n*(1+b)*(v.n)), sticks mines to surfaces, runs _mine_check proximity detection, handles direct hits (_hit_combatant) and lifetime (_expire). detonate()/explode() call GdlPhysics.splash_query, apply radial damage with edge falloff and knockback, then spawn VFX and sound.",
+   "files": [
+    "Weapons & Combat/gdl_projectile.gd"
+   ],
+   "dependencies": [
+    "physics",
+    "combatant",
+    "vfx",
+    "audio"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "spawned by GdlWeaponSystem; custom use: p = GdlProjectile.new(); p.setup(def, alt, params, origin, dir, owner, \"projectile\")",
+     "p.exploded.connect(_on_explosion)",
+     "p.detonate()"
+    ]
+   },
+   "tests": {
+    "suite": "projectile",
+    "checks": 9,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "ai_graph",
+   "name": "Waypoint graph with A*",
+   "category": "AI",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "Navigation graph for bots: points, edges, auto-connect by radius, A* pathfinding.",
+   "how_it_works": "GdlWaypointGraph stores points and adjacency: add_point, add_edge, connect_within(radius), nearest_index(pos), find_path_indices (A*) and find_path (world-space points); rectangle() builds a grid graph for quick setups.",
+   "files": [
+    "AI/gdl_waypoint_graph.gd"
+   ],
+   "dependencies": [],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "var g := GdlWaypointGraph.new(); g.rectangle(Vector3(-20,0,-20), Vector3(20,0,20), 10.0)",
+     "g.connect_within(12.0)",
+     "var path := g.find_path(from, to)"
+    ]
+   },
+   "tests": {
+    "suite": "ai",
+    "checks": 10,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "ai_bot",
+   "name": "Bot brain",
+   "category": "AI",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "Enemy AI that patrols, chases along waypoints, aims with turn speed and reaction delay, and fires the player's weapon system.",
+   "how_it_works": "GdlBotBrain.setup(player, graph) attaches a bot to a GdlPlayer; every physics tick it picks a target combatant (_find_target), checks line of sight (GdlPhysics.ray_query), switches between ROAM, CHASE, ATTACK and RETREAT, follows A* waypoints (_follow_waypoints), aims with aim_error_deg / aim_turn_speed_deg / reaction_time, strafes, jumps and fires through player.try_fire.",
+   "files": [
+    "AI/gdl_bot_brain.gd"
+   ],
+   "dependencies": [
+    "ai_graph",
+    "player",
+    "movement",
+    "weapon_system"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "var bot := GdlBotBrain.new(); add_child(bot); bot.setup(bot_player, waypoint_graph)",
+     "tune aim_error_deg, reaction_time, attack_range, use_secondary",
+     "read bot.state and bot.shots_fired"
+    ]
+   },
+   "tests": {
+    "suite": "ai",
+    "checks": 10,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "animation",
+   "name": "Animation driver",
+   "category": "Animations",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "Plays the 29 baked Xonotic clips (from framegroups) on the model's AnimationPlayer according to the movement state.",
+   "how_it_works": "GdlAnimDriver.setup(anim_player) connects to the AnimationPlayer; choose_clip() maps state (idle, run, runbackwards, strafeleft/right, jump, duckidle, duckwalk, dead, ...) to clip names; update(dt, velocity, on_ground, crouched) crossfades; play_one_shot(name) plays pain/attack and returns to the movement clip. data/animations.json holds the 31 source framegroups.",
+   "files": [
+    "Animations/gdl_anim_driver.gd",
+    "data/animations.json",
+    "3D Models & Assets/xonotic/models/player_erebus.glb"
+   ],
+   "dependencies": [
+    "player model GLB"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "driver.setup(anim_player)",
+     "driver.update(dt, velocity, on_ground, crouched)",
+     "driver.play_one_shot(\"painone\")"
+    ]
+   },
+   "tests": {
+    "suite": "animation",
+    "checks": 26,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "vfx",
+   "name": "Visual effects",
+   "category": "VFX",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "13 Xonotic-derived effect presets plus procedural explode/impact/muzzle/sparks/beam, built from Godot meshes, particles and lights.",
+   "how_it_works": "GdlVfx loads data/effects.json in _ready; explode(pos, radius, colour) builds a flash mesh + light, impact() flash + sparks, muzzle(), sparks(), beam(a, b, colour); play_preset(name, pos, normal, scale) uses the extracted preset values; short-lived nodes free themselves; quality_scale lowers particle counts.",
+   "files": [
+    "VFX/gdl_vfx.gd",
+    "data/effects.json"
+   ],
+   "dependencies": [],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "var vfx := GdlVfx.new(); add_child(vfx)",
+     "vfx.explode(pos, 3.0)",
+     "vfx.play_preset(\"rocket_explode\", pos, normal)"
+    ]
+   },
+   "tests": {
+    "suite": "vfx",
+    "checks": 9,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "audio",
+   "name": "Audio manager",
+   "category": "Audio",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "Indexes the 183 extracted Xonotic sounds and plays them through a pool (2D and 3D).",
+   "how_it_works": "GdlAudioManager scans Audio/xonotic/weapons and Audio/xonotic/misc once, builds a name -> stream table, play(name) uses pooled AudioStreamPlayer, play_at(name, pos) uses pooled AudioStreamPlayer3D, play_ui(name) for interface sounds; unknown names are listed in missing.",
+   "files": [
+    "Audio/gdl_audio_manager.gd",
+    "Audio/xonotic/weapons/",
+    "Audio/xonotic/misc/"
+   ],
+   "dependencies": [],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "var a := GdlAudioManager.new(); add_child(a)",
+     "a.play_at(\"weapons/rocket_fire.ogg\", pos)",
+     "a.play_ui(\"misc/itempickup.ogg\")"
+    ]
+   },
+   "tests": {
+    "suite": "audio",
+    "checks": 5,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "hud",
+   "name": "HUD",
+   "category": "UI & HUD",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "CanvasLayer HUD: health, armor, ammo, weapon bar, dynamic crosshair, damage flash, message line.",
+   "how_it_works": "GdlHud.bind(player) subscribes to the combatant and weapon signals; _process reads the state and queue_redraw(); _draw_hud draws the bars, ammo text, weapon slots and crosshair (gap grows with speed and recent fire); notify(text) queues a message; snapshot() returns the data for bots and tests.",
+   "files": [
+    "UI & HUD/gdl_hud.gd"
+   ],
+   "dependencies": [
+    "combatant",
+    "weapon_db"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "var hud := GdlHud.new(); add_child(hud); hud.bind(player)",
+     "hud.notify(\"You fragged a bot\")",
+     "var s := hud.snapshot()"
+    ]
+   },
+   "tests": {
+    "suite": "hud",
+    "checks": 8,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "net",
+   "name": "Client prediction and reconciliation",
+   "category": "Networking",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "Quake3/Xonotic style client-side prediction with server reconciliation for the movement body.",
+   "how_it_works": "GdlNetMovement.make_command() creates an input command {seq, dt, wish, jump, crouch, yaw, pitch}; apply_command() is shared by client and server so both run the same GdlPlayerMovement.step; server_step() returns the authoritative snapshot; predict() applies the command locally and buffers it; reconcile(snapshot) drops acknowledged commands, teleports to the authoritative state when the error exceeds tolerance (0.08 m) and replays the pending commands.",
+   "files": [
+    "Networking/gdl_net_movement.gd"
+   ],
+   "dependencies": [
+    "movement"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "var cmd := net.make_command(dt, wish, jump, crouch, yaw, pitch)",
+     "net.predict(client_body, cmd)",
+     "var snap := GdlNetMovement.server_step(server_body, cmd)",
+     "net.reconcile(client_body, snap)"
+    ]
+   },
+   "tests": {
+    "suite": "networking",
+    "checks": 9,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "adapter",
+   "name": "Godot adapters",
+   "category": "Godot Adapters",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "Glue between Xonotic conventions and Godot: unit and axis conversion, input map, material/model/texture loaders, directory constants.",
+   "how_it_works": "GdlXonoticAdapter: u()/from_u(), quake_to_godot()/godot_to_quake(), register_input_map() creates the 21 gdl_* input actions (forward, back, left, right, jump, crouch, fire, alt_fire, weapons 1-9...), make_material(dict) builds StandardMaterial3D, load_model(name)/list_models() instantiate the GLBs, env_texture(name, kind) resolves the albedo/normal PNGs.",
+   "files": [
+    "Godot Adapters/gdl_xonotic_adapter.gd"
+   ],
+   "dependencies": [
+    "units"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "GdlXonoticAdapter.register_input_map()",
+     "add_child(GdlXonoticAdapter.load_model(\"weapon_shotgun.glb\"))",
+     "load(GdlXonoticAdapter.env_texture(\"floor_clang01\", \"normal\"))"
+    ]
+   },
+   "tests": {
+    "suite": "assets",
+    "checks": 22,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "models",
+   "name": "3D models (21 GLB)",
+   "category": "3D Models & Assets",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "19 converted weapon view models, the Erebus player model with skeleton and 29 animation clips, and its LOD2, converted from the original MD3/IQM files.",
+   "how_it_works": "Tools/model2gltf.py converted the Xonotic MD3/IQMs: mesh, UVs, materials, textures, skeleton, weights and the DarkPlaces framegroup animations. Originals (.md3/.iqm/.skin) are kept in original/; the manifest lists source path and sha256.",
+   "files": [
+    "3D Models & Assets/xonotic/models/",
+    "3D Models & Assets/xonotic/original/",
+    "Tools/model2gltf.py"
+   ],
+   "dependencies": [
+    "Godot glTF import"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "GdlXonoticAdapter.load_model(\"weapon_vortex.glb\")",
+     "load(GdlXonoticAdapter.MODELS_DIR + \"player_erebus.glb\")"
+    ]
+   },
+   "tests": {
+    "suite": "assets",
+    "checks": 22,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "textures",
+   "name": "Materials and textures",
+   "category": "Materials & Textures",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "57 weapon/player textures (PNG) and 6 environment materials (albedo + normal maps).",
+   "how_it_works": "Extracted from the Xonotic data repository and copied next to the GLBs so the glTF materials resolve; the environment set (floor_clang01, floor_metal02, panel_metal01c, trim_baseboard, wall_bplate06, wall_metal01) is resolved by GdlXonoticAdapter.env_texture(); the demo arena builds a StandardMaterial3D with albedo + normal + UV scaling.",
+   "files": [
+    "Materials & Textures/xonotic/textures/",
+    "Materials & Textures/xonotic/env/",
+    "data/extraction_manifest.json"
+   ],
+   "dependencies": [],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "GdlXonoticAdapter.env_texture(\"wall_metal01\", \"albedo\")",
+     "make_material({\"albedo\": tex, \"normal\": ntex, \"uv_scale\": Vector3(8,8,8)})"
+    ]
+   },
+   "tests": {
+    "suite": "assets",
+    "checks": 22,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "shaders",
+   "name": "Shaders and lighting",
+   "category": "Shaders & Lighting",
+   "version": "1.0.0",
+   "status": "loaded; visual look NOT verified in a windowed render",
+   "summary": "3 GDScript shaders (fresnel glow, fullbright, arena grid) plus the 8 original Xonotic shader scripts kept as reference.",
+   "how_it_works": "gdl_fresnel_glow.gdshader: rim/fresnel emission; gdl_fullbright.gdshader: unlit colour for team colours and tracers; gdl_arena_grid.gdshader: procedural panel/grid floor used by the demo arena. xonotic_originals/*.shader are the source scripts (crylink, electro, explosiveammo, player_erebus, projectiles, rl, shotgun, weapons).",
+   "files": [
+    "Shaders & Lighting/gdl_fresnel_glow.gdshader",
+    "Shaders & Lighting/gdl_fullbright.gdshader",
+    "Shaders & Lighting/gdl_arena_grid.gdshader",
+    "Shaders & Lighting/xonotic_originals/"
+   ],
+   "dependencies": [],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "var mat := ShaderMaterial.new(); mat.shader = load(\"res://Shaders & Lighting/gdl_fresnel_glow.gdshader\")"
+    ]
+   },
+   "tests": {
+    "suite": "assets",
+    "checks": 22,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  },
+  {
+   "id": "demo",
+   "name": "Demo arena (example game)",
+   "category": "Examples",
+   "version": "1.0.0",
+   "status": "tested",
+   "summary": "Playable arena that wires every system together: human player + 2 bots, weapons, HUD, VFX, audio, respawn, and an automated headless match runner.",
+   "how_it_works": "demo_arena.gd builds the arena at runtime (grid-shader floor, walls, crates, ramp, platform), spawns the player and two bots with GdlBotBrain, connects weapon fire to GdlVfx and GdlAudioManager, binds GdlHud, handles death/respawn and weapon switching; run_automated(seconds) runs the round with bots and returns statistics.",
+   "files": [
+    "Examples/demo_arena/demo_arena.gd",
+    "Examples/demo_arena/demo_arena.tscn",
+    "project.godot"
+   ],
+   "dependencies": [
+    "all packages"
+   ],
+   "source": {
+    "project": "Xonotic",
+    "license": "GPL-3.0-or-later",
+    "origin": "re-implemented in GDScript 4 from Xonotic qcsrc (DarkPlaces physics / QuakeC gameplay)"
+   },
+   "godot": {
+    "import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)",
+    "usage": [
+     "open the project and press Play (main scene)",
+     "var stats := await demo.run_automated(8.0)"
+    ]
+   },
+   "tests": {
+    "suite": "integration",
+    "checks": 13,
+    "result": "pass in Godot 4.8 headless (Tests/last_run.log)"
+   }
+  }
+ ],
+ "assets": {
+  "models_glb": {
+   "count": 21,
+   "dir": "3D Models & Assets/xonotic/models",
+   "original_dir": "3D Models & Assets/xonotic/original",
+   "player": {
+    "file": "player_erebus.glb",
+    "verts": 4228,
+    "tris": 6892,
+    "joints": 60,
+    "clips": 29
+   },
+   "lod": "player_erebus_lod2.glb"
+  },
+  "textures": {
+   "count": 57,
+   "dir": "Materials & Textures/xonotic/textures"
+  },
+  "env_textures": {
+   "count": 12,
+   "dir": "Materials & Textures/xonotic/env",
+   "materials": [
+    "floor_clang01",
+    "floor_metal02",
+    "panel_metal01c",
+    "trim_baseboard",
+    "wall_bplate06",
+    "wall_metal01"
+   ],
+   "maps": [
+    "albedo",
+    "normal"
+   ]
+  },
+  "sounds": {
+   "files": 183,
+   "dirs": [
+    "Audio/xonotic/weapons",
+    "Audio/xonotic/misc"
+   ],
+   "formats": [
+    "ogg",
+    "wav"
+   ]
+  },
+  "shader_originals": {
+   "count": 8,
+   "dir": "Shaders & Lighting/xonotic_originals"
+  },
+  "data": {
+   "weapons": 19,
+   "effect_presets": 13,
+   "animation_groups": 31,
+   "dir": "data"
+  }
+ },
+ "not_implemented": [
+  "maps/environments (BSP)",
+  "items/pickups",
+  "menus",
+  "network transport (ENet)",
+  "HUD skin layout",
+  "Xonotic waypoint files",
+  "per-weapon exotic secondary modes (fireball BFG, vortex charge, crylink link-join)"
+ ],
+ "tools": [
+  {
+   "file": "Tools/xonotic_extract.py",
+   "role": "extract data + assets from a Xonotic data checkout"
+  },
+  {
+   "file": "Tools/model2gltf.py",
+   "role": "MD3/IQM -> GLB converter with skins and DarkPlaces framegroups"
+  },
+  {
+   "file": "Tools/make_catalog.py",
+   "role": "regenerates catalog.json"
+  }
+ ]
+}
