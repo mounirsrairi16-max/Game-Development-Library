@@ -17,7 +17,7 @@ jobs:
       - name: Download staged library files
         run: |
           set -euo pipefail
-          mkdir -p /tmp/dl release
+          mkdir -p /tmp/dl /tmp/release
           fetch() {
             local page="$1" out="$2"
             for try in 1 2 3 4 5 6; do
@@ -37,20 +37,21 @@ jobs:
           fetch "https://tmpfiles.org/wEA1qZzGpoZh/gdl-models-00.zip" /tmp/dl/gdl-models-00
           fetch "https://tmpfiles.org/wyAbqFzGp5qy/gdl-models-01.zip" /tmp/dl/gdl-models-01
           fetch "https://tmpfiles.org/wUAKqniQw81k/gdl-models-02.zip" /tmp/dl/gdl-models-02
-          cat /tmp/dl/gdl-textures-00 /tmp/dl/gdl-textures-01 > release/GDL_materials_textures.zip
-          cat /tmp/dl/gdl-models-00 /tmp/dl/gdl-models-01 /tmp/dl/gdl-models-02 > release/GDL_3D_models.zip
+          cat /tmp/dl/gdl-textures-00 /tmp/dl/gdl-textures-01 > /tmp/release/GDL_materials_textures.zip
+          cat /tmp/dl/gdl-models-00 /tmp/dl/gdl-models-01 /tmp/dl/gdl-models-02 > /tmp/release/GDL_3D_models.zip
           cd /tmp/dl
           sha256sum gdl-repo-files.zip
-          cd "$GITHUB_WORKSPACE"
-          sha256sum release/GDL_materials_textures.zip release/GDL_3D_models.zip
+          cd /tmp/release
+          sha256sum GDL_materials_textures.zip GDL_3D_models.zip
           echo "674f5cfe3cf14bf9dcc248efded8cf233dcd715c548a3ad70e1db1e963de4054  /tmp/dl/gdl-repo-files.zip" | sha256sum -c -
-          echo "d35d145541a7ffda15068bb5cd7447312d441bd601d9452b29fb03c50e9eb3b6  release/GDL_materials_textures.zip" | sha256sum -c -
-          echo "660e29e11f2265a091856950547742cef002f51b35c2674cc3dae44a8c01d9e2  release/GDL_3D_models.zip" | sha256sum -c -
+          echo "d35d145541a7ffda15068bb5cd7447312d441bd601d9452b29fb03c50e9eb3b6  /tmp/release/GDL_materials_textures.zip" | sha256sum -c -
+          echo "660e29e11f2265a091856950547742cef002f51b35c2674cc3dae44a8c01d9e2  /tmp/release/GDL_3D_models.zip" | sha256sum -c -
       - name: Commit the library into the repository
         run: |
           set -euo pipefail
           unzip -q -o /tmp/dl/gdl-repo-files.zip -d .
           rm -rf .publish
+          git status --short | head -30
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
@@ -61,5 +62,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release upload v1.0.0-xonotic release/GDL_3D_models.zip release/GDL_materials_textures.zip --clobber
+          gh release upload v1.0.0-xonotic /tmp/release/GDL_3D_models.zip /tmp/release/GDL_materials_textures.zip --clobber
           gh release view v1.0.0-xonotic --json assets --jq '.assets[] | "\(.name) \(.size)"'
