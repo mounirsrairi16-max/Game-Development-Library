@@ -20,7 +20,6 @@ Everything except the two large binary groups:
 | `Audio/xonotic/` | 183 Ogg/WAV sounds (7 MB) |
 | `3D Models & Assets/xonotic/original/` | 23 original model/skin files (8.5 MB) |
 | `Materials & Textures/xonotic/shaders/` | 8 original Xonotic shader scripts |
-| `.github/workflows/publish.yml` | Manual (`workflow_dispatch`) publishing workflow; does nothing unless started by hand |
 
 ## What is in the GitHub Release `v1.0.0-xonotic`
 
@@ -67,9 +66,14 @@ the asset checks and the demo arena will report the missing model/texture folder
 
 ## Clean-project verification
 
-`Tests/clean_project_check.log` contains the real transcript of a fresh clone of this repository, the two
-Release assets downloaded from GitHub, `--import`, `check_scripts.gd`, `run_tests.gd`, `check_assets.gd`,
-the demo arena scene run headless, and `verify_manifest.py`.
+`Tests/clean_project_check.log` contains the real transcript of a fresh clone of this repository
+(commit `10ec60a`), the two Release assets downloaded from GitHub by `Tools/fetch_release_assets.py`
+(SHA-256 verified), `--import`, `check_scripts.gd` (23 ok / 0 bad), `run_tests.gd` (208 PASS / 0 FAIL,
+6.4 s), `check_assets.gd` (problems=0), the demo arena scene run for 600 frames headless, and
+`verify_manifest.py` (278/278 ok). All steps exited with code 0.
+
+The temporary publishing workflow used to move files into this repository was removed from `main` after
+publishing.
 
 ## Excluded from the library (not published here)
 
