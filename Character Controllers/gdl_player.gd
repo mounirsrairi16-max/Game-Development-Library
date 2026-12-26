@@ -120,6 +120,9 @@ func _build() -> void:
 			model_instance.rotation_degrees = Vector3(0.0, -90.0, 0.0)
 			body.add_child(model_instance)
 			visual = model_instance
+			# First person: the local human player must not see its own body
+			# mesh in front of the camera (the camera sits inside the head).
+			_update_own_visual_visibility()
 			anim_driver = GdlAnimDriver.new()
 			anim_driver.name = "AnimDriver"
 			add_child(anim_driver)
@@ -133,7 +136,26 @@ func _on_weapon_fired(weapon_id: String, alt: bool, _origin: Vector3, _dir: Vect
 		anim_driver.play_one_shot("melee" if (alt and weapon_id == "shotgun") else "shoot")
 
 
+## Hide the local player's own model while a human drives it (first person),
+## and show it again for bots / automated matches / third person.
+func _update_own_visual_visibility() -> void:
+	if model_instance == null or not is_instance_valid(model_instance):
+		return
+	var first_person: bool = human_control and (combatant == null or combatant.alive)
+	# never let the body mesh render into our own camera view
+	model_instance.visible = not first_person
+	_set_visual_layers(model_instance, 0 if first_person else 1)
+
+
+func _set_visual_layers(node: Node, layer_bits: int) -> void:
+	if node is VisualInstance3D:
+		(node as VisualInstance3D).layers = layer_bits
+	for ch in node.get_children():
+		_set_visual_layers(ch, layer_bits)
+
+
 func _physics_process(dt: float) -> void:
+	_update_own_visual_visibility()
 	if body != null:
 		# Keep this controller at the same world position as its moving body, so
 		# global_position / global_transform stay valid for other systems.  The body

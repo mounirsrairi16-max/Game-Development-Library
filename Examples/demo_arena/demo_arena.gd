@@ -178,6 +178,8 @@ func _wire_weapons(p: GdlPlayer) -> void:
 	p.weapons.vfx_explosion = Callable(vfx, "explode")
 	p.weapons.vfx_impact = Callable(vfx, "impact")
 	p.weapons.vfx_muzzle = Callable(vfx, "muzzle")
+	p.weapons.vfx_muzzle_named = Callable(vfx, "weapon_muzzle")
+	p.weapons.vfx_trail = Callable(vfx, "weapon_trail")
 	p.weapons.audio_play = Callable(audio, "play_at")
 
 
