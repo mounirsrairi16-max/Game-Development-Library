@@ -1,0 +1,50 @@
+{
+ "generated": "2026-12-26T19:54:24",
+ "legacy_300_calls_ms": 101.497,
+ "levels": [
+  {
+   "active_after": 48,
+   "decals": 0,
+   "effects_spawned": 300,
+   "gpu_particles_amount_sum": 4450,
+   "gpu_particles_nodes": 700,
+   "lights": 0,
+   "max_active": 48,
+   "particle_scale": 0.4,
+   "plays": 300,
+   "quality": "low",
+   "total_ms": 120.731,
+   "us_per_play": 402.436666666667
+  },
+  {
+   "active_after": 96,
+   "decals": 150,
+   "effects_spawned": 450,
+   "gpu_particles_amount_sum": 8450,
+   "gpu_particles_nodes": 700,
+   "lights": 275,
+   "max_active": 96,
+   "particle_scale": 0.75,
+   "plays": 300,
+   "quality": "medium",
+   "total_ms": 111.166,
+   "us_per_play": 370.553333333333
+  },
+  {
+   "active_after": 160,
+   "decals": 150,
+   "effects_spawned": 450,
+   "gpu_particles_amount_sum": 11075,
+   "gpu_particles_nodes": 700,
+   "lights": 275,
+   "max_active": 160,
+   "particle_scale": 1.0,
+   "plays": 300,
+   "quality": "high",
+   "total_ms": 117.955,
+   "us_per_play": 393.183333333333
+  }
+ ],
+ "renderer": "headless (dummy) - CPU spawn cost only",
+ "repeat": 25
+}
