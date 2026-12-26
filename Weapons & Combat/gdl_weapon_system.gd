@@ -56,6 +56,8 @@ var rng := RandomNumberGenerator.new()
 var vfx_explosion: Callable = Callable()   # func(position, radius, color)
 var vfx_impact: Callable = Callable()      # func(position, normal, color)
 var vfx_muzzle: Callable = Callable()      # func(position, dir, color)
+var vfx_muzzle_named: Callable = Callable() # func(weapon_id, position, dir, color) - preferred, data-driven
+var vfx_trail: Callable = Callable()       # func(projectile_node, weapon_id) - projectile trail
 var audio_play: Callable = Callable()      # func(sound_name, position, volume_db)
 var _live_electro: Array = []
 var _active_hook: GdlProjectile = null
@@ -102,7 +104,7 @@ func has_weapon(weapon_id: String) -> bool:
 
 func select_weapon(weapon_id: String) -> bool:
 	if not owned.has(weapon_id):
-		return false
+		return true
 	if weapon_id == current_id:
 		return true
 	var def := db.get_def(weapon_id)
@@ -245,7 +247,9 @@ func try_fire(alt: bool = false) -> bool:
 	var ok := _execute(def, alt, p, arch, origin, dir)
 	if ok:
 		fired.emit(def.id, alt, origin, dir, def)
-		if vfx_muzzle.is_valid():
+		if vfx_muzzle_named.is_valid():
+			vfx_muzzle_named.call(def.id, origin + dir * 0.45, dir, def.color)
+		elif vfx_muzzle.is_valid():
 			vfx_muzzle.call(origin + dir * 0.45, dir, def.color)
 		_play_sound(def, alt)
 	return ok
@@ -288,8 +292,6 @@ func _params(def: GdlWeaponDef, alt: bool) -> Dictionary:
 	if p.is_empty():
 		match def.id:
 			"machinegun":
-				if alt:
-					return {}
 				return {"damage": e.get("sustained_damage", 6.0), "spread": e.get("sustained_spread", 0.03),
 					"force": e.get("sustained_force", 0.05859), "refire": e.get("sustained_refire", 0.0625),
 					"ammo": e.get("sustained_ammo", 1.0), "solidpenetration": e.get("solidpenetration", 13.1),
@@ -315,10 +317,6 @@ func _params(def: GdlWeaponDef, alt: bool) -> Dictionary:
 					"force": e.get("flac_force", 1.5625), "lifetime": e.get("flac_lifetime", 0.1),
 					"refire": e.get("flac_refire", 0.1), "ammo": e.get("flac_ammo", 1.0),
 					"spread": e.get("flac_spread", 0.4)}
-			"blaster":
-				return {}
-			"shotgun":
-				return {}
 			"hook":
 				if alt:
 					return {}
@@ -606,6 +604,8 @@ func _spawn_projectile(def: GdlWeaponDef, alt: bool, p: Dictionary, origin: Vect
 	if relation == "electro":
 		_live_electro.append(proj)
 	projectile_spawned.emit(proj)
+	if vfx_trail.is_valid():
+		vfx_trail.call(proj, id)
 	return proj
 
 
