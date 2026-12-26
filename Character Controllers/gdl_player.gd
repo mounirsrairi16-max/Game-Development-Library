@@ -43,6 +43,7 @@ var gamepad: GdlGamepad
 var interactor: GdlInteractor
 var visual: Node3D
 var anim_driver: GdlAnimDriver
+var weapon_view: Node3D
 var model_instance: Node3D
 var spawn_transform: Transform3D
 var spawn_points: Array = []
@@ -103,6 +104,7 @@ func _build() -> void:
 	add_child(weapons)
 	weapons.ammo = starting_ammo.duplicate()
 	weapons.fired.connect(_on_weapon_fired)
+	weapons.weapon_changed.connect(_on_weapon_changed)
 	for wid in starting_weapons:
 		weapons.give_weapon(wid, false)
 	if weapons.current_id == "":
@@ -129,6 +131,7 @@ func _build() -> void:
 			anim_driver.setup(model_instance)
 			_model_initialised = true
 
+	_update_weapon_view()
 
 func _on_weapon_fired(weapon_id: String, alt: bool, _origin: Vector3, _dir: Vector3, _def: GdlWeaponDef) -> void:
 	weapon_fired.emit(weapon_id, alt)
@@ -145,6 +148,45 @@ func _update_own_visual_visibility() -> void:
 	# never let the body mesh render into our own camera view
 	model_instance.visible = not first_person
 	_set_visual_layers(model_instance, 0 if first_person else 1)
+
+
+func _on_weapon_changed(_weapon_id: String) -> void:
+	_update_weapon_view()
+
+
+## Attach a view model of the current weapon so it is visible in hand (first person
+## and third person).  The body model is hidden in first person, but the weapon
+## stays visible by parenting it to the camera.
+func _update_weapon_view() -> void:
+	if weapon_view != null and is_instance_valid(weapon_view):
+		weapon_view.queue_free()
+		weapon_view = null
+	if weapons == null or weapons.current_id == "":
+		return
+	var path: String = "res://3D Models & Assets/xonotic/models/weapon_%s.glb" % weapons.current_id
+	if not ResourceLoader.exists(path):
+		return
+	var ps := load(path) as PackedScene
+	if ps == null:
+		return
+	var inst := ps.instantiate() as Node3D
+	if inst == null:
+		return
+	inst.name = "WeaponView"
+	inst.scale = Vector3.ONE * GdlUnits.SCALE * 0.9
+	# parent to the camera in first person so it follows the view
+	var parent_node: Node3D = camera_controller if camera_controller != null else self
+	if parent_node != null:
+		parent_node.add_child(inst)
+		if parent_node == camera_controller:
+			inst.position = Vector3(0.28, -0.22, -0.55)
+			inst.rotation_degrees = Vector3(0.0, 180.0, 0.0)
+		else:
+			inst.position = Vector3(0.35, 1.0, -0.3)
+	weapon_view = inst
+	# keep the weapon visible even when the body is hidden (first person)
+	if inst is VisualInstance3D:
+		(inst as VisualInstance3D).layers = 1
 
 
 func _set_visual_layers(node: Node, layer_bits: int) -> void:

@@ -451,7 +451,7 @@ func _build_light(em: Dictionary, parent: Node3D, s: float, color_override: Colo
 
 func _build_flash(em: Dictionary, parent: Node3D, nrm: Vector3, s: float, color_override: Color) -> void:
 	var col: Color = _override_color(em, color_override)
-	var mat: ShaderMaterial = _shader_material(SHADER_GLOW, {"color": col, "fade": 1.0, "intensity": 1.35})
+	var mat: ShaderMaterial = _shader_material(SHADER_GLOW, {"color": col, "fade": 1.0, "intensity": 1.6})
 	var quad := QuadMesh.new()
 	quad.size = Vector2(1.0, 1.0)
 	quad.material = mat
@@ -563,9 +563,9 @@ func _build_particles(em: Dictionary, parent: Node3D, nrm: Vector3, dr: Vector3,
 
 	var mat: ShaderMaterial
 	if additive:
-		mat = _shader_material(SHADER_PARTICLE_ADD, {"intensity": 1.7, "softness": 1.0})
+		mat = _shader_material(SHADER_PARTICLE_ADD, {"intensity": 2.0, "softness": 1.0})
 	else:
-		mat = _shader_material(SHADER_PARTICLE_MIX, {"density": 1.0})
+		mat = _shader_material(SHADER_PARTICLE_MIX, {"density": 1.25})
 	if mat != null:
 		mat.render_priority = 1 if not additive else 0
 	var quad := QuadMesh.new()
