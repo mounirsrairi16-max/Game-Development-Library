@@ -275,15 +275,19 @@ comps.extend([
    ["shared/weapon_build", "ost/weapons"], 18),
 ])
 
-def CS(cid, name, cat_name, summary, how, files, deps, usage, suites, checks):
+def CS(cid, name, cat_name, summary, how, files, deps, usage, suites, checks, phase=1):
+    origin = ("new game-neutral shared system, Cogito phase 1 (menus, settings, save/load); written from scratch for GDL after studying Cogito (MIT)"
+              if phase == 1 else
+              "new game-neutral shared system, Cogito phase 2 (scene flow, interaction, inventory UI, quests, input, footsteps, ladders/slide); written from scratch for GDL after studying Cogito (MIT)")
     return {
         "id": cid, "name": name, "category": cat_name, "version": "1.1.0", "status": "tested", "scope": "shared",
         "games": ["all"],
         "summary": summary, "how_it_works": how, "files": files, "dependencies": deps,
         "source": {"project": "Shared (multi-game)", "license": "GPL-3.0-or-later (GDL)",
-                   "origin": "new game-neutral shared system, Cogito phase 1 (menus, settings, save/load); written from scratch for GDL after studying Cogito (MIT)"},
+                   "origin": origin},
         "godot": {"import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)", "usage": usage},
-        "tests": {"suite": suites, "checks": checks, "result": "pass in Godot 4.8 headless (Tests/Shared/run_menu_save_tests.gd)"},
+        "tests": {"suite": suites, "checks": checks,
+                  "result": "pass in Godot 4.8 headless (Tests/Shared/run_menu_save_tests.gd)" if phase == 1 else "pass in Godot 4.8 headless (Tests/Shared/run_phase2_tests.gd)"},
     }
 
 comps.extend([
@@ -324,14 +328,66 @@ comps.extend([
    ["Examples/gdl_menus_demo/gdl_menus_demo.gd", "Examples/gdl_menus_demo/gdl_menus_demo.tscn"], ["Shared/Menus/*", "Shared/Save/*"],
    ["godot --path . res://Examples/gdl_menus_demo/gdl_menus_demo.tscn", "godot --path . res://Examples/gdl_menus_demo/gdl_menus_demo.tscn -- --visual-capture=<folder>", "godot --path . res://Examples/gdl_menus_demo/gdl_menus_demo.tscn -- --interactive-check"],
    ["menus/demo"], 50),
+ CS("scene_flow", "Scene transitions and loading screen", "Shared / Scene Flow",
+   "Fade out, threaded loading screen with progress, scene swap, fade in and player connectors (spawn points in the next scene).",
+   "GdlSceneFlow (Node, PROCESS_MODE_ALWAYS): change_scene(path, {connector, on_loaded, extra_loading_time}) awaits fade out, threaded load with progress, the swap, then fade in; reload_scene(); fade_out()/fade_in(); apply_connector(name, root); find_connector(); signals transition_started/loading_progress/transition_failed/transition_finished/connector_applied; reparent_to_root() keeps the flow alive when it is a child of the replaced scene; static pending_connector / consume_pending_connector() pass the connector to the new scene. GdlSceneConnector (Area3D, group gdl_connector): trigger(), one_shot, connector_name, target scene.",
+   ["Shared/SceneFlow/gdl_scene_flow.gd", "Shared/SceneFlow/gdl_scene_connector.gd"], [],
+   ["var flow := GdlSceneFlow.new(); add_child(flow); flow.setup(player); await flow.change_scene(\"res://next.tscn\", {\"connector\": \"from_a\"})", "in the new scene: var c := GdlSceneFlow.consume_pending_connector(); flow.apply_connector(c, self)"],
+   ["shared/phase2"], 20, 2),
+ CS("interaction", "Interaction system: doors, switches, elevators, pickups, containers", "Shared / Interaction",
+   "Use-key interaction with a prompt HUD: ray fan interactor, base interactable, swinging/sliding doors with locks and keys, switches, elevators that carry the player, pickups and loot containers.",
+   "GdlInteractable (Area3D): prompt, enabled, can_interact(actor), interact(actor), try_interact_with(actor); GdlInteractor (Node3D on the player): reach 2.8 m, fan of rays, finds the nearest interactable, signals target_changed, interacted; GdlDoor (SWING/SLIDE, open/close, locked + key/flag, auto-close, persist group); GdlSwitch (toggle, one_shot, target nodes, signal/quest hooks); GdlElevator (floors, call_floor, movement, RiderZone carries CharacterBody3D riders); GdlPickup (item stack, quest flag, respawn); GdlContainer (loot inventory, take/put, persist); GdlInteractPrompt (CanvasLayer prompt label).",
+   ["Shared/Interaction/gdl_interactable.gd", "Shared/Interaction/gdl_interactor.gd", "Shared/Interaction/gdl_door.gd", "Shared/Interaction/gdl_switch.gd", "Shared/Interaction/gdl_elevator.gd", "Shared/Interaction/gdl_pickup.gd", "Shared/Interaction/gdl_container.gd", "Shared/Interaction/gdl_interact_prompt.gd"],
+   ["Shared/Core/gdl_item_inventory.gd"],
+   ["add a GdlInteractor to the player, a GdlInteractPrompt to the HUD", "var d := GdlDoor.new(); add_child(d); d.door_mode = GdlDoor.DoorMode.SLIDE; d.locked = true; d.required_key = \"keycard\"", "elevator.call_floor(1)"],
+   ["shared/phase2"], 46, 2),
+ CS("inventory_ui", "Inventory window", "Shared / Inventory",
+   "Dark themed grid inventory window for a GdlItemInventory: slots, quantities, selection, transfer or drop, close on Esc/Tab.",
+   "GdlInventoryUI (CanvasLayer): open(inventory, title), close(), set_other(other) shows a second panel with transfer buttons, signals item_selected, item_used, item_dropped, closed; reads GdlItemInventory slots (uid, kind, grade, quantity, unit_value) and refreshes on change.",
+   ["Shared/Inventory/gdl_inventory_ui.gd"], ["Shared/Core/gdl_item_inventory.gd"],
+   ["var ui := GdlInventoryUI.new(); add_child(ui); ui.open(player_inventory, \"Backpack\"); ui.set_other(container_inventory)"],
+   ["shared/phase2"], 16, 2),
+ CS("quest_log", "Quest / objective log", "Shared / Core",
+   "Quest flags, hidden/active/completed/failed objectives, sequential reveal, optional objectives, numeric conditions and save/load.",
+   "GdlQuestLog (RefCounted): start_quest(id, title, objectives) hides all objectives until revealed; set_flag(name, value); reveal_flag; objective state active/completed/failed; reveal_on_previous shows the next objective when the previous completes; optional objectives; numeric conditions (flag >= value); to_dict()/from_dict() for save slots; signals quest_changed, objective_changed, quest_completed.",
+   ["Shared/Core/gdl_quest_log.gd"], [],
+   ["var q := GdlQuestLog.new(); q.start_quest(\"power\", \"Restore power\", [{\"id\": \"panel\", \"text\": \"Use the switch\"}, {\"id\": \"deck\", \"text\": \"Reach the upper deck\", \"reveal_on_previous\": true}])", "q.set_flag(\"panel_used\", true); q.to_dict()"],
+   ["shared/phase2"], 22, 2),
+ CS("gamepad", "Gamepad support", "Shared / Input",
+   "Maps joypad sticks and buttons onto the gdl_* actions, with optional stick overrides for automated checks and analog look.",
+   "GdlGamepad (RefCounted): apply_player_actions() adds joypad events to gdl_forward/back/left/right/jump/sprint/crouch/use (and gdl_fire/gdl_altfire/gdl_inventory when present); get_move_vector(deadzone), get_look_delta(dt, sensitivity, invert_y) with deadzone and response curve; set_axis_override(axis, value)/clear_axis_overrides() for tests; device change detection.",
+   ["Shared/Input/gdl_gamepad.gd"], [],
+   ["var pad := GdlGamepad.new(); pad.apply_player_actions(); var move := pad.get_move_vector(); var look := pad.get_look_delta(dt, 2.5, false)"],
+   ["shared/phase2"], 12, 2),
+ CS("footsteps", "Player footstep sounds", "Shared / Audio",
+   "Plays surface-aware footstep and landing sounds from the audio manager on movement signals.",
+   "GdlFootsteps (Node): setup(body, audio, surface=\"default\"); connects to the movement body's footstep, landed and jumped signals; picks random variants footstep01..06 / metalfootstep01..06 and hitground1..4 / metalhitground1..4; pitch and volume randomisation; set_surface().",
+   ["Shared/Audio/gdl_footsteps.gd"], ["Character Controllers/gdl_player_movement.gd", "Audio/gdl_audio_manager.gd"],
+   ["var fs := GdlFootsteps.new(); add_child(fs); fs.setup(player.body, audio); fs.set_surface(\"metal\")"],
+   ["shared/phase2"], 10, 2),
+ CS("ladder_slide", "Ladders and sliding", "Character Controllers",
+   "Ladder climbing on GdlPlayerMovement (climb, descend, strafe, ledge mount, jump off) and a sprint+crouch slide with its own friction and cooldown.",
+   "GdlLadder (Area3D): ladder climb direction, speed, groups the ladder records; GdlPlayerMovement extension: ladder detection (on_ladder, ladder_dir), climbing without gravity, top-of-ladder mount onto the ledge, exit at the bottom, jump-off, ladder_exited/ladder_entered signals; slide: crouch while sprinting on the ground enters a slide, slide_friction decays speed, slide ends when slow, jump or crouch released; signals slide_started, slide_ended; jump buffering and exit grace.",
+   ["Character Controllers/gdl_ladder.gd", "Character Controllers/gdl_player_movement.gd"], ["physics", "units"],
+   ["add a GdlLadder (Area3D) on the wall and give it the collider group", "player.body.on_ladder / player.body.is_sliding", "hold Shift + Ctrl while running to slide"],
+   ["shared/phase2"], 18, 2),
+ CS("phase2_demo", "Phase 2 demo (interaction, ladders, elevator, quests, scene flow)", "Examples",
+   "Playable two-room demo of all phase-2 systems: doors, switch, keycard, container, quest log, guard hearing, elevator, ladder, slide, inventory window, gamepad and a transition to room B.",
+   "phase2_demo.gd builds the arena and wires the systems; run_automated() runs the flow headless, capture_visuals(dir) writes screenshots, run_interactive_check() sends real input events; phase2_room_b.gd is the arrival room with a pickup and a return connector.",
+   ["Examples/gdl_phase2_demo/phase2_demo.gd", "Examples/gdl_phase2_demo/phase2_demo.tscn", "Examples/gdl_phase2_demo/phase2_room_b.gd", "Examples/gdl_phase2_demo/phase2_room_b.tscn", "Examples/gdl_phase2_demo/phase2_common.gd"],
+   ["Shared/SceneFlow/*", "Shared/Interaction/*", "Shared/Inventory/*", "Shared/Input/*", "Shared/Audio/*", "Shared/Core/gdl_quest_log.gd"],
+   ["godot --path . res://Examples/gdl_phase2_demo/phase2_demo.tscn", "godot --path . res://Examples/gdl_phase2_demo/phase2_demo.tscn -- --visual-capture=<folder>", "godot --path . res://Examples/gdl_phase2_demo/phase2_demo.tscn -- --interactive-check"],
+   ["shared/phase2"], 26, 2),
 ])
 
 cat["cogito_phase"] = {
  "source": "https://codeberg.org/Phazorknight/Cogito (commit 710f418, Cogito 1.2.1, MIT)",
- "phase": "1 of 4: menus, settings, save/load",
+ "phase": "2 of 4: menus, settings, save/load, scene flow, interaction, inventory UI, quests, gamepad, footsteps, ladders/slide",
  "copied_code_or_assets": 0,
- "features": ["main menu", "pause menu", "options menu (gameplay/audio/video)", "key rebinding", "save/load slots with screenshots", "world persistence"],
- "deferred": ["scene transitions + loading screen", "inventory UI and containers", "interaction system and interactables", "player attributes/HUD", "quests", "NPC and faction systems", "wieldables and dialogues"],
+ "features": ["main menu", "pause menu", "options menu (gameplay/audio/video)", "key rebinding", "save/load slots with screenshots", "world persistence",
+              "scene transitions + loading screen + connectors", "interaction system (doors, switches, elevators, pickups, containers) + prompt", "inventory UI",
+              "quest log", "gamepad support", "footstep sounds", "ladders and sliding", "bot hearing / investigate / field of view"],
+ "deferred": ["player attributes/HUD extension", "NPC and faction systems", "wieldables and dialogues"],
  "report": "Documentation/COGITO_INTEGRATION.md",
 }
 
@@ -361,8 +417,10 @@ cat["multi_game"] = {
  "rules": ["Shared/ never references a game package", "game data lives in Games/<Game>/Data as JSON with a source block",
            "existing Xonotic folders are not moved (res:// paths stay valid)", "one GDL project.godot; game projects keep their own settings",
            "assets are copied only with clear redistribution rights, everything else is referenced by path + SHA-256 in a manifest"],
- "shared_systems": ["mission_state", "progression", "round_match", "round_economy", "item_inventory", "weapon_build"],
- "extended_systems": ["audio", "combatant", "weapon_db"],
+ "shared_systems": ["mission_state", "progression", "round_match", "round_economy", "item_inventory", "weapon_build",
+                    "game_settings", "input_bindings", "save_manager", "persist_node", "menus_ui",
+                    "scene_flow", "interaction", "inventory_ui", "quest_log", "gamepad", "footsteps"],
+ "extended_systems": ["audio", "combatant", "weapon_db", "movement", "player", "ai_bot", "item_inventory"],
  "tools": ["Tools/ost_import_manifest.py", "Tools/ost_verify_sources.py"],
 }
 

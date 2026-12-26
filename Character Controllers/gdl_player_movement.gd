@@ -22,6 +22,10 @@ extends CharacterBody3D
 signal jumped
 signal landed(impact_speed: float)
 signal footstep
+signal ladder_entered
+signal ladder_exited
+signal slide_started
+signal slide_ended
 
 @export var params: GdlMoveParams
 ## When false, step() ignores the wish input (used by tests / cutscenes).
@@ -31,13 +35,47 @@ signal footstep
 @export var auto_footsteps: bool = true
 @export var footstep_distance: float = 2.2
 
+@export_group("Ladder")
+@export var ladder_enabled: bool = true
+## Climb speed without sprint (m/s).
+@export var ladder_speed: float = 4.5
+## Climb speed while sprint/climb-fast input is held (m/s).
+@export var ladder_sprint_speed: float = 6.5
+## Speed when moving sideways or away from the ladder (m/s).
+@export var ladder_lateral_speed: float = 3.0
+## After leaving a ladder (jump off / step off) the ladder zone is ignored for this time.
+@export var ladder_exit_cooldown: float = 0.35
+
+@export_group("Slide")
+@export var slide_enabled: bool = true
+## Minimum ground speed needed to start a slide (m/s).
+@export var slide_start_speed: float = 7.0
+## Extra speed added in the movement direction when a slide starts (m/s).
+@export var slide_boost: float = 2.2
+## Friction used while sliding (lower = longer slide).
+@export var slide_friction: float = 1.8
+## Slide ends when the speed drops below this (m/s).
+@export var slide_min_speed: float = 4.0
+## Slide ends after this many seconds even when still fast.
+@export var slide_max_time: float = 1.4
+
 ## Current move input (world space).  wish_dir is a horizontal unit vector scaled by
 ## the analog stick amount (length 0..1).
 var wish_dir: Vector3 = Vector3.ZERO
 var wish_jump: bool = false
 var wish_crouch: bool = false
+var wish_sprint: bool = false
 
 var crouched: bool = false
+## Ladder state (set by GdlLadder or by enter_ladder()).
+var on_ladder: bool = false
+## Horizontal direction pointing away from the ladder wall.
+var ladder_dir: Vector3 = Vector3.BACK
+var ladder_speed_scale: float = 1.0
+var _ladder_cooldown: float = 0.0
+## Slide state (sprint + crouch while moving fast on the ground).
+var sliding: bool = false
+var _slide_timer: float = 0.0
 var on_ground: bool = false
 var jump_held: bool = false
 var air_time: float = 0.0
@@ -81,11 +119,12 @@ func _build_shape() -> void:
 
 ## Feed the movement input.  wish_world must lie in the horizontal plane; its
 ## length (0..1) acts as analog speed scale.
-func set_move_input(wish_world: Vector3, jump: bool, crouch: bool) -> void:
+func set_move_input(wish_world: Vector3, jump: bool, crouch: bool, sprint: bool = false) -> void:
 	if not control_enabled:
 		wish_dir = Vector3.ZERO
 		wish_jump = false
 		wish_crouch = false
+		wish_sprint = false
 		return
 	var flat := Vector3(wish_world.x, 0.0, wish_world.z)
 	var l := flat.length()
@@ -95,6 +134,39 @@ func set_move_input(wish_world: Vector3, jump: bool, crouch: bool) -> void:
 	wish_dir = flat
 	wish_jump = jump
 	wish_crouch = crouch
+	wish_sprint = sprint
+
+
+## Enter a ladder. out_dir points from the ladder wall toward the player.
+func enter_ladder(out_dir: Vector3) -> void:
+	if not ladder_enabled or _ladder_cooldown > 0.0:
+		return
+	var dir := Vector3(out_dir.x, 0.0, out_dir.z)
+	if dir.length_squared() < 1e-8:
+		return
+	ladder_dir = dir.normalized()
+	if on_ladder:
+		return
+	on_ladder = true
+	on_ground = false
+	sliding = false
+	velocity = Vector3.ZERO
+	jump_held = false
+	ladder_entered.emit()
+
+
+func exit_ladder() -> void:
+	if not on_ladder:
+		return
+	on_ladder = false
+	_ladder_cooldown = ladder_exit_cooldown
+	velocity = Vector3.ZERO
+	ladder_exited.emit()
+
+
+## Multiplier on this ladder's climb speed (set by GdlLadder.speed_scale).
+func set_ladder_speed(scale: float) -> void:
+	ladder_speed_scale = clampf(scale, 0.1, 4.0)
 
 
 ## Eye position (world space) for cameras / shot origin.
@@ -137,8 +209,30 @@ func _physics_process(dt: float) -> void:
 func step(dt: float) -> void:
 	if dt <= 0.0:
 		return
+	_ladder_cooldown = maxf(0.0, _ladder_cooldown - dt)
+	if on_ladder:
+		_step_ladder(dt)
+		return
+	# --- slide start (sprint + crouch on the ground) --------------------------
+	var horiz_before := Vector3(velocity.x, 0.0, velocity.z)
+	if slide_enabled and not sliding and wish_sprint and wish_crouch and on_ground and wish_dir.length() > 0.1:
+		if horiz_before.length() >= slide_start_speed:
+			sliding = true
+			_slide_timer = slide_max_time
+			crouched = true
+			_build_shape()
+			var dir_slide := wish_dir.normalized()
+			velocity.x += dir_slide.x * slide_boost
+			velocity.z += dir_slide.z * slide_boost
+			slide_started.emit()
+	if sliding:
+		_slide_timer -= dt
+		var h_speed := Vector2(velocity.x, velocity.z).length()
+		if not wish_crouch or _slide_timer <= 0.0 or h_speed < slide_min_speed or (not on_ground and air_time > 0.15):
+			sliding = false
+			slide_ended.emit()
 	# --- crouch / uncrouch -------------------------------------------------
-	if wish_crouch != crouched:
+	if wish_crouch != crouched and not sliding:
 		if wish_crouch:
 			crouched = true
 			_build_shape()
@@ -162,14 +256,20 @@ func step(dt: float) -> void:
 			on_ground = false
 			jump_held = true
 			jumped_now = true
+			if sliding:
+				sliding = false
+				slide_ended.emit()
 			jumped.emit()
 	else:
 		jump_held = false
 
 	# --- acceleration ------------------------------------------------------
 	if was_on_ground and not jumped_now:
-		velocity = GdlPhysics.solve_ground_friction(velocity, params.friction, params.stop_speed, dt)
-		velocity = GdlPhysics.accelerate(velocity, wishdir, wishspeed, params.accelerate, dt)
+		if sliding:
+			velocity = GdlPhysics.solve_ground_friction(velocity, slide_friction, params.stop_speed, dt)
+		else:
+			velocity = GdlPhysics.solve_ground_friction(velocity, params.friction, params.stop_speed, dt)
+			velocity = GdlPhysics.accelerate(velocity, wishdir, wishspeed, params.accelerate, dt)
 		on_ground = true
 	else:
 		# air movement (Xonotic PM_Accelerate + CPM air control)
@@ -254,6 +354,108 @@ func step(dt: float) -> void:
 		if _footstep_accum >= footstep_distance:
 			_footstep_accum = 0.0
 			footstep.emit()
+
+
+## Ladder climbing: no gravity. Pushing toward the wall climbs up, pulling
+## back climbs down, left/right moves sideways, jump jumps off the ladder.
+func _step_ladder(dt: float) -> void:
+	var out := ladder_dir
+	var side := Vector3(-out.z, 0.0, out.x)
+	var along: float = wish_dir.dot(out)          # + = away from wall
+	var lateral: float = wish_dir.dot(side)
+	var climb: float = -wish_dir.dot(out)         # + = toward wall = up
+	if wish_jump:
+		if not jump_held:
+			jump_held = true
+			on_ladder = false
+			_ladder_cooldown = ladder_exit_cooldown
+			velocity = out * params.jump_velocity * 0.45 + Vector3.UP * params.jump_velocity * 0.8
+			on_ground = false
+			slide_started_check()
+			ladder_exited.emit()
+			jumped_now_ladder = true
+			jumped.emit()
+			return
+	else:
+		jump_held = false
+	jumped_now_ladder = false
+	var speed: float = (ladder_sprint_speed if wish_sprint else ladder_speed) * ladder_speed_scale
+	# Pushing into the wall does not move the body into it (the wall would block
+	# the climb); only stepping away from the wall moves horizontally.
+	var v := out * (maxf(along, 0.0) * ladder_lateral_speed) + side * (lateral * ladder_lateral_speed)
+	v.y = climb * speed
+	velocity = v
+	var col := move_and_collide(v * dt, false)
+	if col != null:
+		var n := col.get_normal()
+		if climb > 0.0 and n.y < -0.4:
+			# underside of a ledge: try to pull up onto it
+			if _ladder_mount(out):
+				return
+		elif climb < 0.0 and n.y > 0.4:
+			exit_ladder()
+			on_ground = true
+			return
+	# Top of the ladder: when the wall ends at feet level (no wall ahead just
+	# above the feet), drift forward onto the ledge and step off. At the bottom
+	# of the ladder the wall is still in front, so this never fires there.
+	if climb > 0.0 and not _ladder_wall_ahead(out):
+		global_position += -out * ladder_lateral_speed * dt
+		if _floor_within(0.22):
+			on_ladder = false
+			_ladder_cooldown = ladder_exit_cooldown
+			on_ground = true
+			velocity = Vector3.ZERO
+			ladder_exited.emit()
+			return
+	# At the bottom: leaving is only done while moving down or stepping away.
+	# Standing still on the ladder keeps the player on it.
+	if _floor_within(0.22) and (climb < -0.1 or along > 0.1):
+		exit_ladder()
+		on_ground = true
+		return
+	on_ground = false
+	on_ladder = true
+
+
+## True when a world collider is right in front of the feet (the ladder wall).
+func _ladder_wall_ahead(out: Vector3) -> bool:
+	if not is_inside_tree():
+		return false
+	var space := get_world_3d().direct_space_state
+	var from := global_position + Vector3(0.0, 0.05, 0.0)
+	var q := PhysicsRayQueryParameters3D.create(from, from - out * (params.radius + 0.6), collision_mask)
+	q.exclude = [get_rid()]
+	q.collide_with_areas = false
+	return not space.intersect_ray(q).is_empty()
+
+
+var jumped_now_ladder: bool = false
+
+
+func slide_started_check() -> void:
+	if sliding:
+		sliding = false
+		slide_ended.emit()
+
+
+func _floor_within(dist: float) -> bool:
+	return test_move(global_transform, Vector3.DOWN * dist)
+
+
+## Try to climb over a ledge that blocks the climb from below.
+func _ladder_mount(out: Vector3) -> bool:
+	var saved_pos := global_position
+	move_and_collide(-out * (params.radius + 0.28) + Vector3.UP * 0.08, false)
+	if _floor_within(0.3):
+		on_ladder = false
+		_ladder_cooldown = ladder_exit_cooldown
+		on_ground = true
+		velocity = Vector3.ZERO
+		ladder_exited.emit()
+		return true
+	global_position = saved_pos
+	return false
 
 
 ## Optional view forward hint (horizontal) used to derive the strafe amount.

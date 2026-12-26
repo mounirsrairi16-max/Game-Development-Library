@@ -26,6 +26,11 @@ var _fire_held: bool = false
 @export var team: int = 0
 @export var human_control: bool = true
 @export var use_model: bool = true
+## Right-stick gamepad look (see GdlGamepad).
+@export var gamepad_look_enabled: bool = true
+## Ray-based interaction probe in front of the camera (see GdlInteractor).
+@export var interaction_enabled: bool = true
+@export var interaction_reach: float = 2.8
 @export var mouse_sensitivity: float = 0.0022
 @export var starting_weapons: PackedStringArray = PackedStringArray(["blaster", "shotgun", "machinegun", "mortar", "electro", "crylink", "vortex", "hagar", "devastator", "arc"])
 @export var starting_ammo: Dictionary = {"shells": 30.0, "bullets": 200.0, "rockets": 40.0, "cells": 30.0, "fuel": 0.0}
@@ -34,6 +39,8 @@ var body: GdlPlayerMovement
 var camera_controller: GdlCameraController
 var combatant: GdlCombatant
 var weapons: GdlWeaponSystem
+var gamepad: GdlGamepad
+var interactor: GdlInteractor
 var visual: Node3D
 var anim_driver: GdlAnimDriver
 var model_instance: Node3D
@@ -46,6 +53,7 @@ var _last_move_local: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	add_to_group("gdl_fighters")
+	add_to_group("gdl_scene_body")
 	spawn_transform = global_transform
 	_build()
 
@@ -63,6 +71,18 @@ func _build() -> void:
 	camera_controller.mouse_sensitivity = mouse_sensitivity
 	camera_controller.position = Vector3(0.0, body.params.eye_height, 0.0)
 	body.add_child(camera_controller)
+
+	if gamepad_look_enabled:
+		gamepad = GdlGamepad.new()
+		gamepad.name = "Gamepad"
+		add_child(gamepad)
+
+	if interaction_enabled:
+		interactor = GdlInteractor.new()
+		interactor.name = "Interactor"
+		interactor.reach = interaction_reach
+		add_child(interactor)
+		interactor.setup(self, camera_controller)
 
 	combatant = GdlCombatant.new()
 	combatant.name = "Combatant"
@@ -126,6 +146,10 @@ func _physics_process(dt: float) -> void:
 	if weapons != null:
 		weapons.update(dt)
 	if human_control and combatant != null and combatant.alive:
+		if gamepad != null:
+			var look: Vector2 = gamepad.get_look_delta(dt)
+			if look != Vector2.ZERO:
+				camera_controller.add_look(look.x, look.y)
 		_gather_human_input()
 		if _fire_held and AUTO_FIRE.has(weapons.current_id):
 			weapons.try_fire(false)
@@ -176,7 +200,10 @@ func _gather_human_input() -> void:
 	if wish.length() > 1.0:
 		wish = wish.normalized()
 	body.set_forward_hint(fwd)
-	body.set_move_input(wish, Input.is_action_pressed("gdl_jump"), Input.is_action_pressed("gdl_crouch"))
+	var sprint: bool = InputMap.has_action("gdl_sprint") and Input.is_action_pressed("gdl_sprint")
+	body.set_move_input(wish, Input.is_action_pressed("gdl_jump"), Input.is_action_pressed("gdl_crouch"), sprint)
+	if interactor != null and InputMap.has_action("gdl_use") and Input.is_action_just_pressed("gdl_use"):
+		interactor.try_interact()
 	_fire_held = Input.is_action_pressed("gdl_fire")
 	if Input.is_action_just_pressed("gdl_fire") and not AUTO_FIRE.has(weapons.current_id):
 		weapons.try_fire(false)

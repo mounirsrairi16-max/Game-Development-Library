@@ -8,7 +8,7 @@ and the originals are kept.
 - Multi-game report: [`Documentation/OPERATION_STEEL_TIDE_INTEGRATION.md`](Documentation/OPERATION_STEEL_TIDE_INTEGRATION.md)
 - Game packages: [`Games/Xonotic/`](Games/Xonotic/) · [`Games/OperationSteelTide/`](Games/OperationSteelTide/)
 - Shared systems: [`Shared/README.md`](Shared/README.md)
-- Menus / settings / save-and-load (Cogito phase 1): [`Documentation/COGITO_INTEGRATION.md`](Documentation/COGITO_INTEGRATION.md)
+- Menus / settings / save-and-load (Cogito phase 1) and scene flow, interaction, inventory UI, quests, gamepad, footsteps, ladders/slide (Cogito phase 2): [`Documentation/COGITO_INTEGRATION.md`](Documentation/COGITO_INTEGRATION.md)
 - Test suites: 208 checks (`Tests/run_tests.gd`, Xonotic baseline) + 129 checks (`Tests/Shared/run_shared_tests.gd`) + 107 checks (`Tests/OperationSteelTide/run_ost_tests.gd`) + 254 checks (`Tests/Shared/run_menu_save_tests.gd`, menus/settings/save) + visual evidence in `Tests/Visual/menus/`
 
 - Machine-readable index: [`catalog.json`](catalog.json)

@@ -1,0 +1,275 @@
+libfontconfig.so.1: cannot open shared object file: No such file or directory
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+=== GDL PHASE 2 TEST SUITE START ===
+PASS [phase2/inventory] add_stackable 
+PASS [phase2/inventory] add_stack_overflow_new_slot 
+PASS [phase2/inventory] stack_slots 2
+PASS [phase2/inventory] count_kind 6
+PASS [phase2/inventory] has_kind 
+PASS [phase2/inventory] find_by_uid 
+PASS [phase2/inventory] find_by_uid_missing 
+PASS [phase2/inventory] remove_kind_partial 
+PASS [phase2/inventory] remove_kind_all 
+PASS [phase2/inventory] roundtrip_capacity 
+PASS [phase2/inventory] roundtrip_items 3
+PASS [phase2/inventory] roundtrip_count 
+PASS [phase2/inventory] roundtrip_int_types 
+PASS [phase2/inventory] roundtrip_value 60/60
+PASS [phase2/inventory] contents_changed_emitted 
+PASS [phase2/inventory] transfer_to_kept 
+PASS [phase2/quest_log] reject_empty_id 
+PASS [phase2/quest_log] reject_no_objectives 
+PASS [phase2/quest_log] reject_blank_text 
+PASS [phase2/quest_log] add_quest 
+PASS [phase2/quest_log] reject_duplicate 
+PASS [phase2/quest_log] available_before_start 
+PASS [phase2/quest_log] start_quest 
+PASS [phase2/quest_log] start_twice_rejected 
+PASS [phase2/quest_log] start_unknown_rejected 
+PASS [phase2/quest_log] initial_states ["active", "hidden", "hidden"]
+PASS [phase2/quest_log] objective_events_on_start 3
+PASS [phase2/quest_log] reveal_on_previous ["completed", "active", "hidden"]
+PASS [phase2/quest_log] snapshot_active 
+PASS [phase2/quest_log] snapshot_hides_hidden 
+PASS [phase2/quest_log] reveal_by_flag 
+PASS [phase2/quest_log] quest_completed 
+PASS [phase2/quest_log] finished_signal_success 
+PASS [phase2/quest_log] optional_objective_left 
+PASS [phase2/quest_log] snapshot_include_finished 
+PASS [phase2/quest_log] add_numeric_quest 
+PASS [phase2/quest_log] numeric_below 
+PASS [phase2/quest_log] numeric_met 
+PASS [phase2/quest_log] quest_failed 
+PASS [phase2/quest_log] objective_failed 
+PASS [phase2/quest_log] max_condition_fails 
+PASS [phase2/quest_log] restore_objectives ["completed", "active"]
+PASS [phase2/quest_log] hud_lines ["Track", "  [x] One", "  [ ] Two"]
+PASS [phase2/quest_log] restored_quest_can_finish 
+PASS [phase2/gamepad] deadzone_inside 
+PASS [phase2/gamepad] deadzone_negative_inside 
+PASS [phase2/gamepad] deadzone_scaled 0.5
+PASS [phase2/gamepad] deadzone_full 
+PASS [phase2/gamepad] look_right_stick (-0.26, 0.0)
+PASS [phase2/gamepad] stick_down_looks_down (-0.26, -0.26)
+PASS [phase2/gamepad] invert_y (-0.26, 0.26)
+PASS [phase2/gamepad] look_disabled 
+PASS [phase2/gamepad] move_vector (0.0, -1.0)
+PASS [phase2/gamepad] no_override_no_pad_zero 
+PASS [phase2/gamepad] device_gamepad_on_axis 
+PASS [phase2/gamepad] device_keyboard_back 
+PASS [phase2/gamepad] player_actions_added 14
+PASS [phase2/gamepad] player_actions_have_gamepad 
+PASS [phase2/gamepad] player_actions_idempotent 
+PASS [phase2/footsteps] audio_bank_has_footstep 
+PASS [phase2/footsteps] audio_bank_has_metal_footstep 
+PASS [phase2/footsteps] audio_bank_has_landing 
+PASS [phase2/footsteps] surface_default default
+PASS [phase2/footsteps] surface_of_meta 
+PASS [phase2/footsteps] surface_of_null 
+PASS [phase2/footsteps] footstep_default_sound footstep04
+PASS [phase2/footsteps] footstep_signal 
+PASS [phase2/footsteps] footstep_audio_played 
+PASS [phase2/footsteps] surface_metal metal
+PASS [phase2/footsteps] footstep_metal_sound metalfootstep03
+PASS [phase2/footsteps] last_surface_metal 
+PASS [phase2/footsteps] unknown_surface_fallback footstep06
+PASS [phase2/footsteps] landing_played 
+PASS [phase2/footsteps] landing_metal_sound metalhitground4
+PASS [phase2/footsteps] soft_landing_ignored 
+PASS [phase2/footsteps] auto_footsteps_emit 3
+PASS [phase2/footsteps] no_audio_safe 
+PASS [phase2/interaction] player_has_interactor 
+PASS [phase2/interaction] player_has_gamepad 
+PASS [phase2/interaction] player_in_scene_body_group 
+PASS [phase2/interaction] door_groups 
+PASS [phase2/interaction] interactor_sees_door @Node3D@38
+PASS [phase2/interaction] door_prompt_closed Open door
+PASS [phase2/interaction] door_interact_open 
+PASS [phase2/interaction] door_opened_event 
+PASS [phase2/interaction] door_swing_progress 1.0
+PASS [phase2/interaction] door_swing_rotated 90.0000025044782
+PASS [phase2/interaction] door_prompt_open 
+PASS [phase2/interaction] door_interact_close 
+PASS [phase2/interaction] door_closed_back 0.0
+PASS [phase2/interaction] door_capture_state 
+PASS [phase2/interaction] door_restore_locked_blocks_open 
+PASS [phase2/interaction] door_restore_open 
+PASS [phase2/interaction] locked_door_target 
+PASS [phase2/interaction] locked_prompt 
+PASS [phase2/interaction] locked_refused_without_key 
+PASS [phase2/interaction] locked_key_hint 
+PASS [phase2/interaction] unlocked_with_key 
+PASS [phase2/interaction] key_consumed 
+PASS [phase2/interaction] no_extra_failure 
+PASS [phase2/interaction] door_lock_again 
+PASS [phase2/interaction] auto_close 
+PASS [phase2/interaction] switch_interact 
+PASS [phase2/interaction] switch_opens_door 
+PASS [phase2/interaction] slide_progress 1.0
+PASS [phase2/interaction] slide_moved 15.5
+PASS [phase2/interaction] switch_closes_door 
+PASS [phase2/interaction] switch_restore 
+PASS [phase2/interaction] elevator_prompt_next Elevator to floor 2
+PASS [phase2/interaction] elevator_invalid_floor 
+PASS [phase2/interaction] elevator_rider_detected 
+PASS [phase2/interaction] elevator_call_floor 
+PASS [phase2/interaction] elevator_same_target_rejected 
+PASS [phase2/interaction] elevator_arrived 
+PASS [phase2/interaction] elevator_y 2.5
+PASS [phase2/interaction] elevator_carried_player 2.50007796287537
+PASS [phase2/interaction] elevator_restore_floor 
+PASS [phase2/interaction] pickup_prompt Pick up Medkit (3)
+PASS [phase2/interaction] pickup_partial 
+PASS [phase2/interaction] pickup_partial_state total=2 qty=1
+PASS [phase2/interaction] pickup_full_fails 
+PASS [phase2/interaction] pickup_full_state 
+PASS [phase2/interaction] pickup_collected 
+PASS [phase2/interaction] pickup_signals [["medical", 2], ["medical", 1]]
+PASS [phase2/interaction] pickup_capture 
+PASS [phase2/interaction] pickup_collected_rejected 
+PASS [phase2/interaction] prompt_keyboard_button E
+PASS [phase2/interaction] prompt_gamepad_button X
+PASS [phase2/inventory_ui] container_starter_items 5
+PASS [phase2/inventory_ui] container_interact_requests_ui 
+PASS [phase2/inventory_ui] container_restore 5
+PASS [phase2/inventory_ui] ui_open 
+PASS [phase2/inventory_ui] ui_player_slots 4
+PASS [phase2/inventory_ui] ui_container_slots 3
+PASS [phase2/inventory_ui] ui_button_text Medkit ×2
+PASS [phase2/inventory_ui] ui_take_item 
+PASS [phase2/inventory_ui] ui_transfer_signal [["container", 2]]
+PASS [phase2/inventory_ui] ui_player_button 
+PASS [phase2/inventory_ui] ui_store_item 
+PASS [phase2/inventory_ui] ui_full_message full
+PASS [phase2/inventory_ui] ui_close 
+PASS [phase2/inventory_ui] container_reopen 
+PASS [phase2/inventory_ui] ui_escape_closes 
+PASS [phase2/movement] ladder_entered_by_area 
+PASS [phase2/movement] ladder_out_direction (0.0, 0.0, 1.0)
+PASS [phase2/movement] ladder_climbed_to_deck (0.0, 2.968057, -0.4)
+PASS [phase2/movement] ladder_exit_event 
+PASS [phase2/movement] ladder_grounded_after_exit 
+PASS [phase2/movement] deck_walk_after_ladder (0.0, 2.998848, -3.053056)
+PASS [phase2/movement] ladder_reentered 
+PASS [phase2/movement] ladder_jump_off (0.0, 0.880933, -0.298246)
+PASS [phase2/movement] ladder_jump_velocity (0.0, 6.083333, 3.09375)
+PASS [phase2/movement] slide_started (0.0, 0.0, -9.391497)
+PASS [phase2/movement] slide_started_signal 
+PASS [phase2/movement] slide_boost_speed -9.3914966583252
+PASS [phase2/movement] slide_uses_crouch_hull 
+PASS [phase2/movement] slide_jump_cancels 
+PASS [phase2/movement] slide_jump_up 
+PASS [phase2/movement] slide_again 
+PASS [phase2/movement] slide_release_stands 
+PASS [phase2/movement] crouch_without_sprint 
+PASS [phase2/movement] no_slide_without_sprint (0.0, 0.0, -5.977375)
+PASS [phase2/movement] low_speed_slide_start 
+PASS [phase2/movement] slide_ends_by_itself (0.0, 0.0, -4.988904)
+PASS [phase2/movement] slide_disabled_flag 
+PASS [phase2/scene_flow] flow_group 
+PASS [phase2/scene_flow] fade_out_zero 
+PASS [phase2/scene_flow] fade_in_zero 
+PASS [phase2/scene_flow] find_connector_name 
+PASS [phase2/scene_flow] find_connector_meta 
+PASS [phase2/scene_flow] find_connector_missing 
+PASS [phase2/scene_flow] apply_connector_sets 
+PASS [phase2/scene_flow] connector_moves_player (3.0, 1.0, -2.0)
+PASS [phase2/scene_flow] connector_sets_yaw 
+PASS [phase2/scene_flow] connector_signal 
+PASS [phase2/scene_flow] connector_second 
+PASS [phase2/scene_flow] invalid_path_returns_false 
+PASS [phase2/scene_flow] invalid_path_signal [["res://does_not_exist.tscn", "not_found"]]
+PASS [phase2/scene_flow] invalid_path_no_swap 
+PASS [phase2/scene_flow] change_scene_signals 
+PASS [phase2/scene_flow] loading_progress_signal 89
+PASS [phase2/scene_flow] change_scene_current RoomB
+PASS [phase2/scene_flow] change_scene_finished 
+PASS [phase2/scene_flow] room_b_player_at_connector 
+PASS [phase2/scene_flow] room_b_consumed_connector from_a
+PASS [phase2/demo] demo_ready 
+PASS [phase2/demo] demo_quest_started ["Restore the vault terminal", "  [ ] Pick up the keycard", "Optional: keep the alarm off", "  [ ] Do not trigger the alarm"]
+PASS [phase2/demo] stat_prompt_target got=true
+PASS [phase2/demo] stat_interact_ok got=true
+PASS [phase2/demo] stat_has_keycard got=true
+PASS [phase2/demo] stat_key_pickup_collected got=true
+PASS [phase2/demo] stat_quest_key_done got=true
+PASS [phase2/demo] stat_quest_door_revealed got=true
+PASS [phase2/demo] stat_prompt_hidden_after_pickup got=true
+PASS [phase2/demo] stat_container_target got=true
+PASS [phase2/demo] stat_container_interact got=true
+PASS [phase2/demo] stat_inventory_ui_open got=true
+PASS [phase2/demo] stat_inventory_took_item got=true
+PASS [phase2/demo] stat_inventory_stored_item got=true
+PASS [phase2/demo] stat_inventory_ui_closed got=true
+PASS [phase2/demo] stat_switch_target got=true
+PASS [phase2/demo] stat_switch_interact got=true
+PASS [phase2/demo] stat_switch_on got=true
+PASS [phase2/demo] stat_vault_opening got=true
+PASS [phase2/demo] stat_vault_open_signal got=true
+PASS [phase2/demo] stat_vault_quest_done got=true
+PASS [phase2/demo] stat_door_target got=true
+PASS [phase2/demo] stat_door_refused_without_key got=true
+PASS [phase2/demo] stat_door_feedback got=Key required
+PASS [phase2/demo] stat_door_interact got=true
+PASS [phase2/demo] stat_door_unlocked got=true
+PASS [phase2/demo] stat_key_consumed got=true
+PASS [phase2/demo] stat_door_open got=true
+PASS [phase2/demo] stat_walked_through_door got=true
+PASS [phase2/demo] stat_security_quest_done got=true
+PASS [phase2/demo] stat_elevator_target got=true
+PASS [phase2/demo] stat_elevator_interact got=true
+PASS [phase2/demo] stat_elevator_floor got=1
+PASS [phase2/demo] stat_ladder_entered got=true
+PASS [phase2/demo] stat_ladder_exited got=true
+PASS [phase2/demo] stat_upper_deck_flag got=true
+PASS [phase2/demo] stat_power_quest_completed got=true
+PASS [phase2/demo] stat_sliding got=true
+PASS [phase2/demo] stat_slide_crouched got=true
+PASS [phase2/demo] stat_slide_started_signal got=true
+PASS [phase2/demo] stat_slide_ended got=true
+PASS [phase2/demo] stat_slide_ended_signal got=true
+PASS [phase2/demo] stat_no_slide_without_sprint got=true
+PASS [phase2/demo] stat_crouch_still_works got=true
+PASS [phase2/demo] stat_surface_floor got=default
+PASS [phase2/demo] stat_surface_deck got=metal
+PASS [phase2/demo] stat_gamepad_look_changed got=true
+PASS [phase2/demo] stat_gamepad_look_direction got=true
+PASS [phase2/demo] stat_gamepad_actions_bound got=true
+PASS [phase2/demo] stat_gamepad_move_vector got=true
+PASS [phase2/demo] stat_heard_noise got=true
+PASS [phase2/demo] stat_guard_state got=5
+PASS [phase2/demo] stat_guard_moved got=true
+PASS [phase2/demo] stat_silent_failed got=true
+PASS [phase2/demo] prompt_text_format [E] Pick up Keycard (1)
+PASS [phase2/demo] locked_prompt_text [E] Locked — keycard required
+PASS [phase2/demo] elevator_rider 1
+PASS [phase2/demo] elevator_height 3.15
+PASS [phase2/demo] player_carried_height 3.15
+PASS [phase2/demo] ladder_height 4.3
+PASS [phase2/demo] vault_progress_value 1.0
+PASS [phase2/demo] security_door_progress 1.0
+PASS [phase2/demo] footsteps_count 3
+PASS [phase2/demo] audio_count 13
+PASS [phase2/demo] landings_count 1
+PASS [phase2/demo] guard_noise_count 1
+PASS [phase2/demo] snapshot_count 2
+PASS [phase2/demo] demo_transition_to_room_b RoomB
+PASS [phase2/demo] demo_room_b_spawn_connector (0.0, 0.000054, 4.5)
+PASS [phase2/demo] demo_room_b_pending_connector 
+PASS [phase2/demo] room_b_inventory_empty 
+PASS [phase2/demo] room_b_pickup 
+PASS [phase2/demo] demo_return_to_room_a Phase2Demo
+PASS [phase2/demo] demo_return_connector_position (0.0, 0.000038, 8.5)
+PASS [phase2/isolation] dir_exists_ 
+PASS [phase2/isolation] dir_exists_ 
+PASS [phase2/isolation] dir_exists_ 
+PASS [phase2/isolation] dir_exists_ 
+PASS [phase2/isolation] dir_exists_ 
+PASS [phase2/isolation] shared_file_count 13
+PASS [phase2/isolation] shared_new_no_game_names 
+PASS [phase2/isolation] demo_no_game_packages 
+PASS [phase2/isolation] scene_flow_game_neutral 
+=== GDL PHASE 2 TEST SUITE RESULT: passed=268 failed=0 time=21.5s ===
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)

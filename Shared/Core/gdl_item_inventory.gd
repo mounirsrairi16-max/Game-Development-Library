@@ -129,5 +129,79 @@ func total_value() -> int:
 	return total
 
 
+## First item dictionary with this uid, or {} when it is not in the container.
+func find_by_uid(uid: String) -> Dictionary:
+	for entry in items:
+		if entry is Dictionary and str(entry.get("uid", "")) == uid:
+			return entry
+	return {}
+
+
+func has_kind(kind: String) -> bool:
+	return not find_by_kind(kind).is_empty()
+
+
+## Total quantity of every item of one kind.
+func count_kind(kind: String) -> int:
+	var total: int = 0
+	for entry in find_by_kind(kind):
+		total += maxi(0, int(entry.get("quantity", 1)))
+	return total
+
+
+## Remove units of a kind (any grade). Returns how many units were removed.
+func remove_kind(kind: String, quantity: int = -1) -> int:
+	var left: int = quantity
+	var removed: int = 0
+	var i: int = 0
+	while i < items.size():
+		var entry = items[i]
+		if entry is Dictionary and str(entry.get("kind", "")) == kind and left != 0:
+			var have: int = int(entry.get("quantity", 1))
+			var take: int = have if left < 0 else mini(left, have)
+			removed += take
+			if left > 0:
+				left -= take
+			if take >= have:
+				items.remove_at(i)
+				continue
+			entry["quantity"] = have - take
+		i += 1
+	if removed > 0:
+		contents_changed.emit()
+	return removed
+
+
+## JSON-safe snapshot of the container (capacity, stack limit and items).
+func to_dict() -> Dictionary:
+	return {"capacity": capacity, "stack_limit": stack_limit, "items": items.duplicate(true)}
+
+
+## Replace the contents from a dictionary made by to_dict(). Missing fields keep
+## their current value; numbers loaded from JSON are converted back to int.
+func from_dict(data: Dictionary) -> void:
+	if data.has("capacity"):
+		capacity = maxi(0, int(data.get("capacity", capacity)))
+	if data.has("stack_limit"):
+		stack_limit = maxi(1, int(data.get("stack_limit", stack_limit)))
+	items = []
+	var source = data.get("items", [])
+	if source is Array:
+		for entry in source:
+			if not (entry is Dictionary):
+				continue
+			var copy: Dictionary = (entry as Dictionary).duplicate(true)
+			copy["quantity"] = maxi(1, int(copy.get("quantity", 1)))
+			if copy.has("grade"):
+				copy["grade"] = int(copy["grade"])
+			if copy.has("unit_value"):
+				copy["unit_value"] = int(copy["unit_value"])
+			copy["stackable"] = bool(copy.get("stackable", false))
+			if str(copy.get("uid", "")).is_empty():
+				copy["uid"] = _new_uid()
+			items.append(copy)
+	contents_changed.emit()
+
+
 func _new_uid() -> String:
 	return "item_%d" % Time.get_ticks_usec() + "_" + str(items.size())

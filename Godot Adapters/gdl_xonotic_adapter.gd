@@ -28,6 +28,8 @@ const INPUT_ACTIONS := {
 	"gdl_weapon_7": [KEY_7], "gdl_weapon_8": [KEY_8], "gdl_weapon_9": [KEY_9],
 	"gdl_weapon_0": [KEY_0],
 	"gdl_fire": [], "gdl_alt_fire": [],
+	"gdl_use": [KEY_E],
+	"gdl_sprint": [KEY_SHIFT],
 	"gdl_respawn": [KEY_R],
 }
 

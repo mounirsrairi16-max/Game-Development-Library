@@ -1,7 +1,9 @@
-# Cogito integration — phase 1: menus, settings, save and load
+# Cogito integration — phases 1 and 2
 
 Branch: `integration/cogito` (created from `main` at `aa128b5`, after the Operation Steel Tide merge).
-Status: **ready for review — not pushed, not merged**. `main` and both existing games are untouched.
+Phase 1 (menus, settings, save/load) was merged into `main` first; phase 2 (scene flow, interaction,
+inventory UI, quests, gamepad, footsteps, ladders/slide) is described in section 8 at the end.
+Status: **phase 2 tested and merged**; Xonotic and Operation Steel Tide are unchanged.
 
 - Cogito source studied: `https://codeberg.org/Phazorknight/Cogito`, commit `710f418` (Cogito 1.2.1, MIT, Godot 4.6).
 - Cogito files copied into GDL: **0** (code and assets). Everything here is new GDScript written for GDL
@@ -189,3 +191,92 @@ by `settings.apply()`.
    notifications. Nothing is duplicated from existing GDL systems.
 
 Each phase stays on its own branch, keeps the four game suites green and is reported before merge.
+
+---
+
+## 8. Phase 2 — scene flow, interaction, inventory UI, quests, input, footsteps, ladders and sliding
+
+Cogito reference: same repository, commit `710f418` (Cogito 1.2.1, MIT). **0 Cogito files copied**
+(code and assets). Every phase-2 system is new GDScript 4 written for GDL; existing GDL systems are
+extended only where Cogito adds value. No plugin, no addon, `gl_compatibility`, Godot 4.8.
+
+### 8.1 What was added (new shared systems)
+
+| Class | File | Role |
+|---|---|---|
+| `GdlSceneFlow` | `Shared/SceneFlow/gdl_scene_flow.gd` | Fade out -> threaded loading screen with progress -> scene swap -> fade in; `change_scene(path, {connector, on_loaded, extra_loading_time})`, `reload_scene`, `apply_connector`, `find_connector`, `reparent_to_root`; signals `transition_started`, `loading_progress`, `transition_finished`, `transition_failed`, `connector_applied`; static `pending_connector` / `consume_pending_connector()` |
+| `GdlSceneConnector` | `Shared/SceneFlow/gdl_scene_connector.gd` | Area3D (group `gdl_connector`): `trigger()`, `one_shot`, target scene + target connector; auto-triggers when the player body enters |
+| `GdlInteractable` | `Shared/Interaction/gdl_interactable.gd` | Base interactable: `prompt`, `enabled`, `can_interact(actor)`, `interact(actor)`, `try_interact_with(actor)` |
+| `GdlInteractor` | `Shared/Interaction/gdl_interactor.gd` | Fan of rays on the player (reach 2.8 m), nearest target, `scan()`, `try_interact()`, `try_interact_with(node)`; signals `target_changed`, `interacted` |
+| `GdlDoor` | `Shared/Interaction/gdl_door.gd` | Swing or slide door, open/close with tween, locked + required key or flag, auto-close, saves in group `gdl_persist` |
+| `GdlSwitch` | `Shared/Interaction/gdl_switch.gd` | Toggle / one-shot switch with prompt, target nodes, signal light |
+| `GdlElevator` | `Shared/Interaction/gdl_elevator.gd` | Named floors, `call_floor(i)`, smooth move, rider zone carries `CharacterBody3D` riders, `floor_reached` signal |
+| `GdlPickup` | `Shared/Interaction/gdl_pickup.gd` | Item stack pickup: adds to inventory, optional flag, hide/respawn, `picked_up` signal |
+| `GdlContainer` | `Shared/Interaction/gdl_container.gd` | Loot container with its own `GdlItemInventory`; requesting it opens the inventory window; persists |
+| `GdlInteractPrompt` | `Shared/Interaction/gdl_interact_prompt.gd` | CanvasLayer prompt label bound to an interactor, shows `[E] ...` |
+| `GdlInventoryUI` | `Shared/Inventory/gdl_inventory_ui.gd` | Dark grid window for a `GdlItemInventory`: slot buttons with quantity, click to move, optional second container panel, close on Esc / Tab |
+| `GdlQuestLog` | `Shared/Core/gdl_quest_log.gd` | Quests with flags, hidden/active/completed/failed objectives, sequential reveal (`reveal_on_previous`), optional objectives, numeric conditions, `to_dict` / `from_dict`, HUD lines, signals |
+| `GdlGamepad` | `Shared/Input/gdl_gamepad.gd` | Joypad events on the `gdl_*` actions, analog move vector and look delta with deadzone, axis overrides for tests, device switch detection |
+| `GdlFootsteps` | `Shared/Audio/gdl_footsteps.gd` | Footstep and landing sounds from the audio manager on the movement signals (default / metal surfaces, random variants, pitch) |
+| `GdlLadder` | `Character Controllers/gdl_ladder.gd` | Ladder Area3D: climb direction, speed, the movement body reads it |
+
+### 8.2 Existing systems extended
+
+| System | Change |
+|---|---|
+| `GdlItemInventory` (`Shared/Core/gdl_item_inventory.gd`) | `find_by_uid`, `has_kind`, `count_kind`, `remove_kind`, `to_dict` / `from_dict` |
+| `GdlPlayerMovement` (`Character Controllers/gdl_player_movement.gd`) | Ladders (climb, descend, strafe, ledge mount, bottom exit, jump off) and sprint+crouch slide with its own friction, signals `ladder_entered/exit`, `slide_started/ended`; no change to walk/jump behaviour (Xonotic movement suite stays 208/0) |
+| `GdlPlayer` (`Character Controllers/gdl_player.gd`) | Adds group `gdl_scene_body`, a `GdlInteractor`, sprint input, `gdl_use` (E), gamepad look, keeps player position synced with the body |
+| `GdlBotBrain` (`AI/gdl_bot_brain.gd`) | `hearing_range` (noise events make the bot investigate), `sight_fov_deg`, `investigate` state |
+| `GdlXonoticAdapter` (`Godot Adapters/gdl_xonotic_adapter.gd`) | Adds `gdl_use` (E) and `gdl_sprint` (Shift) input actions |
+
+### 8.3 Demo and tests
+
+- Demo: `Examples/gdl_phase2_demo/phase2_demo.{gd,tscn}` (room A) and `phase2_room_b.{gd,tscn}` (arrival
+  room), shared helpers in `phase2_common.gd`. Room A has a keycard pickup, supply container with
+  inventory window, locked security door, vault switch + vault door, elevator to the upper deck, ladder,
+  exit pad, a patrolling guard with hearing, and a quest log. Standing on the exit pad transitions to
+  room B (loading screen, arrival connector, core pickup, return pad).
+- Controls: WASD, Space jump, Shift sprint, Ctrl crouch (Shift + Ctrl on the ground = slide), E use,
+  Tab inventory, mouse / right stick look, gamepad supported.
+- Arguments: `-- --visual-capture=<dir>`, `-- --interactive-check`.
+- Test suite: `Tests/Shared/run_phase2_tests.gd` — **268 passed / 0 failed** (21.5 s), log
+  `Tests/Shared/last_run_phase2.log`. Covers scene flow, every interactable, inventory UI, quest log,
+  gamepad, footsteps, ladder, slide, bot hearing, the whole automated demo run and isolation checks
+  (no game names, no game packages in the new shared files).
+
+### 8.4 All suites after phase 2 (Godot 4.8.stable, headless)
+
+| Suite | Command | Result |
+|---|---|---|
+| Xonotic baseline | `Tests/run_tests.gd` | 208 passed / 0 failed (64.1 s) |
+| Shared systems | `Tests/Shared/run_shared_tests.gd` | 129 passed / 0 failed |
+| Operation Steel Tide | `Tests/OperationSteelTide/run_ost_tests.gd` | 107 passed / 0 failed |
+| Menus / save (phase 1) | `Tests/Shared/run_menu_save_tests.gd` | 254 passed / 0 failed |
+| Phase 2 | `Tests/Shared/run_phase2_tests.gd` | 268 passed / 0 failed |
+| Script compile check | `Tests/check_scripts.gd` | ok=64 bad=0 (all classes present, including the 15 new ones) |
+
+`Tools/make_catalog.py` regenerated `catalog.json` (41 components, 8 new phase-2 entries);
+`Tools/verify_manifest.py`: 278 checked, 0 problems.
+
+### 8.5 Visual and interactive check (real window, X11 + llvmpipe, 1280x720)
+
+- Visual capture: 11 screenshots in `Tests/Visual/phase2/` (room A start, pickup prompt, inventory window
+  with supply crate, locked door, open door, switch + vault, elevator on the upper deck, ladder, exit pad,
+  loading screen, room B). All were opened and reviewed.
+- Interactive check (`-- --interactive-check`, real key/mouse events, synthetic right-stick for the
+  gamepad test): 23 checks, 23 true — saved in `Tests/Visual/phase2/interactive_check.json`.
+  It covers E pickup, quest reveal, E container + mouse click on the item + Esc close, E on the locked door
+  and open with the keycard, E switch -> vault opens, gamepad look, E elevator + carried to the upper deck,
+  W ladder climb, Shift + Ctrl slide, transition to room B at the arrival connector.
+
+Defects found and fixed during these checks:
+- Old scene's flow moved the old player into the new scene's connector after the swap (two bodies
+  overlapped and pushed the new player). The flow now lets the new scene apply its own connector.
+- Ladder exit at the ledge was blocked by the wall test; it now probes whether the wall ends at feet
+  level and steps onto the deck.
+- Demo visual/interactive capture hung after the room swap (the old scene node was freed mid-coroutine);
+  room B now finishes the capture / result hand-over and quits.
+- `vfx_explosion` demo lambda had a wrong third argument type (Color); fixed.
+
+Not run: physical gamepad, real audio output (dummy driver), Windows/macOS, fullscreen.
