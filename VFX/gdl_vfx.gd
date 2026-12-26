@@ -99,6 +99,19 @@ func load_library(path: String = LIBRARY_PATH) -> int:
 	var eff: Variant = library.get("effects", {})
 	if typeof(eff) == TYPE_DICTIONARY:
 		effects = eff
+	# optional per-group effect files (data/vfx_effects_N.json) merged in order
+	var split_list: Variant = library.get("effects_split", [])
+	if typeof(split_list) == TYPE_ARRAY:
+		for sp in split_list:
+			var spath: String = str(sp)
+			if not FileAccess.file_exists(spath):
+				continue
+			var sparsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(spath))
+			if typeof(sparsed) == TYPE_DICTIONARY:
+				var se: Variant = (sparsed as Dictionary).get("effects", {})
+				if typeof(se) == TYPE_DICTIONARY:
+					for sk in (se as Dictionary).keys():
+						effects[sk] = (se as Dictionary)[sk]
 	var al: Variant = library.get("aliases", {})
 	if typeof(al) == TYPE_DICTIONARY:
 		aliases = al
