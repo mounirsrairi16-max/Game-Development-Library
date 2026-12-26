@@ -16,7 +16,7 @@ extends Node
 signal state_changed(state: int)
 signal target_changed(target: GdlCombatant)
 
-enum State { IDLE, ROAM, CHASE, ATTACK, RETREAT }
+enum State { IDLE, ROAM, CHASE, ATTACK, RETREAT, INVESTIGATE }
 
 @export var sight_range: float = 50.0
 @export var attack_range: float = 32.0
@@ -31,6 +31,14 @@ enum State { IDLE, ROAM, CHASE, ATTACK, RETREAT }
 @export var retreat_health: float = 30.0
 @export var repath_interval: float = 0.5
 @export var use_secondary: bool = true
+## Noise perception (Cogito NPC hearing). 0 = off (default, old behaviour).
+@export var hearing_range: float = 0.0
+## Seconds spent walking to and looking around a heard noise.
+@export var investigate_time: float = 3.0
+## Radius around the noise when the bot stops and looks around.
+@export var investigate_radius: float = 2.5
+## Horizontal field of view for sight. 360 = all around (default).
+@export var sight_fov_deg: float = 360.0
 
 var player: GdlPlayer = null
 var graph: GdlWaypointGraph = null
@@ -56,6 +64,10 @@ var _jump_cool: float = 0.0
 var _los: bool = false
 var shots_fired: int = 0
 var path_replans: int = 0
+## Last heard noise and remaining investigate time.
+var last_heard_pos: Vector3 = Vector3.ZERO
+var investigate_timer: float = 0.0
+var noises_heard: int = 0
 
 
 func _ready() -> void:
@@ -77,6 +89,21 @@ func _physics_process(dt: float) -> void:
 		update(dt)
 
 
+## Report a noise (gunshot, footstep, alarm) at a world position. The bot hears
+## it when hearing_range > 0, radius is large enough and the bot has no target.
+## Returns true when the bot starts investigating.
+func hear_noise(pos: Vector3, radius: float = 20.0) -> bool:
+	if player == null or hearing_range <= 0.0 or radius <= 0.0:
+		return false
+	var d: float = player.get_feet_position().distance_to(pos)
+	if d > minf(hearing_range, radius):
+		return false
+	last_heard_pos = pos
+	investigate_timer = investigate_time
+	noises_heard += 1
+	return true
+
+
 ## Advance the brain by dt seconds.  Call from _physics_process (or directly in tests).
 func update(dt: float) -> void:
 	if player == null or player.body == null or player.combatant == null or not is_instance_valid(player.combatant):
@@ -89,6 +116,8 @@ func update(dt: float) -> void:
 	_repath_timer -= dt
 	_err_timer -= dt
 	_jump_cool = maxf(0.0, _jump_cool - dt)
+	if investigate_timer > 0.0:
+		investigate_timer = maxf(0.0, investigate_timer - dt)
 	var pos := player.get_feet_position()
 	var eye := player.get_eye_position()
 	var my_team := player.combatant.team
@@ -110,7 +139,7 @@ func update(dt: float) -> void:
 		dist = pos.distance_to(_target_position(target))
 	var want_state := state
 	if target == null or not is_instance_valid(target) or not target.alive:
-		want_state = State.ROAM
+		want_state = State.INVESTIGATE if (hearing_range > 0.0 and investigate_timer > 0.0) else State.ROAM
 	elif player.combatant.health < retreat_health and dist < preferred_distance * 2.5:
 		want_state = State.RETREAT
 	elif _los and dist <= attack_range:
@@ -136,6 +165,24 @@ func update(dt: float) -> void:
 			elif _repath_timer <= 0.0:
 				_repath_timer = 1.0
 				look_yaw += rng.randf_range(-0.8, 0.8)
+		State.INVESTIGATE:
+			var to_noise: Vector3 = last_heard_pos - pos
+			to_noise.y = 0.0
+			if to_noise.length() > investigate_radius:
+				input_dir = _follow_waypoints(last_heard_pos, dt, true)
+				if input_dir.length() < 0.05:
+					input_dir = to_noise.normalized()
+			else:
+				input_dir = Vector3.ZERO
+				investigate_timer = maxf(0.0, investigate_timer - dt * 0.5)
+			speed_frac = strafe_speed_fraction
+			if input_dir.length() > 0.1:
+				look_yaw = _yaw_to(input_dir)
+				look_pitch = 0.0
+			else:
+				# look around: sweep the view left and right while searching
+				look_yaw = _facing_yaw + sin((investigate_time - investigate_timer) * 2.2) * 1.1
+				look_pitch = 0.0
 		State.CHASE:
 			var goal: Vector3 = last_seen_pos if target != null else pos
 			if _los and dist < 14.0:
@@ -233,6 +280,15 @@ func _find_target(eye: Vector3, my_team: int) -> GdlCombatant:
 		var d := eye.distance_to(cpos)
 		if d > best_d:
 			continue
+		if sight_fov_deg < 359.0:
+			var to_c: Vector3 = cpos - eye
+			var fwd := Vector3(-sin(_facing_yaw) * cos(_facing_pitch), sin(_facing_pitch), -cos(_facing_yaw) * cos(_facing_pitch))
+			var flat_to := Vector3(to_c.x, 0.0, to_c.z)
+			var flat_fwd := Vector3(fwd.x, 0.0, fwd.z)
+			if flat_to.length_squared() > 1e-6 and flat_fwd.length_squared() > 1e-6:
+				var ang: float = rad_to_deg(flat_fwd.normalized().angle_to(flat_to.normalized()))
+				if ang > sight_fov_deg * 0.5:
+					continue
 		# keep the current target unless the new one is clearly closer (avoids flicker)
 		if best != null and d > best_d * 1.35:
 			continue

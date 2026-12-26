@@ -170,8 +170,8 @@ assets = {
 cat = {
  "schema": "gdl.catalog/1",
  "library": "Game-Development-Library",
- "version": "1.0.0",
- "generated": "2026-12-25",
+ "version": "1.2.0",
+ "generated": "2026-12-26",
  "index": "MASTER_INDEX.md",
  "source": XON_SRC,
  "license": "GPL-3.0-or-later",
@@ -199,11 +199,229 @@ cat = {
           "limits": "Documentation/06_ROADMAP_AND_LIMITS.md", "completeness": "Documentation/07_COMPLETENESS_AUDIT.md"},
  "components": comps,
  "assets": assets,
- "not_implemented": ["maps/environments (BSP)", "items/pickups", "menus", "network transport (ENet)", "HUD skin layout",
+ "not_implemented": ["maps/environments (BSP)", "items/pickups", "Xonotic-specific menu layout (shared menus exist: game_settings, menus_ui)", "network transport (ENet)", "HUD skin layout",
                      "Xonotic waypoint files", "per-weapon exotic secondary modes (fireball BFG, vortex charge, crylink link-join)"],
  "tools": [{"file": "Tools/xonotic_extract.py", "role": "extract data + assets from a Xonotic data checkout"},
            {"file": "Tools/model2gltf.py", "role": "MD3/IQM -> GLB converter with skins and DarkPlaces framegroups"},
            {"file": "Tools/make_catalog.py", "role": "regenerates catalog.json"}],
+}
+
+
+# =============================================================================
+# Multi-game metadata (added by the Operation Steel Tide integration, 2026-12-26)
+# =============================================================================
+SCOPE_BY_ID = {"combatant": "extended-shared", "weapon_db": "extended-shared", "audio": "extended-shared",
+               "movement": "shared-resource"}
+for _c in comps:
+    _c["scope"] = SCOPE_BY_ID.get(_c["id"], "xonotic-specific")
+    _c["games"] = ["Xonotic"] + (["OperationSteelTide"] if _c["scope"] in ("extended-shared", "shared-resource") else [])
+    if _c["id"] == "combatant":
+        _c["multi_game_note"] = "added ARMOR_MODEL_FLAT + set_flat_armor (durability) for Operation Steel Tide; default percentage model unchanged"
+    if _c["id"] == "weapon_db":
+        _c["multi_game_note"] = "added add_library(library, path) for namespaced second-game weapon data; default database unchanged"
+    if _c["id"] == "audio":
+        _c["multi_game_note"] = "added named sound libraries (register_library / set_library); default xonotic library unchanged"
+    if _c["id"] == "movement":
+        _c["multi_game_note"] = "GdlMoveParams carries tactical values from the OST adapter; code unchanged"
+
+
+def S(cid, name, cat, summary, how, files, deps, usage, suites, checks):
+    return {
+        "id": cid, "name": name, "category": cat, "version": "1.1.0", "status": "tested", "scope": "shared",
+        "games": ["OperationSteelTide"],
+        "summary": summary, "how_it_works": how, "files": files, "dependencies": deps,
+        "source": {"project": "Shared (multi-game)", "license": "GPL-3.0-or-later (GDL)",
+                   "origin": "new game-neutral shared system created during the Operation Steel Tide integration"},
+        "godot": {"import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)", "usage": usage},
+        "tests": {"suite": suites, "checks": checks, "result": "pass in Godot 4.8 headless (Tests/Shared/last_run.log, Tests/OperationSteelTide/last_run.log)"},
+    }
+
+comps.extend([
+ S("mission_state", "Mission state machine", "Shared / Core",
+   "Ordered-objective mission state machine with a timed deployment phase, protection, contact, combat, extraction and result.",
+   "GdlMissionState (RefCounted): configure(objectives, opts) copies {id, text} objectives; start() arms the deployment timer; tick(dt) counts down; exit_deployment_zone() -> INFILTRATION; report_gunshot() -> CONTACT + signal; raise_alarm() -> COMBAT; advance_objective() walks the objectives and switches to EXTRACTION after the last one; complete(success) -> COMPLETE/FAILED (first call wins); apply_network_state() copies host state; signals phase_changed, objective_changed, gunshot, finished.",
+   ["Shared/Core/gdl_mission_state.gd"], [],
+   ["var m := GdlMissionState.new(); m.configure([{\"id\": \"relay\", \"text\": \"DISABLE THE RELAY\"}]); m.start()", "m.tick(0.5); m.exit_deployment_zone(); m.report_gunshot(pos, 42.0)", "m.advance_objective(); m.complete(true)", "Operation Steel Tide preset: GdlOstAdapter.mission_state()"],
+   ["shared/mission", "ost/rules"], 21),
+ S("progression", "Extraction progression wallet", "Shared / Core",
+   "Credits, lifetime extracted value, successful extractions, deployment count and reputation points with a data-driven level curve and atomic save.",
+   "GdlProgression (RefCounted): configure({starting_credits, max_level, curve_factor, curve_exponent}); points_for_level(level) = factor * (level-1)^exponent; level_for_points(); level(); can_afford(); spend(cost) increments deployment_count; credit_extraction(value); to_dict/from_dict (clamps negatives); save(path) writes <path>.tmp and renames it; static load_from(path, cfg) returns a fresh profile for missing/corrupt files; extras dictionary keeps game fields.",
+   ["Shared/Core/gdl_progression.gd"], [],
+   ["var p := GdlProgression.new(); p.configure({\"starting_credits\": 18000, \"max_level\": 12, \"curve_factor\": 4000, \"curve_exponent\": 2})", "p.spend(4200); p.credit_extraction(2450)", "p.save(\"user://profile.json\"); var q := GdlProgression.load_from(\"user://profile.json\")"],
+   ["shared/progression", "ost/rules"], 19),
+ S("round_match", "Round-based match rules", "Shared / Core",
+   "Two-squad round match: rounds per half, win target, halftime swap, overtime lead and block swaps.",
+   "GdlRoundMatch (RefCounted): configure({rounds_per_half, wins_required, overtime_lead, overtime_swap_interval}); side_for_round(n) (attackers first half, defenders second half, overtime blocks swap); record_round(squad_a_won) returns {squad_a_won, winner_side, completed_rounds, score_a, score_b, side_swap, entered_overtime, complete}; a tied regulation score enters overtime; overtime ends when the lead reaches overtime_lead; apply_network_state() copies host score; signals round_recorded, match_complete.",
+   ["Shared/Core/gdl_round_match.gd"], [],
+   ["var m := GdlRoundMatch.new(); m.configure({\"rounds_per_half\": 12, \"wins_required\": 13, \"overtime_lead\": 2, \"overtime_swap_interval\": 4})", "var r := m.record_round(true)", "Operation Steel Tide preset: GdlOstAdapter.round_match()"],
+   ["shared/round_match", "ost/rules"], 13),
+ S("round_economy", "Squad round wallet", "Shared / Core",
+   "In-match wallet for round-based modes: win reward, loss streak growth, objective bonus, caps and buy/eco thresholds.",
+   "GdlRoundEconomy (RefCounted): configure({starting_funds, maximum_funds, win_reward, loss_base_reward, loss_streak_bonus, maximum_loss_streak, objective_bonus, buy_cap, eco_threshold}); record_round(won, objective_completed) pays and returns the reward; spend(amount) returns the amount spent; swap_with(other) exchanges wallets at halftime; apply_network_funds(); can_full_buy(); should_eco().",
+   ["Shared/Core/gdl_round_economy.gd"], [],
+   ["var e := GdlRoundEconomy.new(); e.configure({\"starting_funds\": 800, \"maximum_funds\": 9000, \"win_reward\": 3000, \"loss_base_reward\": 1900, \"loss_streak_bonus\": 500, \"maximum_loss_streak\": 4})", "e.record_round(false); e.spend(1200)", "Operation Steel Tide preset: GdlOstAdapter.round_economy()"],
+   ["shared/round_economy", "ost/rules"], 12),
+ S("item_inventory", "Capacity-limited item container", "Shared / Core",
+   "Slots, stacking, unit value and transfers for loot, backpack and stash systems.",
+   "GdlItemInventory (RefCounted): configure(capacity, stack_limit); add(item) returns stored units (tops up stacks, opens new slots, stops when full); remove(uid, qty); transfer_to(other, uid, qty); find_by_kind(kind); used_slots/free_slots/total_quantity/total_value; items are dictionaries {uid, kind, grade, quantity, unit_value, stackable}.",
+   ["Shared/Core/gdl_item_inventory.gd"], [],
+   ["var inv := GdlItemInventory.new(); inv.configure(8, 5)", "inv.add({\"kind\": \"medical\", \"grade\": 0, \"quantity\": 2, \"unit_value\": 75, \"stackable\": true})", "inv.total_value()"],
+   ["shared/inventory", "ost/items"], 12),
+ S("weapon_build", "Weapon platform + attachments builder", "Shared / Combat",
+   "Computes effective weapon stats from a base platform, one attachment per slot and a modifier catalogue with clamps.",
+   "GdlWeaponBuild (RefCounted): configure(base_stats, attachment_catalog, attachments, clamps); equip(slot, id)/unequip(slot); stats() applies damage_add, range_add, recoil_multiplier, handling_add, fire_interval_multiplier, magazine_add, sound_multiplier then clamps (min_damage 8, min_range 25, min_recoil 0.45, handling 0.35..1.25, min_fire_interval 0.065, min_magazine 1, min_sound_radius 12 by default); visual_scale() is the product of attachment visual scales.",
+   ["Shared/Combat/gdl_weapon_build.gd"], [],
+   ["var b := GdlWeaponBuild.new(); b.configure(base_stats, catalog, {\"Optic\": \"optic_scope\"})", "b.stats()", "Operation Steel Tide data: GdlOstAdapter.weapon_build(\"m4a1\", {...})"],
+   ["shared/weapon_build", "ost/weapons"], 18),
+])
+
+def CS(cid, name, cat_name, summary, how, files, deps, usage, suites, checks, phase=1):
+    origin = ("new game-neutral shared system, Cogito phase 1 (menus, settings, save/load); written from scratch for GDL after studying Cogito (MIT)"
+              if phase == 1 else
+              "new game-neutral shared system, Cogito phase 2 (scene flow, interaction, inventory UI, quests, input, footsteps, ladders/slide); written from scratch for GDL after studying Cogito (MIT)")
+    return {
+        "id": cid, "name": name, "category": cat_name, "version": "1.1.0", "status": "tested", "scope": "shared",
+        "games": ["all"],
+        "summary": summary, "how_it_works": how, "files": files, "dependencies": deps,
+        "source": {"project": "Shared (multi-game)", "license": "GPL-3.0-or-later (GDL)",
+                   "origin": origin},
+        "godot": {"import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)", "usage": usage},
+        "tests": {"suite": suites, "checks": checks,
+                  "result": "pass in Godot 4.8 headless (Tests/Shared/run_menu_save_tests.gd)" if phase == 1 else "pass in Godot 4.8 headless (Tests/Shared/run_phase2_tests.gd)"},
+    }
+
+comps.extend([
+ CS("game_settings", "User settings (gameplay / audio / video)", "Shared / Menus",
+   "Typed, clamped user settings stored in a ConfigFile: sensitivity, invert Y, toggle crouch, head bob, master/SFX/music volumes, fullscreen, window size, vsync, MSAA, UI scale.",
+   "GdlGameSettings (RefCounted): DEFAULTS + keys(); get_value/set_value (coerced and clamped, changed signal); load_settings/save_settings (ConfigFile section [options]); apply() pushes audio to the Master/SFX/Music buses (creates SFX and Music when missing) and display values to DisplayServer/RenderingServer; headless-safe; reset_to_defaults().",
+   ["Shared/Menus/gdl_game_settings.gd"], [],
+   ["var s := GdlGameSettings.new(); s.load_settings(); s.set_value(\"master_volume\", 0.5); s.apply(); s.save_settings()"],
+   ["menus/settings"], 26),
+ CS("input_bindings", "Rebindable input actions", "Shared / Menus",
+   "Keyboard, mouse and gamepad bindings for 15 game actions, serialized in the same ConfigFile as the options; rebinding resolves conflicts.",
+   "GdlInputBindings (RefCounted): DEFAULT_BINDINGS; apply() writes the InputMap actions (only its own actions, ui_* untouched); rebind(action, event) replaces the binding of the same device group (keyboard+mouse or gamepad) and removes the event from other actions; reset_action/reset_all; serialize/deserialize JSON; save(path)/load_from(path) share the [key_bindings] section; describe()/binding_text() for UI.",
+   ["Shared/Menus/gdl_input_bindings.gd"], ["Shared/Menus/gdl_game_settings.gd"],
+   ["var b := GdlInputBindings.new(); b.load_from(); b.rebind(\"jump\", event); b.save()"],
+   ["menus/bindings"], 30),
+ CS("save_manager", "Save slots manager", "Shared / Save",
+   "Named save slots with metadata, thumbnail, index and world persistence; JSON files, atomic writes, no game data.",
+   "GdlSaveManager (Node): one folder per slot under <save_dir>slots/<slot>/ with state.json, meta.json and optional thumbnail.png (320x180); save_slot(slot, state, thumbnail, extra_meta), load_slot, has_slot, slot_meta, slot_thumbnail, delete_slot, delete_all_slots, list_slots (save order), last_slot, free_slots/first_free_slot; writes go to a .tmp file then rename; invalid/corrupt slots are rejected; capture_persist(root)/restore_persist(root, data) save nodes in group gdl_persist (re-creates missing instances from their scene path).",
+   ["Shared/Save/gdl_save_manager.gd"], [],
+   ["var m := GdlSaveManager.new(\"user://saves/\"); m.save_slot(\"1\", {\"scene\": \"arena\", \"score\": 3}, thumb, {\"playtime\": 12.5})", "var state := m.load_slot(\"1\"); m.list_slots(); m.delete_slot(\"1\")"],
+   ["menus/save_manager"], 47),
+ CS("persist_node", "Persistent world object base", "Shared / Save",
+   "Base node for world objects whose state is saved and restored with the world.",
+   "GdlPersistNode (Node): joins group gdl_persist in _enter_tree; gdl_save_state()/gdl_load_state(data) delegate to _capture_state()/_restore_state(); default stores persist_data. Captured and restored by GdlSaveManager.capture_persist/restore_persist.",
+   ["Shared/Save/gdl_persist_node.gd"], ["Shared/Save/gdl_save_manager.gd"],
+   ["class MyDoor extends GdlPersistNode: func _capture_state() -> Dictionary: return {\"open\": open}"],
+   ["menus/persist"], 11),
+ CS("menus_ui", "Menus: main, pause, options, slots", "Shared / Menus",
+   "Dark themed in-code UI: main menu, pause menu, options screen (4 tabs, rebinding, apply/back) and save/load slot list with thumbnails and confirmations.",
+   "GdlUiTheme builds the Theme and widgets; GdlMainMenu (Continue/New Game/Load/Options/Quit, sub-screens, signals for the game); GdlPauseMenu (pauses the tree, Resume/Save/Load/Options/Quit to Main Menu, grab_thumbnail, save_to_slot, load_from_slot); GdlOptionsMenu (Gameplay, Audio, Video, Controls; immediate apply, Apply saves, Back discards; key/mouse/gamepad capture); GdlSaveMenu (rows per slot, date, scene, playtime, screenshot, overwrite/delete confirmations). All menus use PROCESS_MODE_ALWAYS and work while paused.",
+   ["Shared/Menus/gdl_ui_theme.gd", "Shared/Menus/gdl_main_menu.gd", "Shared/Menus/gdl_pause_menu.gd", "Shared/Menus/gdl_options_menu.gd", "Shared/Menus/gdl_save_menu.gd"],
+   ["Shared/Menus/gdl_game_settings.gd", "Shared/Menus/gdl_input_bindings.gd", "Shared/Save/gdl_save_manager.gd"],
+   ["var menu := GdlMainMenu.new(); ui_layer.add_child(menu); menu.setup(saves, settings, bindings)", "menu.new_game_requested.connect(start_new_game); menu.load_requested.connect(load_game)", "var pause := GdlPauseMenu.new(); ui_layer.add_child(pause); pause.open(saves, settings, bindings, current_slot, get_state, GdlPauseMenu.grab_thumbnail(self))"],
+   ["menus/main_menu", "menus/options", "menus/save_menu", "menus/pause_menu"], 84),
+ CS("menus_demo", "Menus / settings / save demo", "Examples",
+   "Playable 3D arena that shows the complete menu flow: new game, movement, Pause with Esc, save slots with screenshots, load, options and continue.",
+   "gdl_menus_demo.gd builds the arena and wires GdlMainMenu, GdlPauseMenu, GdlSaveManager, GdlGameSettings, GdlInputBindings and a GdlPersistNode score keeper; run_automated() runs the flow headless, capture_visuals(dir) writes screenshots, run_interactive_check() drives the menus with real mouse/keyboard events.",
+   ["Examples/gdl_menus_demo/gdl_menus_demo.gd", "Examples/gdl_menus_demo/gdl_menus_demo.tscn"], ["Shared/Menus/*", "Shared/Save/*"],
+   ["godot --path . res://Examples/gdl_menus_demo/gdl_menus_demo.tscn", "godot --path . res://Examples/gdl_menus_demo/gdl_menus_demo.tscn -- --visual-capture=<folder>", "godot --path . res://Examples/gdl_menus_demo/gdl_menus_demo.tscn -- --interactive-check"],
+   ["menus/demo"], 50),
+ CS("scene_flow", "Scene transitions and loading screen", "Shared / Scene Flow",
+   "Fade out, threaded loading screen with progress, scene swap, fade in and player connectors (spawn points in the next scene).",
+   "GdlSceneFlow (Node, PROCESS_MODE_ALWAYS): change_scene(path, {connector, on_loaded, extra_loading_time}) awaits fade out, threaded load with progress, the swap, then fade in; reload_scene(); fade_out()/fade_in(); apply_connector(name, root); find_connector(); signals transition_started/loading_progress/transition_failed/transition_finished/connector_applied; reparent_to_root() keeps the flow alive when it is a child of the replaced scene; static pending_connector / consume_pending_connector() pass the connector to the new scene. GdlSceneConnector (Area3D, group gdl_connector): trigger(), one_shot, connector_name, target scene.",
+   ["Shared/SceneFlow/gdl_scene_flow.gd", "Shared/SceneFlow/gdl_scene_connector.gd"], [],
+   ["var flow := GdlSceneFlow.new(); add_child(flow); flow.setup(player); await flow.change_scene(\"res://next.tscn\", {\"connector\": \"from_a\"})", "in the new scene: var c := GdlSceneFlow.consume_pending_connector(); flow.apply_connector(c, self)"],
+   ["shared/phase2"], 20, 2),
+ CS("interaction", "Interaction system: doors, switches, elevators, pickups, containers", "Shared / Interaction",
+   "Use-key interaction with a prompt HUD: ray fan interactor, base interactable, swinging/sliding doors with locks and keys, switches, elevators that carry the player, pickups and loot containers.",
+   "GdlInteractable (Area3D): prompt, enabled, can_interact(actor), interact(actor), try_interact_with(actor); GdlInteractor (Node3D on the player): reach 2.8 m, fan of rays, finds the nearest interactable, signals target_changed, interacted; GdlDoor (SWING/SLIDE, open/close, locked + key/flag, auto-close, persist group); GdlSwitch (toggle, one_shot, target nodes, signal/quest hooks); GdlElevator (floors, call_floor, movement, RiderZone carries CharacterBody3D riders); GdlPickup (item stack, quest flag, respawn); GdlContainer (loot inventory, take/put, persist); GdlInteractPrompt (CanvasLayer prompt label).",
+   ["Shared/Interaction/gdl_interactable.gd", "Shared/Interaction/gdl_interactor.gd", "Shared/Interaction/gdl_door.gd", "Shared/Interaction/gdl_switch.gd", "Shared/Interaction/gdl_elevator.gd", "Shared/Interaction/gdl_pickup.gd", "Shared/Interaction/gdl_container.gd", "Shared/Interaction/gdl_interact_prompt.gd"],
+   ["Shared/Core/gdl_item_inventory.gd"],
+   ["add a GdlInteractor to the player, a GdlInteractPrompt to the HUD", "var d := GdlDoor.new(); add_child(d); d.door_mode = GdlDoor.DoorMode.SLIDE; d.locked = true; d.required_key = \"keycard\"", "elevator.call_floor(1)"],
+   ["shared/phase2"], 46, 2),
+ CS("inventory_ui", "Inventory window", "Shared / Inventory",
+   "Dark themed grid inventory window for a GdlItemInventory: slots, quantities, selection, transfer or drop, close on Esc/Tab.",
+   "GdlInventoryUI (CanvasLayer): open(inventory, title), close(), set_other(other) shows a second panel with transfer buttons, signals item_selected, item_used, item_dropped, closed; reads GdlItemInventory slots (uid, kind, grade, quantity, unit_value) and refreshes on change.",
+   ["Shared/Inventory/gdl_inventory_ui.gd"], ["Shared/Core/gdl_item_inventory.gd"],
+   ["var ui := GdlInventoryUI.new(); add_child(ui); ui.open(player_inventory, \"Backpack\"); ui.set_other(container_inventory)"],
+   ["shared/phase2"], 16, 2),
+ CS("quest_log", "Quest / objective log", "Shared / Core",
+   "Quest flags, hidden/active/completed/failed objectives, sequential reveal, optional objectives, numeric conditions and save/load.",
+   "GdlQuestLog (RefCounted): start_quest(id, title, objectives) hides all objectives until revealed; set_flag(name, value); reveal_flag; objective state active/completed/failed; reveal_on_previous shows the next objective when the previous completes; optional objectives; numeric conditions (flag >= value); to_dict()/from_dict() for save slots; signals quest_changed, objective_changed, quest_completed.",
+   ["Shared/Core/gdl_quest_log.gd"], [],
+   ["var q := GdlQuestLog.new(); q.start_quest(\"power\", \"Restore power\", [{\"id\": \"panel\", \"text\": \"Use the switch\"}, {\"id\": \"deck\", \"text\": \"Reach the upper deck\", \"reveal_on_previous\": true}])", "q.set_flag(\"panel_used\", true); q.to_dict()"],
+   ["shared/phase2"], 22, 2),
+ CS("gamepad", "Gamepad support", "Shared / Input",
+   "Maps joypad sticks and buttons onto the gdl_* actions, with optional stick overrides for automated checks and analog look.",
+   "GdlGamepad (RefCounted): apply_player_actions() adds joypad events to gdl_forward/back/left/right/jump/sprint/crouch/use (and gdl_fire/gdl_altfire/gdl_inventory when present); get_move_vector(deadzone), get_look_delta(dt, sensitivity, invert_y) with deadzone and response curve; set_axis_override(axis, value)/clear_axis_overrides() for tests; device change detection.",
+   ["Shared/Input/gdl_gamepad.gd"], [],
+   ["var pad := GdlGamepad.new(); pad.apply_player_actions(); var move := pad.get_move_vector(); var look := pad.get_look_delta(dt, 2.5, false)"],
+   ["shared/phase2"], 12, 2),
+ CS("footsteps", "Player footstep sounds", "Shared / Audio",
+   "Plays surface-aware footstep and landing sounds from the audio manager on movement signals.",
+   "GdlFootsteps (Node): setup(body, audio, surface=\"default\"); connects to the movement body's footstep, landed and jumped signals; picks random variants footstep01..06 / metalfootstep01..06 and hitground1..4 / metalhitground1..4; pitch and volume randomisation; set_surface().",
+   ["Shared/Audio/gdl_footsteps.gd"], ["Character Controllers/gdl_player_movement.gd", "Audio/gdl_audio_manager.gd"],
+   ["var fs := GdlFootsteps.new(); add_child(fs); fs.setup(player.body, audio); fs.set_surface(\"metal\")"],
+   ["shared/phase2"], 10, 2),
+ CS("ladder_slide", "Ladders and sliding", "Character Controllers",
+   "Ladder climbing on GdlPlayerMovement (climb, descend, strafe, ledge mount, jump off) and a sprint+crouch slide with its own friction and cooldown.",
+   "GdlLadder (Area3D): ladder climb direction, speed, groups the ladder records; GdlPlayerMovement extension: ladder detection (on_ladder, ladder_dir), climbing without gravity, top-of-ladder mount onto the ledge, exit at the bottom, jump-off, ladder_exited/ladder_entered signals; slide: crouch while sprinting on the ground enters a slide, slide_friction decays speed, slide ends when slow, jump or crouch released; signals slide_started, slide_ended; jump buffering and exit grace.",
+   ["Character Controllers/gdl_ladder.gd", "Character Controllers/gdl_player_movement.gd"], ["physics", "units"],
+   ["add a GdlLadder (Area3D) on the wall and give it the collider group", "player.body.on_ladder / player.body.is_sliding", "hold Shift + Ctrl while running to slide"],
+   ["shared/phase2"], 18, 2),
+ CS("phase2_demo", "Phase 2 demo (interaction, ladders, elevator, quests, scene flow)", "Examples",
+   "Playable two-room demo of all phase-2 systems: doors, switch, keycard, container, quest log, guard hearing, elevator, ladder, slide, inventory window, gamepad and a transition to room B.",
+   "phase2_demo.gd builds the arena and wires the systems; run_automated() runs the flow headless, capture_visuals(dir) writes screenshots, run_interactive_check() sends real input events; phase2_room_b.gd is the arrival room with a pickup and a return connector.",
+   ["Examples/gdl_phase2_demo/phase2_demo.gd", "Examples/gdl_phase2_demo/phase2_demo.tscn", "Examples/gdl_phase2_demo/phase2_room_b.gd", "Examples/gdl_phase2_demo/phase2_room_b.tscn", "Examples/gdl_phase2_demo/phase2_common.gd"],
+   ["Shared/SceneFlow/*", "Shared/Interaction/*", "Shared/Inventory/*", "Shared/Input/*", "Shared/Audio/*", "Shared/Core/gdl_quest_log.gd"],
+   ["godot --path . res://Examples/gdl_phase2_demo/phase2_demo.tscn", "godot --path . res://Examples/gdl_phase2_demo/phase2_demo.tscn -- --visual-capture=<folder>", "godot --path . res://Examples/gdl_phase2_demo/phase2_demo.tscn -- --interactive-check"],
+   ["shared/phase2"], 26, 2),
+])
+
+cat["cogito_phase"] = {
+ "source": "https://codeberg.org/Phazorknight/Cogito (commit 710f418, Cogito 1.2.1, MIT)",
+ "phase": "2 of 4: menus, settings, save/load, scene flow, interaction, inventory UI, quests, gamepad, footsteps, ladders/slide",
+ "copied_code_or_assets": 0,
+ "features": ["main menu", "pause menu", "options menu (gameplay/audio/video)", "key rebinding", "save/load slots with screenshots", "world persistence",
+              "scene transitions + loading screen + connectors", "interaction system (doors, switches, elevators, pickups, containers) + prompt", "inventory UI",
+              "quest log", "gamepad support", "footstep sounds", "ladders and sliding", "bot hearing / investigate / field of view"],
+ "deferred": ["player attributes/HUD extension", "NPC and faction systems", "wieldables and dialogues"],
+ "report": "Documentation/COGITO_INTEGRATION.md",
+}
+
+cat["games"] = {
+ "Xonotic": {
+  "role": "first source", "license": "GPL-3.0-or-later", "repository": "https://github.com/xonotic/xonotic",
+  "manifest": "Games/Xonotic/Manifest/xonotic_manifest.json", "readme": "Games/Xonotic/README.md",
+  "tests": ["Tests/run_tests.gd", "Tests/check_scripts.gd", "Tests/check_assets.gd"], "demo": "Examples/demo_arena/demo_arena.tscn",
+  "folders_moved": False, "note": "all original folders and res:// paths kept; demo_arena and the 208-check suite stay in place"},
+ "OperationSteelTide": {
+  "role": "second source (multi-game integration)", "license": "MIT (code); assets carry their own licenses",
+  "repository": "https://github.com/AetherRadar/operation-steel-tide", "commit": "d6a33b932e00fb9016dea407eca3f909aeaf2dcb",
+  "language": "C# (Godot 4.6 Mono, .NET 8) + Go backend; not merged into the GDL project",
+  "package": "Games/OperationSteelTide/", "manifest": "Games/OperationSteelTide/Manifest/operation_steel_tide_manifest.json",
+  "asset_manifest": "Games/OperationSteelTide/Manifest/asset_manifest.json", "adapter": "Games/OperationSteelTide/Adapters/gdl_ost_adapter.gd",
+  "demo": "Examples/operation_steel_tide_demo/operation_steel_tide_demo.tscn", "tests": ["Tests/Shared/run_shared_tests.gd", "Tests/OperationSteelTide/run_ost_tests.gd"],
+  "report": "Documentation/OPERATION_STEEL_TIDE_INTEGRATION.md", "systems_study": "Games/OperationSteelTide/Documentation/SYSTEMS.md",
+  "assets_copied": 41, "assets_copied_bytes": 8104256,
+  "decisions": {"REUSE": 3, "EXTEND": 3, "NEW": 5, "GAME_SPECIFIC": 22},
+  "tests_result": {"shared_suite": {"passed": 129, "failed": 0, "log": "Tests/Shared/last_run.log"},
+                   "ost_suite": {"passed": 107, "failed": 0, "log": "Tests/OperationSteelTide/last_run.log"},
+                   "upstream_dotnet_build": "0 warnings, 0 errors", "upstream_diagnostics_run": "--validate-demolition-rules PASS valid=True"}},
+}
+cat["multi_game"] = {
+ "layout": {"Shared": "game-neutral systems", "Games/<Game>/": "game package (Data, Adapters, Manifest, Documentation, Integration, Assets)",
+            "Examples/": "one demo per game", "Tests/": "Shared, Xonotic (original suite in Tests/), OperationSteelTide"},
+ "rules": ["Shared/ never references a game package", "game data lives in Games/<Game>/Data as JSON with a source block",
+           "existing Xonotic folders are not moved (res:// paths stay valid)", "one GDL project.godot; game projects keep their own settings",
+           "assets are copied only with clear redistribution rights, everything else is referenced by path + SHA-256 in a manifest"],
+ "shared_systems": ["mission_state", "progression", "round_match", "round_economy", "item_inventory", "weapon_build",
+                    "game_settings", "input_bindings", "save_manager", "persist_node", "menus_ui",
+                    "scene_flow", "interaction", "inventory_ui", "quest_log", "gamepad", "footsteps"],
+ "extended_systems": ["audio", "combatant", "weapon_db", "movement", "player", "ai_bot", "item_inventory"],
+ "tools": ["Tools/ost_import_manifest.py", "Tools/ost_verify_sources.py"],
 }
 
 out = os.path.join(ROOT, "catalog.json")

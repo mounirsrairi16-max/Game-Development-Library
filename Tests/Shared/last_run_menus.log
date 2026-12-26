@@ -1,0 +1,299 @@
+libfontconfig.so.1: cannot open shared object file: No such file or directory
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+=== GDL MENU / SAVE TEST SUITE START ===
+PASS [menus/settings] default_key_count 13
+PASS [menus/settings] default_master_volume 
+PASS [menus/settings] default_window_size 
+PASS [menus/settings] set_value_changed 
+PASS [menus/settings] set_value_same_returns_false 
+PASS [menus/settings] clamp_volume_high 
+PASS [menus/settings] clamp_mouse_low 
+PASS [menus/settings] clamp_msaa 
+PASS [menus/settings] clamp_ui_scale 
+PASS [menus/settings] changed_signal 
+PASS [menus/settings] save_ok 
+PASS [menus/settings] saved_signal 
+PASS [menus/settings] file_exists 
+PASS [menus/settings] has_saved_file 
+PASS [menus/settings] load_ok 
+PASS [menus/settings] loaded_signal 
+PASS [menus/settings] roundtrip_master 
+PASS [menus/settings] roundtrip_mouse 
+PASS [menus/settings] roundtrip_bool 
+PASS [menus/settings] audio_buses_exist 
+PASS [menus/settings] zero_volume_mutes_bus 
+PASS [menus/settings] master_db_applied 
+PASS [menus/settings] music_unmuted 
+PASS [menus/settings] missing_file_returns_false 
+PASS [menus/settings] missing_file_defaults 
+PASS [menus/settings] reset_does_not_save 
+PASS [menus/bindings] action_count 15
+PASS [menus/bindings] actions_registered 
+PASS [menus/bindings] ui_actions_untouched 
+PASS [menus/bindings] binding_text W / LY-
+PASS [menus/bindings] binding_text_gamepad Mouse 1 / RT+
+PASS [menus/bindings] rebind_key_return 
+PASS [menus/bindings] key_replaced 
+PASS [menus/bindings] gamepad_binding_kept 2
+PASS [menus/bindings] inputmap_updated 
+PASS [menus/bindings] conflict_removed LY-
+PASS [menus/bindings] pad_group_rebind Space / Joy 9
+PASS [menus/bindings] unsupported_event_rejected 
+ERROR: GdlInputBindings: unknown action 'no_such_action'
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] rebind (res://Shared/Menus/gdl_input_bindings.gd:167)
+       [1] _suite_bindings (res://Tests/Shared/run_menu_save_tests.gd:161)
+       [2] _main (res://Tests/Shared/run_menu_save_tests.gd:39)
+PASS [menus/bindings] unknown_action_rejected 
+PASS [menus/bindings] event_dict_roundtrip_key { "device": "key", "keycode": 87 }
+PASS [menus/bindings] event_dict_roundtrip_mouse { "device": "mouse", "button": 1 }
+PASS [menus/bindings] event_dict_roundtrip_joy_button { "device": "joy_button", "button": 0 }
+PASS [menus/bindings] event_dict_roundtrip_joy_axis { "device": "joy_axis", "axis": 4, "value": 1.0 }
+PASS [menus/bindings] describe_key 
+PASS [menus/bindings] empty_key_rejected 
+PASS [menus/bindings] deserialize_ok 
+PASS [menus/bindings] serialize_stable 
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:601)
+   GDScript backtrace (most recent call first):
+       [0] deserialize (res://Shared/Menus/gdl_input_bindings.gd:200)
+       [1] _suite_bindings (res://Tests/Shared/run_menu_save_tests.gd:178)
+       [2] _main (res://Tests/Shared/run_menu_save_tests.gd:39)
+PASS [menus/bindings] deserialize_bad_json 
+PASS [menus/bindings] bad_json_keeps_bindings 
+PASS [menus/bindings] save_ok 
+PASS [menus/bindings] load_from_ok 
+PASS [menus/bindings] saved_binding_loaded Joy 0 / Q
+PASS [menus/bindings] options_section_kept 
+PASS [menus/bindings] missing_file_false 
+PASS [menus/bindings] missing_file_defaults 
+PASS [menus/bindings] reset_action 
+PASS [menus/save_manager] empty_at_start 
+PASS [menus/save_manager] no_last_slot 
+PASS [menus/save_manager] no_slots 
+PASS [menus/save_manager] load_missing_returns_empty 
+PASS [menus/save_manager] missing_has_slot_false 
+ERROR: GdlSaveManager: invalid slot name '../evil'
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] save_slot (res://Shared/Save/gdl_save_manager.gd:74)
+       [1] _suite_save_manager (res://Tests/Shared/run_menu_save_tests.gd:212)
+       [2] _main (res://Tests/Shared/run_menu_save_tests.gd:40)
+PASS [menus/save_manager] invalid_slot_rejected 
+ERROR: GdlSaveManager: invalid slot name ''
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] save_slot (res://Shared/Save/gdl_save_manager.gd:74)
+       [1] _suite_save_manager (res://Tests/Shared/run_menu_save_tests.gd:213)
+       [2] _main (res://Tests/Shared/run_menu_save_tests.gd:40)
+PASS [menus/save_manager] empty_slot_rejected 
+PASS [menus/save_manager] save_slot_1 
+PASS [menus/save_manager] has_slot_1 
+PASS [menus/save_manager] has_any_slot 
+PASS [menus/save_manager] files_written 
+PASS [menus/save_manager] thumbnail_written 
+PASS [menus/save_manager] no_tmp_left 
+PASS [menus/save_manager] meta_slot 
+PASS [menus/save_manager] meta_scene 
+PASS [menus/save_manager] meta_time 
+PASS [menus/save_manager] meta_extra 
+PASS [menus/save_manager] meta_playtime 
+PASS [menus/save_manager] meta_thumbnail_flag 
+PASS [menus/save_manager] thumbnail_size (320, 180)
+PASS [menus/save_manager] load_nested [1.0, 2.0, 3.0]
+PASS [menus/save_manager] load_values 
+PASS [menus/save_manager] schema_stored 
+PASS [menus/save_manager] load_invalid_slot 
+PASS [menus/save_manager] list_order 
+PASS [menus/save_manager] last_slot_2 
+PASS [menus/save_manager] free_slots ["3"]
+PASS [menus/save_manager] first_free_slot 
+PASS [menus/save_manager] no_free_slot 
+PASS [menus/save_manager] overwrite_slot_1 
+PASS [menus/save_manager] overwrite_moves_to_end ["2", "3", "1"]
+PASS [menus/save_manager] old_thumbnail_removed 
+PASS [menus/save_manager] thumbnail_null_when_missing 
+PASS [menus/save_manager] overwrite_state 
+PASS [menus/save_manager] overwrite_clears_extra 
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:601)
+   GDScript backtrace (most recent call first):
+       [0] load_slot (res://Shared/Save/gdl_save_manager.gd:123)
+       [1] _suite_save_manager (res://Tests/Shared/run_menu_save_tests.gd:267)
+       [2] _main (res://Tests/Shared/run_menu_save_tests.gd:40)
+WARNING: GdlSaveManager: slot '2' is corrupt
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] load_slot (res://Shared/Save/gdl_save_manager.gd:126)
+         [1] _suite_save_manager (res://Tests/Shared/run_menu_save_tests.gd:267)
+         [2] _main (res://Tests/Shared/run_menu_save_tests.gd:40)
+PASS [menus/save_manager] corrupt_state_returns_empty 
+PASS [menus/save_manager] delete_slot_1 
+PASS [menus/save_manager] deleted_dir_gone 
+PASS [menus/save_manager] delete_missing_false 
+PASS [menus/save_manager] last_after_delete 3
+PASS [menus/save_manager] signals_order ["saved", "loaded", "saved", "saved", "saved", "loaded", "deleted", "deleted"]
+PASS [menus/save_manager] non_numeric_slot_listed 
+PASS [menus/save_manager] free_slots_skip_named ["1", "2"]
+PASS [menus/save_manager] delete_all 
+PASS [menus/save_manager] clean_after_delete_all 
+PASS [menus/save_manager] orphan_slot_listed ["5"]
+PASS [menus/save_manager] orphan_last_slot 
+PASS [menus/persist] auto_group 
+PASS [menus/persist] capture_keys ["Keeper", "Probe"]
+PASS [menus/persist] capture_data 
+PASS [menus/persist] capture_scene_path 
+PASS [menus/persist] restore_count 2
+PASS [menus/persist] restore_keeper 
+PASS [menus/persist] restore_probe 
+PASS [menus/persist] recreated_missing_node 2
+PASS [menus/persist] recreated_data 
+PASS [menus/persist] restore_null_safe 
+PASS [menus/persist] capture_null_safe 
+PASS [menus/main_menu] visible 
+PASS [menus/main_menu] continue_disabled_without_saves 
+PASS [menus/main_menu] load_disabled_without_saves 
+PASS [menus/main_menu] continue_notice 
+PASS [menus/main_menu] quit_signal 
+PASS [menus/main_menu] buttons_enabled_with_save 
+PASS [menus/main_menu] continue_slot ["1"]
+PASS [menus/main_menu] new_game_signal 
+PASS [menus/main_menu] load_submenu_open 
+PASS [menus/main_menu] load_mode 
+PASS [menus/main_menu] load_signal_from_list ["1"]
+PASS [menus/main_menu] submenu_closed_after_choice 
+PASS [menus/main_menu] back_closes_submenu 
+PASS [menus/main_menu] back_without_submenu_false 
+PASS [menus/main_menu] options_submenu_open 
+PASS [menus/main_menu] options_closed_by_back 
+PASS [menus/main_menu] unsaved_option_discarded 
+PASS [menus/main_menu] one_submenu_at_a_time 
+PASS [menus/options] visible 
+PASS [menus/options] four_tabs 
+PASS [menus/options] tab_names 
+PASS [menus/options] starts_on_gameplay 
+PASS [menus/options] gameplay_rows 6
+PASS [menus/options] dirty_after_change 
+PASS [menus/options] audio_applied_immediately 
+PASS [menus/options] status_hint 
+PASS [menus/options] back_hides 
+PASS [menus/options] back_clears_dirty 
+PASS [menus/options] back_restores_value 
+PASS [menus/options] back_restores_audio 
+PASS [menus/options] applied_signal 
+PASS [menus/options] apply_clears_dirty 
+PASS [menus/options] apply_persisted 
+PASS [menus/options] audio_tab_rows 
+PASS [menus/options] video_tab_rows 
+PASS [menus/options] controls_tab_rows 
+PASS [menus/options] tab_button_pressed 
+PASS [menus/options] capture_started 
+PASS [menus/options] capture_finished 
+PASS [menus/options] rebind_from_menu Joy 0 / F
+PASS [menus/options] bindings_dirty 
+PASS [menus/options] binding_persisted 
+PASS [menus/options] escape_cancels_capture 
+PASS [menus/options] reset_settings 
+PASS [menus/options] reset_bindings 
+PASS [menus/save_menu] save_mode 
+PASS [menus/save_menu] save_title 
+PASS [menus/save_menu] rows_equal_slot_count 3
+PASS [menus/save_menu] rows_for_all_slots 
+PASS [menus/save_menu] delete_button_only_on_used 
+PASS [menus/save_menu] button_texts 
+PASS [menus/save_menu] empty_slot_saves_directly [["1", "save"]]
+PASS [menus/save_menu] overwrite_asks_first 
+PASS [menus/save_menu] overwrite_confirmed 
+PASS [menus/save_menu] load_title 
+PASS [menus/save_menu] empty_slot_disabled_in_load 
+PASS [menus/save_menu] used_slot_enabled_in_load 
+PASS [menus/save_menu] empty_slot_ignored_in_load 
+PASS [menus/save_menu] used_slot_loads [["2", "load"]]
+PASS [menus/save_menu] delete_asks_first 
+PASS [menus/save_menu] delete_confirmed 
+PASS [menus/save_menu] rows_after_delete 
+PASS [menus/save_menu] closed_signal 
+PASS [menus/pause_menu] visible 
+PASS [menus/pause_menu] tree_paused 
+PASS [menus/pause_menu] no_slot_text 
+PASS [menus/pause_menu] headless_thumbnail_null 
+PASS [menus/pause_menu] save_submenu_open 
+PASS [menus/pause_menu] save_from_pause ["saved:1"]
+PASS [menus/pause_menu] pause_saved_state 
+PASS [menus/pause_menu] stays_paused_after_save 
+PASS [menus/pause_menu] slot_tracked 
+PASS [menus/pause_menu] save_notice 
+PASS [menus/pause_menu] options_open 
+PASS [menus/pause_menu] back_to_pause 
+PASS [menus/pause_menu] overwrite_confirm_in_pause 
+PASS [menus/pause_menu] overwrite_from_pause 
+PASS [menus/pause_menu] second_slot_saved 
+PASS [menus/pause_menu] load_request_unpauses ["saved:1", "saved:1", "saved:2", "load:2"]
+PASS [menus/pause_menu] reopen_after_load 
+PASS [menus/pause_menu] save_to_slot_direct 
+PASS [menus/pause_menu] close_resumes 
+PASS [menus/pause_menu] quit_to_menu_signal 
+PASS [menus/pause_menu] missing_provider_safe 
+PASS [menus/demo] starts_in_main_menu 
+PASS [menus/demo] stat_settings_saved got=true
+PASS [menus/demo] stat_audio_applied got=true
+PASS [menus/demo] stat_settings_roundtrip got=true
+PASS [menus/demo] stat_settings_clamped got=true
+PASS [menus/demo] stat_rebind_ok got=true
+PASS [menus/demo] stat_rebind_applied got=true
+PASS [menus/demo] stat_bindings_saved got=true
+PASS [menus/demo] stat_bindings_roundtrip got=true
+PASS [menus/demo] stat_bindings_reset got=true
+PASS [menus/demo] stat_running_after_new_game got=true
+PASS [menus/demo] stat_main_menu_closed got=true
+PASS [menus/demo] stat_score_before_save got=1
+PASS [menus/demo] stat_saved_slot_1 got=true
+PASS [menus/demo] stat_has_slot_1 got=true
+PASS [menus/demo] stat_meta_slot got=1
+PASS [menus/demo] stat_meta_scene got=arena
+PASS [menus/demo] stat_meta_has_time got=true
+PASS [menus/demo] stat_last_slot_is_1 got=true
+PASS [menus/demo] stat_load_ok got=true
+PASS [menus/demo] stat_restored_score got=1
+PASS [menus/demo] stat_restored_score_persist got=1
+PASS [menus/demo] stat_restored_playtime got=12.5
+PASS [menus/demo] stat_restored_coin_hidden got=true
+PASS [menus/demo] stat_saved_slot_2 got=true
+PASS [menus/demo] stat_slots_two got=true
+PASS [menus/demo] stat_deleted_slot_1 got=true
+PASS [menus/demo] stat_last_after_delete got=2
+PASS [menus/demo] stat_main_menu_visible got=true
+PASS [menus/demo] stat_continue_enabled got=true
+PASS [menus/demo] stat_load_enabled got=true
+PASS [menus/demo] stat_options_open got=true
+PASS [menus/demo] stat_controls_tab_rows got=true
+PASS [menus/demo] stat_options_dirty got=true
+PASS [menus/demo] stat_options_discard got=true
+PASS [menus/demo] stat_save_menu_open got=true
+PASS [menus/demo] stat_save_menu_choice got=[["2", "load"]]
+PASS [menus/demo] stat_loaded_from_menu got=true
+PASS [menus/demo] stat_options_persisted got=true
+PASS [menus/demo] stat_pause_opened got=true
+PASS [menus/demo] stat_paused_tree got=true
+PASS [menus/demo] stat_pause_save_menu_open got=true
+PASS [menus/demo] stat_pause_saved_slot_3 got=true
+PASS [menus/demo] stat_pause_after_save got=true
+PASS [menus/demo] stat_pause_closed got=true
+PASS [menus/demo] stat_loaded_from_pause got=true
+PASS [menus/demo] stat_cleaned got=true
+PASS [menus/demo] restored_position (3.0, 0.7, 2.5)
+PASS [menus/demo] slots_after_delete ["2"]
+PASS [menus/demo] not_paused_after_automation 
+PASS [menus/isolation] dir_exists_ 
+PASS [menus/isolation] dir_exists_ 
+PASS [menus/isolation] shared_file_count 9
+PASS [menus/isolation] shared_menus_save_no_game_names 
+PASS [menus/isolation] demo_no_game_packages 
+PASS [menus/isolation] classdb_untouched 
+=== GDL MENU / SAVE TEST SUITE RESULT: passed=254 failed=0 time=0.6s ===
+WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

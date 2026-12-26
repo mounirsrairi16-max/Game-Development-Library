@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Tests/Shared/persist_probe.gd" id="1_probe"]
+
+[node name="PersistProbe" type="Node"]
+script = ExtResource("1_probe")
+persist_data = {
+"counter": 0
+}

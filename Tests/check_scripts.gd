@@ -18,7 +18,11 @@ func _init() -> void:
 	print("CHECK_SCRIPTS ok=", ok, " bad=", bad)
 	for c in ["GdlUnits", "GdlDamageInfo", "GdlCombatant", "GdlWeaponDef", "GdlWeaponDB", "GdlPhysics", "GdlMoveParams",
 			"GdlPlayerMovement", "GdlCameraController", "GdlProjectile", "GdlWeaponSystem", "GdlPlayer", "GdlAnimDriver",
-			"GdlVfx", "GdlAudioManager", "GdlHud", "GdlNetMovement", "GdlXonoticAdapter", "GdlBotBrain", "GdlWaypointGraph"]:
+			"GdlVfx", "GdlAudioManager", "GdlHud", "GdlNetMovement", "GdlXonoticAdapter", "GdlBotBrain", "GdlWaypointGraph",
+			"GdlGameSettings", "GdlInputBindings", "GdlSaveManager", "GdlPersistNode", "GdlUiTheme", "GdlMainMenu",
+			"GdlPauseMenu", "GdlOptionsMenu", "GdlSaveMenu",
+			"GdlSceneFlow", "GdlSceneConnector", "GdlInteractable", "GdlInteractor", "GdlDoor", "GdlSwitch", "GdlElevator",
+			"GdlPickup", "GdlContainer", "GdlInteractPrompt", "GdlInventoryUI", "GdlGamepad", "GdlFootsteps", "GdlQuestLog", "GdlLadder"]:
 		if ClassDB.class_exists(c) or not c.is_empty():
 			var exists := false
 			for g in ProjectSettings.get_global_class_list():

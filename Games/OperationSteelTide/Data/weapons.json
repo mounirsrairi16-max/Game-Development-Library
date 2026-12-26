@@ -1,0 +1,58 @@
+{
+ "schema": "gdl.ost.weapons/1",
+ "source": {
+  "game": "Operation Steel Tide",
+  "repository": "https://github.com/AetherRadar/operation-steel-tide",
+  "commit": "d6a33b932e00fb9016dea407eca3f909aeaf2dcb",
+  "file": "csharp/WeaponSystem.cs",
+  "symbols": ["WeaponPlatform", "WeaponCarryClass", "AmmoCaliber", "AttachmentSlot", "WeaponCatalog.Weapons", "WeaponCatalog.Attachments", "AttachmentDefinition", "WeaponBuild.Stats"],
+  "license": "MIT (project-authored code)",
+  "note": "Transcribed values from the C# source. Damage and ranges are in the game's own units (health points and metres). Attachment catalogue is data; the tier build recipes (WeaponCatalog.Build) stay in the game."
+ },
+ "carry_classes": ["long_gun", "sidearm"],
+ "calibers": ["rifle", "sniper", "smg", "magnum338", "pistol"],
+ "slots": ["Optic", "Barrel", "Muzzle", "Grip", "Stock", "Magazine"],
+ "stat_clamps": {
+  "min_damage": 8.0,
+  "min_range": 25.0,
+  "min_recoil": 0.45,
+  "handling_min": 0.35,
+  "handling_max": 1.25,
+  "min_fire_interval": 0.065,
+  "min_magazine": 1,
+  "min_sound_radius": 12.0
+ },
+ "platforms": {
+  "m4a1": {"platform": "M4A1", "name": "M4A1 Carbine", "carry_class": "long_gun", "caliber": "rifle", "automatic": true, "damage": 31.0, "effective_range": 125.0, "recoil": 1.0, "handling": 0.94, "fire_interval": 0.092, "magazine_size": 30, "sound_radius": 42.0, "receiver_length": 0.46, "barrel_length": 0.54, "fixed_integrated_scope": false},
+  "ak74": {"platform": "AK74", "name": "AK-47", "carry_class": "long_gun", "caliber": "rifle", "automatic": true, "damage": 35.0, "effective_range": 150.0, "recoil": 1.22, "handling": 0.78, "fire_interval": 0.105, "magazine_size": 30, "sound_radius": 46.0, "receiver_length": 0.5, "barrel_length": 0.62, "fixed_integrated_scope": false},
+  "scarl": {"platform": "ScarL", "name": "SCAR-L", "carry_class": "long_gun", "caliber": "rifle", "automatic": true, "damage": 38.0, "effective_range": 175.0, "recoil": 1.14, "handling": 0.7, "fire_interval": 0.115, "magazine_size": 20, "sound_radius": 48.0, "receiver_length": 0.55, "barrel_length": 0.67, "fixed_integrated_scope": false},
+  "m24": {"platform": "M24", "name": "M24 Precision Rifle", "carry_class": "long_gun", "caliber": "sniper", "automatic": false, "damage": 96.0, "effective_range": 320.0, "recoil": 2.35, "handling": 0.43, "fire_interval": 1.05, "magazine_size": 5, "sound_radius": 78.0, "receiver_length": 0.64, "barrel_length": 0.92, "fixed_integrated_scope": true},
+  "axmc": {"platform": "AXMC", "name": "AXMC .338 Long-Range Rifle", "carry_class": "long_gun", "caliber": "magnum338", "automatic": false, "damage": 148.0, "effective_range": 560.0, "recoil": 3.1, "handling": 0.35, "fire_interval": 1.32, "magazine_size": 5, "sound_radius": 96.0, "receiver_length": 0.72, "barrel_length": 1.05, "fixed_integrated_scope": true},
+  "mp5a5": {"platform": "MP5A5", "name": "MP5A5 Submachine Gun", "carry_class": "long_gun", "caliber": "smg", "automatic": true, "damage": 24.0, "effective_range": 88.0, "recoil": 0.72, "handling": 1.12, "fire_interval": 0.067, "magazine_size": 30, "sound_radius": 31.0, "receiver_length": 0.36, "barrel_length": 0.3, "fixed_integrated_scope": false},
+  "m3a1": {"platform": "M3A1", "name": "SMG-45 Tactical", "carry_class": "long_gun", "caliber": "smg", "automatic": true, "damage": 20.0, "effective_range": 68.0, "recoil": 1.25, "handling": 0.82, "fire_interval": 0.135, "magazine_size": 30, "sound_radius": 34.0, "receiver_length": 0.34, "barrel_length": 0.26, "fixed_integrated_scope": false},
+  "p226": {"platform": "P226", "name": "P226 Service Pistol", "carry_class": "sidearm", "caliber": "pistol", "automatic": false, "damage": 29.0, "effective_range": 58.0, "recoil": 0.78, "handling": 1.34, "fire_interval": 0.16, "magazine_size": 15, "sound_radius": 24.0, "receiver_length": 0.25, "barrel_length": 0.18, "fixed_integrated_scope": false},
+  "m1911": {"platform": "M1911", "name": "M1911 Tactical", "carry_class": "sidearm", "caliber": "pistol", "automatic": false, "damage": 38.0, "effective_range": 52.0, "recoil": 1.05, "handling": 1.18, "fire_interval": 0.2, "magazine_size": 8, "sound_radius": 27.0, "receiver_length": 0.27, "barrel_length": 0.2, "fixed_integrated_scope": false},
+  "awm": {"platform": "AWM", "name": "AWM .338 Magnum", "carry_class": "long_gun", "caliber": "magnum338", "automatic": false, "damage": 162.0, "effective_range": 610.0, "recoil": 3.35, "handling": 0.32, "fire_interval": 1.44, "magazine_size": 5, "sound_radius": 102.0, "receiver_length": 0.76, "barrel_length": 1.1, "fixed_integrated_scope": true},
+  "vss": {"platform": "VSS", "name": "VSS Vintorez", "carry_class": "long_gun", "caliber": "rifle", "automatic": true, "damage": 51.0, "effective_range": 215.0, "recoil": 0.72, "handling": 0.86, "fire_interval": 0.092, "magazine_size": 20, "sound_radius": 17.0, "receiver_length": 0.5, "barrel_length": 0.58, "fixed_integrated_scope": true},
+  "deserteagle": {"platform": "DesertEagle", "name": "Desert Eagle .50 AE", "carry_class": "sidearm", "caliber": "pistol", "automatic": false, "damage": 74.0, "effective_range": 92.0, "recoil": 1.72, "handling": 0.88, "fire_interval": 0.29, "magazine_size": 7, "sound_radius": 46.0, "receiver_length": 0.33, "barrel_length": 0.27, "fixed_integrated_scope": false},
+  "gsh18": {"platform": "GSh18", "name": "GSh-18 Service Pistol", "carry_class": "sidearm", "caliber": "pistol", "automatic": false, "damage": 33.0, "effective_range": 63.0, "recoil": 0.72, "handling": 1.42, "fire_interval": 0.145, "magazine_size": 18, "sound_radius": 26.0, "receiver_length": 0.25, "barrel_length": 0.17, "fixed_integrated_scope": false}
+ },
+ "attachments": {
+  "optic_micro": {"name": "Micro reflex sight", "slot": "Optic", "damage_add": 0.0, "range_add": 0.0, "recoil_multiplier": 1.0, "handling_add": 0.04, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 1.0, "visual_scale": 0.82},
+  "optic_holo": {"name": "Holographic sight", "slot": "Optic", "damage_add": 0.0, "range_add": 6.0, "recoil_multiplier": 1.0, "handling_add": -0.02, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 1.0, "visual_scale": 1.08},
+  "optic_scope": {"name": "4x combat optic", "slot": "Optic", "damage_add": 0.0, "range_add": 28.0, "recoil_multiplier": 1.0, "handling_add": -0.09, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 1.0, "visual_scale": 1.28},
+  "optic_7x": {"name": "7x tide precision optic", "slot": "Optic", "damage_add": 0.0, "range_add": 120.0, "recoil_multiplier": 1.0, "handling_add": -0.17, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 1.0, "visual_scale": 1.62},
+  "optic_sniper": {"name": "8x precision optic", "slot": "Optic", "damage_add": 0.0, "range_add": 85.0, "recoil_multiplier": 1.0, "handling_add": -0.16, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 1.0, "visual_scale": 1.55},
+  "barrel_cqb": {"name": "CQB barrel", "slot": "Barrel", "damage_add": -2.0, "range_add": -24.0, "recoil_multiplier": 1.12, "handling_add": 0.13, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 1.0, "visual_scale": 0.72},
+  "barrel_standard": {"name": "Service barrel", "slot": "Barrel", "damage_add": 0.0, "range_add": 0.0, "recoil_multiplier": 1.0, "handling_add": 0.0, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 1.0, "visual_scale": 1.0},
+  "barrel_marksman": {"name": "Marksman barrel", "slot": "Barrel", "damage_add": 3.0, "range_add": 38.0, "recoil_multiplier": 0.91, "handling_add": -0.12, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 1.0, "visual_scale": 1.28},
+  "muzzle_brake": {"name": "Three-port brake", "slot": "Muzzle", "damage_add": 0.0, "range_add": 0.0, "recoil_multiplier": 0.78, "handling_add": 0.0, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 1.15, "visual_scale": 1.05},
+  "muzzle_suppressor": {"name": "Tactical suppressor", "slot": "Muzzle", "damage_add": -1.0, "range_add": 12.0, "recoil_multiplier": 0.92, "handling_add": -0.06, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 0.55, "visual_scale": 1.55},
+  "grip_angled": {"name": "Angled foregrip", "slot": "Grip", "damage_add": 0.0, "range_add": 0.0, "recoil_multiplier": 0.91, "handling_add": 0.06, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 1.0, "visual_scale": 0.82},
+  "grip_vertical": {"name": "Vertical foregrip", "slot": "Grip", "damage_add": 0.0, "range_add": 0.0, "recoil_multiplier": 0.82, "handling_add": -0.03, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 1.0, "visual_scale": 1.0},
+  "stock_light": {"name": "Lightweight stock", "slot": "Stock", "damage_add": 0.0, "range_add": 0.0, "recoil_multiplier": 1.08, "handling_add": 0.12, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 1.0, "visual_scale": 0.86},
+  "stock_precision": {"name": "Precision stock", "slot": "Stock", "damage_add": 0.0, "range_add": 0.0, "recoil_multiplier": 0.79, "handling_add": -0.1, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 1.0, "visual_scale": 1.12},
+  "mag_standard": {"name": "Standard magazine", "slot": "Magazine", "damage_add": 0.0, "range_add": 0.0, "recoil_multiplier": 1.0, "handling_add": 0.0, "fire_interval_multiplier": 1.0, "magazine_add": 0, "sound_multiplier": 1.0, "visual_scale": 1.0},
+  "mag_extended": {"name": "Extended magazine", "slot": "Magazine", "damage_add": 0.0, "range_add": 0.0, "recoil_multiplier": 1.04, "handling_add": -0.11, "fire_interval_multiplier": 1.0, "magazine_add": 15, "sound_multiplier": 1.0, "visual_scale": 1.24}
+ }
+}

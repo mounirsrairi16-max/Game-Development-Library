@@ -1,8 +1,15 @@
 # MASTER_INDEX — Game-Development-Library (GDL)
 
-Central, reusable Godot 4 game library. Single source: **Xonotic** (`https://github.com/xonotic/xonotic`,
-code + data repo `xonotic-data.pk3dir`). All code was extracted, read and re-implemented in
-GDScript 4; all art was converted to Godot formats and the originals are kept.
+Central, reusable Godot 4 **multi-game** library. Sources: **Xonotic** (`https://github.com/xonotic/xonotic`,
+code + data repo `xonotic-data.pk3dir`) and **Operation Steel Tide** (`https://github.com/AetherRadar/operation-steel-tide`).
+All code was extracted, read and re-implemented in GDScript 4; all art was converted to Godot formats
+and the originals are kept.
+
+- Multi-game report: [`Documentation/OPERATION_STEEL_TIDE_INTEGRATION.md`](Documentation/OPERATION_STEEL_TIDE_INTEGRATION.md)
+- Game packages: [`Games/Xonotic/`](Games/Xonotic/) · [`Games/OperationSteelTide/`](Games/OperationSteelTide/)
+- Shared systems: [`Shared/README.md`](Shared/README.md)
+- Menus / settings / save-and-load (Cogito phase 1) and scene flow, interaction, inventory UI, quests, gamepad, footsteps, ladders/slide (Cogito phase 2): [`Documentation/COGITO_INTEGRATION.md`](Documentation/COGITO_INTEGRATION.md)
+- Test suites: 208 checks (`Tests/run_tests.gd`, Xonotic baseline) + 129 checks (`Tests/Shared/run_shared_tests.gd`) + 107 checks (`Tests/OperationSteelTide/run_ost_tests.gd`) + 254 checks (`Tests/Shared/run_menu_save_tests.gd`, menus/settings/save) + visual evidence in `Tests/Visual/menus/`
 
 - Machine-readable index: [`catalog.json`](catalog.json)
 - Provenance + licenses: [`Licenses/XONOTIC_GPL.md`](Licenses/XONOTIC_GPL.md), [`Documentation/03_PROVENANCE_AND_LICENSES.md`](Documentation/03_PROVENANCE_AND_LICENSES.md)
@@ -54,6 +61,21 @@ step height 31 u → 0.96875 m, eye height 1.5625 m, player hull 1.0 × 1.0 × 1
 | `Documentation/` | Architecture, units, provenance, test report, usage workflow, limits | `Documentation/*.md` |
 | `Licenses/` | Xonotic GPL-3.0-or-later notice and per-material notes | `Licenses/XONOTIC_GPL.md` |
 
+## 2-bis. Multi-game layout (added 2026-12-26)
+
+| Path | Content |
+|---|---|
+| `Shared/Core/` | `GdlMissionState`, `GdlProgression`, `GdlRoundMatch`, `GdlRoundEconomy`, `GdlItemInventory` (new shared systems, no game data) |
+| `Shared/Combat/` | `GdlWeaponBuild` (platform + attachments -> stats) |
+| `Games/OperationSteelTide/` | `Adapters/gdl_ost_adapter.gd`, `Data/*.json`, `Assets/audio/**` (41 copied files), `Manifest/` (system + asset manifests), `Documentation/`, `Integration/` |
+| `Games/Xonotic/` | `Manifest/xonotic_manifest.json` mapping; original Xonotic folders stay in place |
+| `Examples/operation_steel_tide_demo/` | headless demo of the shared systems with OST data |
+| `Tests/Shared/`, `Tests/OperationSteelTide/` | new suites; `Tests/Xonotic/README.md` points to the original suite in `Tests/` |
+| `Tools/ost_import_manifest.py`, `Tools/ost_verify_sources.py` | OST asset manifest and data-vs-source verification |
+
+Catalog scopes: `xonotic-specific`, `shared-resource` (`GdlMoveParams`), `extended-shared` (`combatant`, `weapon_db`, `audio`), `shared` (six new systems).
+Decision counts for Operation Steel Tide (33 studied systems): 3 REUSE, 3 EXTEND, 5 NEW (6 classes), 22 GAME_SPECIFIC.
+
 ## 3. Components (package = code + data + assets + tests)
 
 Status legend: **tested** = exercised by `Tests/run_tests.gd` in Godot 4.8 headless (208/208 pass).
@@ -80,7 +102,18 @@ Nothing is marked tested unless the suite ran it.
 | 17 | Shaders | `Shaders & Lighting/*.gdshader` | — | `assets` (load), demo arena (visual, **not viewed**) | loaded, visual unverified |
 | 18 | 3D models | `3D Models & Assets/xonotic/**` | Godot glTF import | `assets`, `animation` | tested (load/skeleton/anims) |
 | 19 | Textures & env materials | `Materials & Textures/xonotic/**` | Godot PNG import | `assets` | tested (load) |
-| 20 | Demo arena | `Examples/demo_arena/*` | all above | `integration`, `performance` | tested headless |
+| 20 | Demo arena (Xonotic) | `Examples/demo_arena/*` | all above | `integration`, `performance` | tested headless |
+| 21 | Mission state machine | `Shared/Core/gdl_mission_state.gd` | — | `shared/mission`, `ost/rules` | tested |
+| 22 | Progression wallet | `Shared/Core/gdl_progression.gd` | — | `shared/progression`, `ost/rules` | tested |
+| 23 | Round match / round economy | `Shared/Core/gdl_round_match.gd`, `gdl_round_economy.gd` | — | `shared/round_match`, `shared/round_economy`, `ost/rules` | tested |
+| 24 | Item inventory | `Shared/Core/gdl_item_inventory.gd` | — | `shared/inventory`, `ost/items` | tested |
+| 25 | Weapon build (attachments) | `Shared/Combat/gdl_weapon_build.gd` | — | `shared/weapon_build`, `ost/weapons` | tested |
+| 26 | Operation Steel Tide package | `Games/OperationSteelTide/**`, `Examples/operation_steel_tide_demo/*` | 7, 8, 12, 21-25 | `ost/*` | tested |
+| 27 | User settings | `Shared/Menus/gdl_game_settings.gd` | — | `menus/settings` | tested |
+| 28 | Rebindable input actions | `Shared/Menus/gdl_input_bindings.gd` | 27 | `menus/bindings` | tested |
+| 29 | Save slots + world persistence | `Shared/Save/gdl_save_manager.gd`, `gdl_persist_node.gd` | — | `menus/save_manager`, `menus/persist` | tested |
+| 30 | Menus (main, pause, options, slots) | `Shared/Menus/gdl_{ui_theme,main_menu,pause_menu,options_menu,save_menu}.gd` | 26, 27, 28 | `menus/main_menu`, `menus/options`, `menus/save_menu`, `menus/pause_menu` | tested headless + visual + interactive |
+| 31 | Menus demo | `Examples/gdl_menus_demo/*` | 26-29 | `menus/demo` | tested headless + visual + interactive |
 
 ## 4. Where each system lives — how to reach it
 

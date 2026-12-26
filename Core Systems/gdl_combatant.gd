@@ -23,6 +23,10 @@ const HEALTH_LIMIT := 200.0
 const ARMOR_START := 0.0
 const ARMOR_LIMIT := 200.0
 const ARMOR_BLOCK_PERCENT := 0.7
+## Armor models: percentage block (Xonotic default) or flat protection with durability
+## (for tactical extraction games; added for multi-game support).
+const ARMOR_MODEL_BLOCK_PERCENT := 0
+const ARMOR_MODEL_FLAT := 1
 
 @export var display_name: String = "Player"
 @export var team: int = 0
@@ -31,9 +35,20 @@ const ARMOR_BLOCK_PERCENT := 0.7
 @export var armor_block_percent: float = ARMOR_BLOCK_PERCENT
 @export var start_health: float = HEALTH_START
 @export var start_armor: float = ARMOR_START
+## 0 = percentage block (unchanged Xonotic rule). 1 = flat protection: the health
+## damage is multiplied by (1 - effective protection); protection scales with
+## remaining durability between armor_durability_min_factor and 1.0 and the armor
+## meter (0..max_armor) mirrors durability.  Set it with set_flat_armor().
+@export var armor_model: int = ARMOR_MODEL_BLOCK_PERCENT
+@export var armor_flat_protection: float = 0.0
+@export var armor_durability_min_factor: float = 1.0
+@export var armor_durability_loss_per_damage: float = 0.0
 
 var health: float = HEALTH_START
 var armor: float = ARMOR_START
+## Durability of the protective gear (used only by ARMOR_MODEL_FLAT).
+var armor_durability: float = 0.0
+var armor_max_durability: float = 0.0
 var alive: bool = true
 ## Optional node that receives `apply_knockback(Vector3)` calls.
 var knockback_target: Node = null
@@ -49,9 +64,28 @@ func _ready() -> void:
 
 
 ## Restore starting health/armor and revive.
+## Switch to the flat-protection armor model with a durability pool.
+## The armor meter becomes 0..max_armor and follows durability / max_durability.
+## Example (armor vest 0.54 protection, 100 durability):
+##   c.set_flat_armor(0.54, 100.0, 0.55, 0.58)
+func set_flat_armor(protection: float, max_durability: float, min_factor: float = 0.55, loss_per_damage: float = 0.58) -> void:
+	armor_model = ARMOR_MODEL_FLAT
+	armor_flat_protection = clampf(protection, 0.0, 1.0)
+	armor_durability_min_factor = clampf(min_factor, 0.0, 1.0)
+	armor_durability_loss_per_damage = maxf(0.0, loss_per_damage)
+	armor_max_durability = maxf(0.0, max_durability)
+	armor_durability = armor_max_durability
+	max_armor = HEALTH_START if armor_max_durability > 0.0 else 0.0
+	start_armor = max_armor if armor_max_durability > 0.0 else 0.0
+	armor = start_armor
+
+
 func reset() -> void:
 	health = clampf(start_health, 1.0, max_health)
 	armor = clampf(start_armor, 0.0, max_armor)
+	if armor_model == ARMOR_MODEL_FLAT:
+		armor_durability = armor_max_durability
+		armor = clampf(start_armor, 0.0, max_armor)
 	alive = true
 	respawned.emit()
 
@@ -63,17 +97,42 @@ func take_damage(info: GdlDamageInfo) -> Dictionary:
 		result["ignored"] = true
 		return result
 	var amount: float = info.amount
-	# Armor absorbs a fixed share of the damage until it runs out (Xonotic rule).
-	var saved: float = minf(amount * armor_block_percent, armor)
-	saved = clampf(saved, 0.0, amount)
-	armor -= saved
-	var health_damage: float = amount - saved
+	var saved: float = 0.0
+	var health_damage: float = 0.0
+	if armor_model == ARMOR_MODEL_FLAT:
+		# Flat protection: gear lowers the damage by its effective protection and
+		# loses durability; the armor meter follows the durability ratio.
+		if armor > 0.0 and armor_flat_protection > 0.0:
+			var ratio: float = 1.0
+			if armor_max_durability > 0.0:
+				ratio = clampf(armor_durability / armor_max_durability, 0.0, 1.0)
+			else:
+				ratio = clampf(armor / maxf(1.0, max_armor), 0.0, 1.0)
+			var effective: float = clampf(armor_flat_protection * lerpf(armor_durability_min_factor, 1.0, ratio), 0.0, 1.0)
+			health_damage = amount * (1.0 - effective)
+			saved = amount - health_damage
+			if armor_max_durability > 0.0 and armor_durability_loss_per_damage > 0.0:
+				var old_armor: float = armor
+				armor_durability = maxf(0.0, armor_durability - amount * armor_durability_loss_per_damage)
+				armor = armor_durability / armor_max_durability * max_armor
+				if armor != old_armor:
+					armor_changed.emit(armor, armor - old_armor)
+		else:
+			health_damage = amount
+	else:
+		# Armor absorbs a fixed share of the damage until it runs out (Xonotic rule).
+		saved = minf(amount * armor_block_percent, armor)
+		saved = clampf(saved, 0.0, amount)
+		armor -= saved
+		health_damage = amount - saved
+		if saved > 0.0:
+			armor_changed.emit(armor, -saved)
 	health -= health_damage
 	damage_taken += amount
 	result["health"] = health_damage
 	result["armor"] = saved
-	if saved > 0.0:
-		armor_changed.emit(armor, -saved)
+	if armor_model == ARMOR_MODEL_FLAT:
+		result["durability"] = armor_durability
 	if health_damage > 0.0:
 		health_changed.emit(health, -health_damage)
 	damaged.emit(info, health_damage, saved)
