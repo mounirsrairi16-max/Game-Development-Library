@@ -1,6 +1,6 @@
 # VFX rework progress (Red Eclipse 2 inspired)
 
-Branch: `integration/vfx` · Engine: Godot 4.8 · Status: **complete** (tests + capture pass on the branch; merge to `main` is the last step)
+Branch: `integration/vfx` (merged into `main`) · Engine: Godot 4.8 · Status: **complete** (tests + capture pass; merged to `main`)
 
 ## Done
 
@@ -36,12 +36,13 @@ Branch: `integration/vfx` · Engine: Godot 4.8 · Status: **complete** (tests + 
 - 34 RE2 effect definitions are sound-only and are listed as `sound_only` in the catalog; they have no visual effect.
 - Trails/beams are excluded at `low` quality by design.
 - Shotgun/rifle muzzle and fire-burn close-ups still read as a bright core at the captured early frame; a second capture at +0.2 s was not taken.
-- Before/after screenshots (17 each, 720x405) under `Tests/Visual/vfx_before/` and `Tests/Visual/vfx/`, plus the capture script and its report, are pushed. The helper generators (`Tools/build_vfx_library.py`, `Tools/re2_vfx_inventory.py`) are also pushed. The 17 PNGs are software-rendered (llvmpipe); `frame_ms` are software timings, not GPU FPS.
+- Before/after screenshots (17 each, 720x405) under `Tests/Visual/vfx_before/` and `Tests/Visual/vfx/` are kept **local** (not pushed, ~2.5 MB total); the capture script `Tests/Visual/vfx_capture.gd` and its report are pushed. The helper generators (`Tools/build_vfx_library.py`, `Tools/re2_vfx_inventory.py`) are also pushed. The 17 PNGs are software-rendered (llvmpipe); `frame_ms` are software timings, not GPU FPS.
 - `data/re2_vfx_catalog.json` is stored as a slim alias table (name / type / mapped_effect); the full per-effect table (file, parent, parts, colours) is in `Documentation/VFX_RE2_INVENTORY.md`.
 
 ## Round 2 (distinct explosions, stronger smoke/muzzle, weapon in hand)
 
 - Each explosion now emits an extra **debris** particle burst (larger chunks, heavy gravity) in addition to fire, sparks and smoke; `smoke` amounts/sizes/grow increased; `muzzle` flashes enlarged (1.4x size, 1.25x light) with more sparks and thicker smoke; additive/mix shader intensities raised.
 - `GdlPlayer` now attaches a view model of the current weapon (`weapon_<id>.glb`) to the camera in first person and to the body otherwise, updating on `weapon_changed`, so the weapon is visible in hand.
-- Before/after capture sets stored under `Tests/Visual/vfx_before/` and `Tests/Visual/vfx/` (17 shots each, 720x405) plus `capture_report.json`.
+- Before/after capture sets stored under `Tests/Visual/vfx_before/` and `Tests/Visual/vfx/` (17 shots each, 720x405) plus `capture_report.json` (local only, not pushed).
 - Tests still pass: `run_tests.gd` 222/0, `vfx_library_tests.gd` 14/14.
+- `data/vfx_library.json` (tables + aliases) was pushed; `data/vfx_effects_1.json` and `data/vfx_effects_2.json` remain local and can be regenerated with the pushed `Tools/build_vfx_library.py` (which now includes the debris emitter and strengthened smoke/muzzle).
