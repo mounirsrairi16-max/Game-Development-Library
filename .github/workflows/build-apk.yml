@@ -47,13 +47,17 @@ jobs:
       - name: Configure Godot Android SDK path
         run: |
           mkdir -p ~/.config/godot
-          printf '%s\n' '[gd_resource type="EditorSettings" load_steps=2 format=3]' '' '[resource]' 'export/android/android_sdk_path = "/usr/lib/android-sdk"' 'export/android/debug_keystore = "/home/runner/.android/debug.keystore"' 'export/android/debug_keystore_user = "androiddebugkey"' 'export/android/debug_keystore_pass = "android"' > ~/.config/godot/editor_settings-4.tres
+          printf '%s\n' '[gd_resource type="EditorSettings" load_steps=2 format=3]' '' '[resource]' 'export/android/android_sdk_path = "/usr/local/lib/android/sdk"' 'export/android/debug_keystore = "/home/runner/.android/debug.keystore"' 'export/android/debug_keystore_user = "androiddebugkey"' 'export/android/debug_keystore_pass = "android"' > ~/.config/godot/editor_settings-4.tres
           echo "=== Editor settings ==="
           cat ~/.config/godot/editor_settings-4.tres
+          echo "=== Debug keystore check ==="
+          ls -la /home/runner/.android/debug.keystore 2>&1 || echo "KEYSTORE NOT FOUND"
+          echo "=== ANDROID_HOME ==="
+          echo $ANDROID_HOME
 
       - name: Start ADB daemon
         run: |
-          export ANDROID_HOME=/usr/lib/android-sdk
+          export ANDROID_HOME=/usr/local/lib/android/sdk
           adb start-server 2>&1 || true
           adb devices 2>&1 || true
 
@@ -64,8 +68,8 @@ jobs:
           $GODOT_PATH --headless --export-debug "Android" build/sci_fi_stealth.apk > /tmp/export.log 2>&1
           EC=$?
           echo "EXIT_CODE=$EC"
-          echo "=== ERRORS ==="
-          grep -i "error" /tmp/export.log | head -20
+          echo "=== FULL LOG ==="
+          cat /tmp/export.log
           echo "=== APK CHECK ==="
           if [ -f build/sci_fi_stealth.apk ]; then echo "APK_EXISTS=yes"; ls -la build/sci_fi_stealth.apk; else echo "APK_EXISTS=no"; fi
           exit $EC
