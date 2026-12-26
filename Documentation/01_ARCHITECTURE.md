@@ -88,3 +88,27 @@ Archetypes covered: blaster (bolt + combo-free laser), shotgun (12 pellets × 4,
 | `Tools/verify_manifest.py` | Checks (or with `--write` refreshes) size + SHA-256 of the 278 files listed in `data/extraction_manifest.json`. |
 | `Tools/make_test_stats.py` | Builds the canonical test statistics: static `_check` call sites, loop-expanded checks, PASS/FAIL recount, integration run stats. |
 | `Tests/check_scripts.gd` | Loads and compiles all 23 library + test scripts and verifies the 20 `Gdl*` class names. |
+
+
+## Multi-game layer (added 2026-12-26, Operation Steel Tide)
+
+The library now serves two games. Xonotic folders are unchanged (same paths, same tests);
+the new layer is additive:
+
+```
+Games/OperationSteelTide/Adapters/gdl_ost_adapter.gd   (only bridge: OST data -> shared systems)
+  ├── Data/*.json  -> GdlMissionState, GdlProgression, GdlRoundMatch, GdlRoundEconomy,
+  │                   GdlItemInventory, GdlWeaponBuild, GdlWeaponDef/GdlWeaponDB (ost:* ids),
+  │                   GdlCombatant.set_flat_armor, GdlMoveParams
+  └── Assets/audio -> GdlAudioManager library "operation_steel_tide" (40 sounds)
+Shared/Core|Combat/*   game-neutral systems, never reference a game package
+Games/Xonotic/Manifest/xonotic_manifest.json   maps the existing Xonotic components
+```
+
+- `Audio/gdl_audio_manager.gd`: named libraries (`register_library`, `set_library`); default `xonotic` unchanged.
+- `Core Systems/gdl_combatant.gd`: `ARMOR_MODEL_FLAT` + `set_flat_armor` (protection scaled by durability); default percentage rule unchanged.
+- `Core Systems/gdl_weapon_db.gd`: `add_library(library, path)` namespaced second database; default unchanged.
+- New tests: `Tests/Shared/run_shared_tests.gd` (129 checks), `Tests/OperationSteelTide/run_ost_tests.gd` (107 checks); `Tests/run_tests.gd` still 208 / 0.
+- `catalog.json` v1.1.0: each component has `scope` (`xonotic-specific`, `shared-resource`, `extended-shared`, `shared`) and `games`; top-level `games` and `multi_game` sections describe both games.
+
+Full report: [`OPERATION_STEEL_TIDE_INTEGRATION.md`](OPERATION_STEEL_TIDE_INTEGRATION.md).

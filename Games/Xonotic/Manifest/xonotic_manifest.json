@@ -1,0 +1,28 @@
+{
+ "schema": "gdl.xonotic.system_manifest/1",
+ "game": "Xonotic",
+ "repository": "https://github.com/xonotic/xonotic",
+ "license": "GPL-3.0-or-later",
+ "note": "Xonotic was the first source of GDL. Its code, data, tests and demos stay in their original folders; no file was moved. This manifest links each Xonotic component to its catalog id, its role after the multi-game change and the shared systems it now also serves. See Games/OperationSteelTide/Manifest/operation_steel_tide_manifest.json for the second game.",
+ "components": [
+  {"id": "units", "files": ["Core Systems/gdl_units.gd"], "class": "GdlUnits", "scope": "xonotic-specific", "changed": false, "note": "Xonotic unit contract; untouched."},
+  {"id": "combatant", "files": ["Core Systems/gdl_damage_info.gd", "Core Systems/gdl_combatant.gd"], "class": "GdlCombatant", "scope": "extended-shared", "changed": true, "note": "Default percentage armor model unchanged; new optional flat protection + durability model (set_flat_armor) used by Operation Steel Tide."},
+  {"id": "weapon_db", "files": ["Core Systems/gdl_weapon_def.gd", "Core Systems/gdl_weapon_db.gd", "data/weapons.json"], "class": "GdlWeaponDB", "scope": "extended-shared", "changed": true, "note": "Default database unchanged; new add_library() for namespaced second-game weapon data."},
+  {"id": "physics", "files": ["Physics/gdl_physics.gd"], "class": "GdlPhysics", "scope": "xonotic-specific", "changed": false, "note": "Quake movement math; available to GDScript games, unchanged."},
+  {"id": "movement", "files": ["Character Controllers/gdl_move_params.gd", "Character Controllers/gdl_player_movement.gd"], "class": "GdlPlayerMovement", "scope": "shared-resource", "changed": false, "note": "GdlMoveParams is a data resource; the OST adapter fills it with tactical values, the code is unchanged."},
+  {"id": "player", "files": ["Character Controllers/gdl_player.gd", "Character Controllers/gdl_camera_controller.gd"], "class": "GdlPlayer", "scope": "xonotic-specific", "changed": false},
+  {"id": "weapons", "files": ["Weapons & Combat/gdl_weapon_system.gd", "Weapons & Combat/gdl_projectile.gd"], "class": "GdlWeaponSystem", "scope": "xonotic-specific", "changed": false},
+  {"id": "ai", "files": ["AI/gdl_bot_brain.gd", "AI/gdl_waypoint_graph.gd"], "class": "GdlBotBrain", "scope": "xonotic-specific", "changed": false, "note": "Generic simple bot and A* graph; available to other GDScript games."},
+  {"id": "animation", "files": ["Animations/gdl_anim_driver.gd"], "class": "GdlAnimDriver", "scope": "xonotic-specific", "changed": false},
+  {"id": "vfx", "files": ["VFX/gdl_vfx.gd", "data/effects.json"], "class": "GdlVfx", "scope": "xonotic-specific", "changed": false},
+  {"id": "audio", "files": ["Audio/gdl_audio_manager.gd", "Audio/xonotic/**"], "class": "GdlAudioManager", "scope": "extended-shared", "changed": true, "note": "Default library xonotic unchanged (182 base names); new named libraries + optional library argument."},
+  {"id": "hud", "files": ["UI & HUD/gdl_hud.gd"], "class": "GdlHud", "scope": "xonotic-specific", "changed": false},
+  {"id": "net", "files": ["Networking/gdl_net_movement.gd"], "class": "GdlNetMovement", "scope": "xonotic-specific", "changed": false},
+  {"id": "adapter", "files": ["Godot Adapters/gdl_xonotic_adapter.gd"], "class": "GdlXonoticAdapter", "scope": "xonotic-specific", "changed": false},
+  {"id": "models_textures_shaders", "files": ["3D Models & Assets/xonotic/**", "Materials & Textures/xonotic/**", "Shaders & Lighting/**"], "class": "", "scope": "xonotic-specific", "changed": false},
+  {"id": "demo", "files": ["Examples/demo_arena/demo_arena.gd", "Examples/demo_arena/demo_arena.tscn"], "class": "", "scope": "xonotic-specific", "changed": false, "note": "Xonotic demo (was Examples/demo_arena, kept in place)."},
+  {"id": "tests", "files": ["Tests/run_tests.gd", "Tests/check_scripts.gd", "Tests/check_assets.gd"], "class": "", "scope": "xonotic-specific", "changed": false, "note": "208 checks unchanged; new suites live in Tests/Shared and Tests/OperationSteelTide."},
+  {"id": "tools", "files": ["Tools/xonotic_extract.py", "Tools/model2gltf.py", "Tools/verify_manifest.py", "Tools/fetch_release_assets.py"], "class": "", "scope": "xonotic-specific", "changed": false}
+ ],
+ "shared_systems_not_owned_by_xonotic": ["mission_state", "progression", "round_match", "round_economy", "item_inventory", "weapon_build"]
+}

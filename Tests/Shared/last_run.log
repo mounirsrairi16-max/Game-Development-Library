@@ -1,0 +1,164 @@
+libfontconfig.so.1: cannot open shared object file: No such file or directory
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+=== GDL SHARED TEST SUITE START ===
+PASS [shared/mission] configure copies two objectives n=2
+PASS [shared/mission] starts in DEPLOYMENT, not started DEPLOYMENT
+PASS [shared/mission] tick before start does nothing 2.0
+PASS [shared/mission] start arms the deployment timer 2.0
+PASS [shared/mission] start emits DEPLOYMENT ["DEPLOYMENT"]
+PASS [shared/mission] first objective announced [[0, "relay", "DISABLE THE RELAY", false]]
+PASS [shared/mission] tick counts down 1.5
+PASS [shared/mission] tick clamps at zero 0.0
+PASS [shared/mission] leaving the zone ends protection -> INFILTRATION INFILTRATION
+PASS [shared/mission] gunshot -> CONTACT and signal CONTACT
+PASS [shared/mission] alarm -> COMBAT COMBAT
+PASS [shared/mission] first objective advances 1
+PASS [shared/mission] last objective -> EXTRACTION EXTRACTION
+PASS [shared/mission] extraction objective announced [2, "", "REACH THE EXTRACTION ZONE", true]
+PASS [shared/mission] alarm is ignored during EXTRACTION EXTRACTION
+PASS [shared/mission] complete(true) -> COMPLETE COMPLETE
+PASS [shared/mission] finished signal carries success [true]
+PASS [shared/mission] second complete() is ignored COMPLETE
+PASS [shared/mission] advance after the result is ignored 2
+PASS [shared/mission] complete(false) -> FAILED FAILED
+PASS [shared/mission] apply_network_state copies host state EXTRACTION
+PASS [shared/progression] profile starts with 18000 credits at level 1 credits=18000
+PASS [shared/progression] curve factor * (level-1)^2 0/4000/16000
+PASS [shared/progression] level 12 needs 484000 points 484000
+PASS [shared/progression] level_for_points boundaries 
+PASS [shared/progression] level is capped at max_level 12
+PASS [shared/progression] spend 4200 credits=13800
+PASS [shared/progression] overspend is rejected without change 
+PASS [shared/progression] negative cost is rejected 
+PASS [shared/progression] credit_extraction banks the value credits=16250 rep=2450
+PASS [shared/progression] negative extraction value is ignored 
+PASS [shared/progression] 2450 reputation points = level 1 
+PASS [shared/progression] save() succeeds user://gdl_shared_test_profile.json
+PASS [shared/progression] atomic save leaves only the target file 
+PASS [shared/progression] load_from restores the wallet 
+PASS [shared/progression] extras and curve survive a save/load round trip 
+PASS [shared/progression] level follows the restored points 3
+PASS [shared/progression] missing save returns a fresh profile 
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:601)
+   GDScript backtrace (most recent call first):
+       [0] load_from (res://Shared/Core/gdl_progression.gd:149)
+       [1] _suite_progression (res://Tests/Shared/run_shared_tests.gd:138)
+       [2] _main (res://Tests/Shared/run_shared_tests.gd:34)
+PASS [shared/progression] corrupt save falls back to a fresh profile 
+PASS [shared/progression] from_dict clamps negative values 
+PASS [shared/round_match] rounds 1-12 are attackers 
+PASS [shared/round_match] rounds 13-24 are defenders 
+PASS [shared/round_match] overtime swaps every 4 rounds 
+PASS [shared/round_match] round 1 won by squad A { "squad_a_won": true, "winner_side": "attackers", "completed_rounds": 1, "score_a": 1, "score_b": 0, "side_swap": false, "entered_overtime": false, "complete": false }
+PASS [shared/round_match] 12 straight wins do not end the match before halftime is over 
+PASS [shared/round_match] halftime swaps squad A to defenders defenders
+PASS [shared/round_match] 13th win completes the match { "squad_a_won": true, "winner_side": "defenders", "completed_rounds": 13, "score_a": 13, "score_b": 0, "side_swap": false, "entered_overtime": false, "complete": true }
+ERROR: GdlRoundMatch: cannot record a round after the match is complete
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] record_round (res://Shared/Core/gdl_round_match.gd:84)
+       [1] _suite_round_match (res://Tests/Shared/run_shared_tests.gd:165)
+       [2] _main (res://Tests/Shared/run_shared_tests.gd:35)
+PASS [shared/round_match] round after completion is rejected { "squad_a_won": false, "winner_side": "", "completed_rounds": 13, "score_a": 13, "score_b": 0, "side_swap": false, "entered_overtime": false, "complete": true }
+PASS [shared/round_match] 12-12 enters overtime 12-12
+PASS [shared/round_match] overtime: one-round lead is not enough 
+PASS [shared/round_match] overtime side swap every 4 rounds at round 29 defenders
+PASS [shared/round_match] overtime: two-round lead wins 14-12
+PASS [shared/round_match] apply_network_state copies the host score 
+PASS [shared/round_economy] wallet starts at 800 
+PASS [shared/round_economy] 800 is an eco round 
+PASS [shared/round_economy] first loss pays 1900 1900
+PASS [shared/round_economy] second loss pays 2400 2400
+PASS [shared/round_economy] loss streak stops growing at 4 3400
+PASS [shared/round_economy] objective bonus adds 300 on a lost round 3700
+PASS [shared/round_economy] win pays 3000 and resets the streak 3000
+PASS [shared/round_economy] funds capped and full buy available 
+PASS [shared/round_economy] funds are capped at the maximum 9000
+PASS [shared/round_economy] spend takes funds 4000
+PASS [shared/round_economy] spend never goes below zero 0
+PASS [shared/round_economy] halftime swap exchanges funds and streaks 3800/1900
+PASS [shared/weapon_build] no attachments = base stats { "damage": 31.0, "effective_range": 125.0, "recoil": 1.0, "handling": 0.94, "fire_interval": 0.092, "magazine_size": 30, "sound_radius": 42.0 }
+PASS [shared/weapon_build] equip three attachments 
+PASS [shared/weapon_build] unknown attachment is rejected 
+PASS [shared/weapon_build] one attachment per slot ["barrel_marksman", "muzzle_suppressor", "optic_holo"]
+PASS [shared/weapon_build] damage adds: 31 + 3 - 1 = 33 33.0
+PASS [shared/weapon_build] range adds: 125 + 38 + 12 + 6 = 181 181.0
+PASS [shared/weapon_build] recoil multiplies: 0.8372 0.8372
+PASS [shared/weapon_build] handling adds: 0.94 - 0.12 - 0.06 - 0.02 = 0.74 0.74
+PASS [shared/weapon_build] sound radius multiplies: 23.1 23.1
+PASS [shared/weapon_build] visual scale is the product 1.984
+PASS [shared/weapon_build] magazine adds 15 
+PASS [shared/weapon_build] unequip restores the removed modifier 34.0
+PASS [shared/weapon_build] large positive damage is not needed by clamps 531.0
+PASS [shared/weapon_build] handling clamps to handling_max 1.25 1.25
+PASS [shared/weapon_build] recoil clamps to 0.45 0.45
+PASS [shared/weapon_build] range clamps to 25 25.0
+PASS [shared/weapon_build] magazine clamps to 1 1
+PASS [shared/weapon_build] empty build returns no stats 
+PASS [shared/inventory] 7 stackable items use 2 slots (5 + 2) slots=2
+PASS [shared/inventory] 4 more top up the stack and open one slot slots=3
+PASS [shared/inventory] stack value counts every unit 825
+PASS [shared/inventory] full container stores nothing 
+PASS [shared/inventory] free slots = 0 when full 
+PASS [shared/inventory] transfer 2 units to the stash 
+PASS [shared/inventory] transfer moves quantity and value 9/2
+PASS [shared/inventory] remove 1 unit 
+PASS [shared/inventory] unknown uid removes nothing 
+PASS [shared/inventory] stackable items below the stack limit share one slot 
+PASS [shared/inventory] find_by_kind and value 300
+PASS [shared/inventory] zero capacity stores nothing 
+PASS [shared/combatant_armor] default percentage model unchanged: 50 dmg -> 35 armor, 15 health { "health": 15.0, "armor": 35.0, "killed": false, "ignored": false }
+PASS [shared/combatant_armor] reset keeps the Xonotic starting values 
+PASS [shared/combatant_armor] set_flat_armor starts with a full armor meter and durability armor=100.0
+PASS [shared/combatant_armor] full durability: 100 dmg * (1 - 0.54) = 46 health damage 46.0
+PASS [shared/combatant_armor] flat absorbed share reported as armor damage 54.0
+PASS [shared/combatant_armor] durability 100 - 100*0.58 = 42 and the armor meter follows hp=54.00 dur=42.00 armor=42.00
+PASS [shared/combatant_armor] weakened armor: 40 * (1 - 0.39906) = 24.0376 24.0376 vs 24.0376
+PASS [shared/combatant_armor] durability 42 - 40*0.58 = 18.8 18.8
+PASS [shared/combatant_armor] broken armor gives no protection { "health": 10.0, "armor": 0.0, "killed": false, "ignored": false, "durability": 0.0 }
+PASS [shared/combatant_armor] zero-protection gear leaves the combatant unarmored 
+PASS [shared/combatant_armor] no gear: full damage to health { "health": 30.0, "armor": 0.0, "killed": false, "ignored": false, "durability": 0.0 }
+PASS [shared/audio] default xonotic library keeps 182 sounds n=182
+PASS [shared/audio] register_library indexes a second library without switching n=124
+PASS [shared/audio] second library holds only its own folder 
+PASS [shared/audio] list_libraries reports both ["weapons_only", "xonotic"]
+PASS [shared/audio] set_library switches 
+PASS [shared/audio] sound resolves in the selected library played=1
+PASS [shared/audio] same name resolves per library res://Audio/xonotic/weapons/arc_fire.ogg
+PASS [shared/audio] unknown library is rejected 
+PASS [shared/audio] default library still plays after switching back played=2
+PASS [shared/audio] empty library resolves nothing 
+PASS [shared/audio] missing sound is recorded per library ["empty_lib:arc_fire"]
+PASS [shared/audio] missing list does not leak to another library 
+PASS [shared/weapon_db] base database has 19 Xonotic weapons 19
+PASS [shared/weapon_db] add_library adds 19 namespaced weapons added=19
+PASS [shared/weapon_db] namespaced id and library metadata alt:vortex
+PASS [shared/weapon_db] original Xonotic id is untouched 
+PASS [shared/weapon_db] ids() lists both libraries 38
+ERROR: GdlWeaponDB.add_library: use a new library name
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] add_library (res://Core Systems/gdl_weapon_db.gd:53)
+       [1] _suite_weapon_db_library (res://Tests/Shared/run_shared_tests.gd:361)
+       [2] _main (res://Tests/Shared/run_shared_tests.gd:41)
+       [3] _suite_audio_libraries (res://Tests/Shared/run_shared_tests.gd:347)
+PASS [shared/weapon_db] the xonotic name is reserved 
+ERROR: GdlWeaponDB.add_library: missing res://data/does_not_exist.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] add_library (res://Core Systems/gdl_weapon_db.gd:56)
+       [1] _suite_weapon_db_library (res://Tests/Shared/run_shared_tests.gd:362)
+       [2] _main (res://Tests/Shared/run_shared_tests.gd:41)
+       [3] _suite_audio_libraries (res://Tests/Shared/run_shared_tests.gd:347)
+PASS [shared/weapon_db] missing file adds nothing 
+PASS [shared/weapon_db] default_db() is not affected by other databases 
+PASS [shared/isolation] Shared/ contains the shared scripts n=6
+PASS [shared/isolation] Shared/ never references the Operation Steel Tide package []
+PASS [shared/isolation] library code does not load game package paths []
+=== GDL SHARED TEST SUITE RESULT: passed=129 failed=0 time=0.0s ===
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

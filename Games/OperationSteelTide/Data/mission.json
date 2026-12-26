@@ -1,0 +1,25 @@
+{
+ "schema": "gdl.ost.mission/1",
+ "source": {
+  "game": "Operation Steel Tide",
+  "repository": "https://github.com/AetherRadar/operation-steel-tide",
+  "commit": "d6a33b932e00fb9016dea407eca3f909aeaf2dcb",
+  "file": "csharp/MissionDirector.cs",
+  "license": "MIT (project-authored code)",
+  "note": "Extraction mission preset. Phase rules live in Shared/Core/gdl_mission_state.gd."
+ },
+ "phases": ["DEPLOYMENT", "INFILTRATION", "CONTACT", "COMBAT", "EXTRACTION", "COMPLETE", "FAILED"],
+ "defaults": {"spawn_protection_seconds": 12, "detection_range": 34.0, "reinforcement_threshold": 70},
+ "backend_limits": {
+  "spawn_protection_min": 8,
+  "detection_range_clamp": [20.0, 45.0],
+  "reinforcement_threshold_clamp": [40, 95]
+ },
+ "backend_mission_ids": {"default": "steel-tide-terminal", "falltide": "falltide-recovery-array"},
+ "offline_objectives": [
+  {"id": "", "text": "DISABLE THE COMMUNICATIONS RELAY"},
+  {"id": "", "text": "RECOVER THE SHIPPING MANIFEST"}
+ ],
+ "extraction_objective_text": "REACH THE EXTRACTION ZONE",
+ "downed_rules": {"second_down_fails_extraction_offline": true, "one_revive_per_operator_per_life": true}
+}

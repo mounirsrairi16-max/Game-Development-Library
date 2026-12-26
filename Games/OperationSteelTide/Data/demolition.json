@@ -1,0 +1,25 @@
+{
+ "schema": "gdl.ost.demolition/1",
+ "source": {
+  "game": "Operation Steel Tide",
+  "repository": "https://github.com/AetherRadar/operation-steel-tide",
+  "commit": "d6a33b932e00fb9016dea407eca3f909aeaf2dcb",
+  "files": ["csharp/DemolitionMatchState.cs", "csharp/DemolitionEconomy.cs"],
+  "license": "MIT (project-authored code)",
+  "note": "MR12 round rules and the in-match squad wallet. Generic rules live in Shared/Core/gdl_round_match.gd and gdl_round_economy.gd; these are the game's preset values."
+ },
+ "match": {"rounds_per_half": 12, "wins_required": 13, "overtime_lead": 2, "overtime_swap_interval": 4},
+ "economy": {
+  "starting_funds": 800,
+  "maximum_funds": 9000,
+  "win_reward": 3000,
+  "loss_base_reward": 1900,
+  "loss_streak_bonus": 500,
+  "maximum_loss_streak": 4,
+  "objective_bonus": 300,
+  "buy_cap": 4400,
+  "eco_threshold": 2000
+ },
+ "round_end_reasons": ["Elimination", "BombDetonated", "BombDefused", "TimeExpired"],
+ "elimination_rule": "An elimination ends the round unless the device is planted and the attackers were eliminated (DemolitionRoundRules.EliminationEndsRound)."
+}

@@ -170,8 +170,8 @@ assets = {
 cat = {
  "schema": "gdl.catalog/1",
  "library": "Game-Development-Library",
- "version": "1.0.0",
- "generated": "2026-12-25",
+ "version": "1.1.0",
+ "generated": "2026-12-26",
  "index": "MASTER_INDEX.md",
  "source": XON_SRC,
  "license": "GPL-3.0-or-later",
@@ -204,6 +204,106 @@ cat = {
  "tools": [{"file": "Tools/xonotic_extract.py", "role": "extract data + assets from a Xonotic data checkout"},
            {"file": "Tools/model2gltf.py", "role": "MD3/IQM -> GLB converter with skins and DarkPlaces framegroups"},
            {"file": "Tools/make_catalog.py", "role": "regenerates catalog.json"}],
+}
+
+
+# =============================================================================
+# Multi-game metadata (added by the Operation Steel Tide integration, 2026-12-26)
+# =============================================================================
+SCOPE_BY_ID = {"combatant": "extended-shared", "weapon_db": "extended-shared", "audio": "extended-shared",
+               "movement": "shared-resource"}
+for _c in comps:
+    _c["scope"] = SCOPE_BY_ID.get(_c["id"], "xonotic-specific")
+    _c["games"] = ["Xonotic"] + (["OperationSteelTide"] if _c["scope"] in ("extended-shared", "shared-resource") else [])
+    if _c["id"] == "combatant":
+        _c["multi_game_note"] = "added ARMOR_MODEL_FLAT + set_flat_armor (durability) for Operation Steel Tide; default percentage model unchanged"
+    if _c["id"] == "weapon_db":
+        _c["multi_game_note"] = "added add_library(library, path) for namespaced second-game weapon data; default database unchanged"
+    if _c["id"] == "audio":
+        _c["multi_game_note"] = "added named sound libraries (register_library / set_library); default xonotic library unchanged"
+    if _c["id"] == "movement":
+        _c["multi_game_note"] = "GdlMoveParams carries tactical values from the OST adapter; code unchanged"
+
+
+def S(cid, name, cat, summary, how, files, deps, usage, suites, checks):
+    return {
+        "id": cid, "name": name, "category": cat, "version": "1.1.0", "status": "tested", "scope": "shared",
+        "games": ["OperationSteelTide"],
+        "summary": summary, "how_it_works": how, "files": files, "dependencies": deps,
+        "source": {"project": "Shared (multi-game)", "license": "GPL-3.0-or-later (GDL)",
+                   "origin": "new game-neutral shared system created during the Operation Steel Tide integration"},
+        "godot": {"import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)", "usage": usage},
+        "tests": {"suite": suites, "checks": checks, "result": "pass in Godot 4.8 headless (Tests/Shared/last_run.log, Tests/OperationSteelTide/last_run.log)"},
+    }
+
+comps.extend([
+ S("mission_state", "Mission state machine", "Shared / Core",
+   "Ordered-objective mission state machine with a timed deployment phase, protection, contact, combat, extraction and result.",
+   "GdlMissionState (RefCounted): configure(objectives, opts) copies {id, text} objectives; start() arms the deployment timer; tick(dt) counts down; exit_deployment_zone() -> INFILTRATION; report_gunshot() -> CONTACT + signal; raise_alarm() -> COMBAT; advance_objective() walks the objectives and switches to EXTRACTION after the last one; complete(success) -> COMPLETE/FAILED (first call wins); apply_network_state() copies host state; signals phase_changed, objective_changed, gunshot, finished.",
+   ["Shared/Core/gdl_mission_state.gd"], [],
+   ["var m := GdlMissionState.new(); m.configure([{\"id\": \"relay\", \"text\": \"DISABLE THE RELAY\"}]); m.start()", "m.tick(0.5); m.exit_deployment_zone(); m.report_gunshot(pos, 42.0)", "m.advance_objective(); m.complete(true)", "Operation Steel Tide preset: GdlOstAdapter.mission_state()"],
+   ["shared/mission", "ost/rules"], 21),
+ S("progression", "Extraction progression wallet", "Shared / Core",
+   "Credits, lifetime extracted value, successful extractions, deployment count and reputation points with a data-driven level curve and atomic save.",
+   "GdlProgression (RefCounted): configure({starting_credits, max_level, curve_factor, curve_exponent}); points_for_level(level) = factor * (level-1)^exponent; level_for_points(); level(); can_afford(); spend(cost) increments deployment_count; credit_extraction(value); to_dict/from_dict (clamps negatives); save(path) writes <path>.tmp and renames it; static load_from(path, cfg) returns a fresh profile for missing/corrupt files; extras dictionary keeps game fields.",
+   ["Shared/Core/gdl_progression.gd"], [],
+   ["var p := GdlProgression.new(); p.configure({\"starting_credits\": 18000, \"max_level\": 12, \"curve_factor\": 4000, \"curve_exponent\": 2})", "p.spend(4200); p.credit_extraction(2450)", "p.save(\"user://profile.json\"); var q := GdlProgression.load_from(\"user://profile.json\")"],
+   ["shared/progression", "ost/rules"], 19),
+ S("round_match", "Round-based match rules", "Shared / Core",
+   "Two-squad round match: rounds per half, win target, halftime swap, overtime lead and block swaps.",
+   "GdlRoundMatch (RefCounted): configure({rounds_per_half, wins_required, overtime_lead, overtime_swap_interval}); side_for_round(n) (attackers first half, defenders second half, overtime blocks swap); record_round(squad_a_won) returns {squad_a_won, winner_side, completed_rounds, score_a, score_b, side_swap, entered_overtime, complete}; a tied regulation score enters overtime; overtime ends when the lead reaches overtime_lead; apply_network_state() copies host score; signals round_recorded, match_complete.",
+   ["Shared/Core/gdl_round_match.gd"], [],
+   ["var m := GdlRoundMatch.new(); m.configure({\"rounds_per_half\": 12, \"wins_required\": 13, \"overtime_lead\": 2, \"overtime_swap_interval\": 4})", "var r := m.record_round(true)", "Operation Steel Tide preset: GdlOstAdapter.round_match()"],
+   ["shared/round_match", "ost/rules"], 13),
+ S("round_economy", "Squad round wallet", "Shared / Core",
+   "In-match wallet for round-based modes: win reward, loss streak growth, objective bonus, caps and buy/eco thresholds.",
+   "GdlRoundEconomy (RefCounted): configure({starting_funds, maximum_funds, win_reward, loss_base_reward, loss_streak_bonus, maximum_loss_streak, objective_bonus, buy_cap, eco_threshold}); record_round(won, objective_completed) pays and returns the reward; spend(amount) returns the amount spent; swap_with(other) exchanges wallets at halftime; apply_network_funds(); can_full_buy(); should_eco().",
+   ["Shared/Core/gdl_round_economy.gd"], [],
+   ["var e := GdlRoundEconomy.new(); e.configure({\"starting_funds\": 800, \"maximum_funds\": 9000, \"win_reward\": 3000, \"loss_base_reward\": 1900, \"loss_streak_bonus\": 500, \"maximum_loss_streak\": 4})", "e.record_round(false); e.spend(1200)", "Operation Steel Tide preset: GdlOstAdapter.round_economy()"],
+   ["shared/round_economy", "ost/rules"], 12),
+ S("item_inventory", "Capacity-limited item container", "Shared / Core",
+   "Slots, stacking, unit value and transfers for loot, backpack and stash systems.",
+   "GdlItemInventory (RefCounted): configure(capacity, stack_limit); add(item) returns stored units (tops up stacks, opens new slots, stops when full); remove(uid, qty); transfer_to(other, uid, qty); find_by_kind(kind); used_slots/free_slots/total_quantity/total_value; items are dictionaries {uid, kind, grade, quantity, unit_value, stackable}.",
+   ["Shared/Core/gdl_item_inventory.gd"], [],
+   ["var inv := GdlItemInventory.new(); inv.configure(8, 5)", "inv.add({\"kind\": \"medical\", \"grade\": 0, \"quantity\": 2, \"unit_value\": 75, \"stackable\": true})", "inv.total_value()"],
+   ["shared/inventory", "ost/items"], 12),
+ S("weapon_build", "Weapon platform + attachments builder", "Shared / Combat",
+   "Computes effective weapon stats from a base platform, one attachment per slot and a modifier catalogue with clamps.",
+   "GdlWeaponBuild (RefCounted): configure(base_stats, attachment_catalog, attachments, clamps); equip(slot, id)/unequip(slot); stats() applies damage_add, range_add, recoil_multiplier, handling_add, fire_interval_multiplier, magazine_add, sound_multiplier then clamps (min_damage 8, min_range 25, min_recoil 0.45, handling 0.35..1.25, min_fire_interval 0.065, min_magazine 1, min_sound_radius 12 by default); visual_scale() is the product of attachment visual scales.",
+   ["Shared/Combat/gdl_weapon_build.gd"], [],
+   ["var b := GdlWeaponBuild.new(); b.configure(base_stats, catalog, {\"Optic\": \"optic_scope\"})", "b.stats()", "Operation Steel Tide data: GdlOstAdapter.weapon_build(\"m4a1\", {...})"],
+   ["shared/weapon_build", "ost/weapons"], 18),
+])
+
+cat["games"] = {
+ "Xonotic": {
+  "role": "first source", "license": "GPL-3.0-or-later", "repository": "https://github.com/xonotic/xonotic",
+  "manifest": "Games/Xonotic/Manifest/xonotic_manifest.json", "readme": "Games/Xonotic/README.md",
+  "tests": ["Tests/run_tests.gd", "Tests/check_scripts.gd", "Tests/check_assets.gd"], "demo": "Examples/demo_arena/demo_arena.tscn",
+  "folders_moved": False, "note": "all original folders and res:// paths kept; demo_arena and the 208-check suite stay in place"},
+ "OperationSteelTide": {
+  "role": "second source (multi-game integration)", "license": "MIT (code); assets carry their own licenses",
+  "repository": "https://github.com/AetherRadar/operation-steel-tide", "commit": "d6a33b932e00fb9016dea407eca3f909aeaf2dcb",
+  "language": "C# (Godot 4.6 Mono, .NET 8) + Go backend; not merged into the GDL project",
+  "package": "Games/OperationSteelTide/", "manifest": "Games/OperationSteelTide/Manifest/operation_steel_tide_manifest.json",
+  "asset_manifest": "Games/OperationSteelTide/Manifest/asset_manifest.json", "adapter": "Games/OperationSteelTide/Adapters/gdl_ost_adapter.gd",
+  "demo": "Examples/operation_steel_tide_demo/operation_steel_tide_demo.tscn", "tests": ["Tests/Shared/run_shared_tests.gd", "Tests/OperationSteelTide/run_ost_tests.gd"],
+  "report": "Documentation/OPERATION_STEEL_TIDE_INTEGRATION.md", "systems_study": "Games/OperationSteelTide/Documentation/SYSTEMS.md",
+  "assets_copied": 41, "assets_copied_bytes": 8104256,
+  "decisions": {"REUSE": 3, "EXTEND": 3, "NEW": 5, "GAME_SPECIFIC": 22},
+  "tests_result": {"shared_suite": {"passed": 129, "failed": 0, "log": "Tests/Shared/last_run.log"},
+                   "ost_suite": {"passed": 107, "failed": 0, "log": "Tests/OperationSteelTide/last_run.log"},
+                   "upstream_dotnet_build": "0 warnings, 0 errors", "upstream_diagnostics_run": "--validate-demolition-rules PASS valid=True"}},
+}
+cat["multi_game"] = {
+ "layout": {"Shared": "game-neutral systems", "Games/<Game>/": "game package (Data, Adapters, Manifest, Documentation, Integration, Assets)",
+            "Examples/": "one demo per game", "Tests/": "Shared, Xonotic (original suite in Tests/), OperationSteelTide"},
+ "rules": ["Shared/ never references a game package", "game data lives in Games/<Game>/Data as JSON with a source block",
+           "existing Xonotic folders are not moved (res:// paths stay valid)", "one GDL project.godot; game projects keep their own settings",
+           "assets are copied only with clear redistribution rights, everything else is referenced by path + SHA-256 in a manifest"],
+ "shared_systems": ["mission_state", "progression", "round_match", "round_economy", "item_inventory", "weapon_build"],
+ "extended_systems": ["audio", "combatant", "weapon_db"],
+ "tools": ["Tools/ost_import_manifest.py", "Tools/ost_verify_sources.py"],
 }
 
 out = os.path.join(ROOT, "catalog.json")
