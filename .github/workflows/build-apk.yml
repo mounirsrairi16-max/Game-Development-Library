@@ -17,6 +17,14 @@ jobs:
       - name: Install fontconfig
         run: apt-get update && apt-get install -y fontconfig > /dev/null 2>&1
 
+      - name: Install Android build-tools 36.1.0
+        run: |
+          export ANDROID_HOME=/usr/lib/android-sdk
+          export ANDROID_SDK_ROOT=/usr/lib/android-sdk
+          yes | $ANDROID_HOME/cmdline-tools/cmdline-tools/bin/sdkmanager --licenses > /dev/null 2>&1 || true
+          $ANDROID_HOME/cmdline-tools/cmdline-tools/bin/sdkmanager "build-tools;36.1.0" "platforms;android-36" 2>&1 || echo "SDKMANAGER_ERROR=$?"
+          ls $ANDROID_HOME/build-tools/ 2>&1
+
       - name: Setup environment
         run: |
           echo "HOME=/root" >> $GITHUB_ENV
