@@ -14,27 +14,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install fontconfig
-        run: apt-get update && apt-get install -y fontconfig > /dev/null 2>&1
-
-      - name: Export APK
+      - name: Diagnose environment
         run: |
-          set +e
-          mkdir -p build
-          godot --headless --export-release "Android" build/sci_fi_stealth.apk > /tmp/export.log 2>&1
-          EC=$?
-          echo "EXIT_CODE=$EC"
-          echo "=== ERROR LINES ==="
-          grep -i "error\|fail\|cannot\|invalid\|missing\|not found" /tmp/export.log | head -30
-          echo "=== LAST 10 LINES ==="
-          tail -10 /tmp/export.log
-          echo "=== APK CHECK ==="
-          if [ -f build/sci_fi_stealth.apk ]; then echo "APK_EXISTS=yes"; ls -la build/sci_fi_stealth.apk; else echo "APK_EXISTS=no"; fi
-          exit $EC
-
-      - name: Upload APK
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: sci-fi-stealth-apk
-          path: build/sci_fi_stealth.apk
+          echo "=== JAVA ==="
+          which java 2>&1 || echo "no java"
+          java -version 2>&1 || true
+          echo "JAVA_HOME=$JAVA_HOME"
+          ls /usr/lib/jvm/ 2>&1 || echo "no jvm dir"
+          echo "=== ANDROID SDK ==="
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls $ANDROID_HOME 2>&1 || echo "no android home"
+          ls $ANDROID_HOME/build-tools/ 2>&1 || echo "no build-tools"
+          echo "=== GODOT ==="
+          which godot 2>&1 || echo "no godot"
+          godot --version 2>&1 || true
+          echo "=== EXPORT TEMPLATES ==="
+          find / -name "android_release.apk" 2>/dev/null || echo "no android_release.apk found"
+          find / -path "*export_templates*" -name "*.apk" 2>/dev/null | head -10
+          echo "=== KEYSTORE ==="
+          find / -name "*.keystore" 2>/dev/null | head -5
+          find / -name "*.jks" 2>/dev/null | head -5
