@@ -47,15 +47,7 @@ jobs:
       - name: Configure Godot Android SDK path
         run: |
           mkdir -p ~/.config/godot
-          cat > ~/.config/godot/editor_settings-4.tres << 'EOF'
-[gd_resource type="EditorSettings" load_steps=2 format=3]
-
-[resource]
-export/android/android_sdk_path = "/usr/lib/android-sdk"
-export/android/debug_keystore = "/home/runner/.android/debug.keystore"
-export/android/debug_keystore_user = "androiddebugkey"
-export/android/debug_keystore_pass = "android"
-EOF
+          printf '%s\n' '[gd_resource type="EditorSettings" load_steps=2 format=3]' '' '[resource]' 'export/android/android_sdk_path = "/usr/lib/android-sdk"' 'export/android/debug_keystore = "/home/runner/.android/debug.keystore"' 'export/android/debug_keystore_user = "androiddebugkey"' 'export/android/debug_keystore_pass = "android"' > ~/.config/godot/editor_settings-4.tres
           echo "=== Editor settings ==="
           cat ~/.config/godot/editor_settings-4.tres
 
