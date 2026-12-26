@@ -1,0 +1,71 @@
+{
+ "schema": "gdl.ost.progression/1",
+ "source": {
+  "game": "Operation Steel Tide",
+  "repository": "https://github.com/AetherRadar/operation-steel-tide",
+  "commit": "d6a33b932e00fb9016dea407eca3f909aeaf2dcb",
+  "file": "csharp/OperatorProgression.cs",
+  "symbols": ["OperatorProfileData", "OperatorReputation", "DeploymentCatalog", "ThreatLevels", "OperatorProfileStore", "DeploymentAccessPolicy"],
+  "license": "MIT (project-authored code)",
+  "note": "The generic wallet/curve rules are implemented in Shared/Core/gdl_progression.gd. The offer catalogue, prices and level gates below are Operation Steel Tide data and stay in its package."
+ },
+ "profile": {
+  "starting_credits": 18000,
+  "save_file": "user://operator_profile.json",
+  "defaults": {"last_weapon_id": "m3a1", "last_armor_id": "patrol", "last_ammo_grade": "common", "last_ammo_quantity": 60},
+  "reputation_restrictions_enabled": false
+ },
+ "reputation": {
+  "max_level": 12,
+  "curve": {"factor": 4000, "exponent": 2, "formula": "points(level) = factor * (level - 1) ^ exponent"},
+  "perks": {"smoke_grenade_level": 3, "reserve_ammo_level": 5, "armor_plate_level": 7, "reserve_ammo_bonus": 30},
+  "required_levels": {
+   "weapons": {"scarl": 2, "m24": 3},
+   "armor": {"heavy": 3, "nvg": 2},
+   "ammo_grades": {"common": 1, "uncommon": 1, "rare": 2, "epic": 4, "legendary": 6},
+   "maps": {"orbital_complex": 3, "blackwater_refinery": 2}
+  }
+ },
+ "deployment": {
+  "weapons": [
+   {"id": "none", "platform": null, "build_tier": 0, "price": 0, "reserve_ammo": 0, "included_common_ammo": 0, "name": "SCAVENGER / KNIFE ONLY"},
+   {"id": "m3a1", "platform": "m3a1", "build_tier": 0, "price": 0, "reserve_ammo": 60, "included_common_ammo": 60, "name": "SMG-45 RECRUIT"},
+   {"id": "m4a1", "platform": "m4a1", "build_tier": 1, "price": 4200, "reserve_ammo": 90, "included_common_ammo": 0, "name": "M4A1 ASSAULT"},
+   {"id": "ak74", "platform": "ak74", "build_tier": 1, "price": 3900, "reserve_ammo": 90, "included_common_ammo": 0, "name": "AK-47 ASSAULT"},
+   {"id": "scarl", "platform": "scarl", "build_tier": 2, "price": 6200, "reserve_ammo": 60, "included_common_ammo": 0, "name": "SCAR-L SPECIALIST"},
+   {"id": "mp5a5", "platform": "mp5a5", "build_tier": 1, "price": 3600, "reserve_ammo": 120, "included_common_ammo": 0, "name": "MP5A5 CQB"},
+   {"id": "m24", "platform": "m24", "build_tier": 2, "price": 7800, "reserve_ammo": 60, "included_common_ammo": 0, "name": "M24 PRECISION"}
+  ],
+  "armor_kits": [
+   {"id": "patrol", "helmet": "helmet_patrol", "body_armor": "armor_patrol", "backpack": "pack_sling", "price": 0, "name": "PATROL STARTER KIT"},
+   {"id": "standard", "helmet": "helmet_light", "body_armor": "armor_carrier", "backpack": "pack_assault", "price": 1600, "name": "STANDARD FIELD KIT"},
+   {"id": "heavy", "helmet": "helmet_heavy", "body_armor": "armor_heavy", "backpack": "pack_heavy", "price": 3800, "name": "HEAVY ASSAULT KIT"},
+   {"id": "nvg", "helmet": "helmet_nvg", "body_armor": "armor_carrier", "backpack": "pack_assault", "price": 2600, "name": "NIGHT OPS KIT"}
+  ],
+  "presets": [
+   {"id": "scavenger", "weapon": "none", "armor": "patrol", "ammo_grade": "common", "ammo_quantity": 0, "name": "SCAVENGER"},
+   {"id": "recruit", "weapon": "m3a1", "armor": "patrol", "ammo_grade": "common", "ammo_quantity": 60, "name": "RECRUIT"},
+   {"id": "assault", "weapon": "m4a1", "armor": "standard", "ammo_grade": "uncommon", "ammo_quantity": 90, "name": "ASSAULT"},
+   {"id": "breacher", "weapon": "mp5a5", "armor": "heavy", "ammo_grade": "rare", "ammo_quantity": 120, "name": "BREACHER"},
+   {"id": "overwatch", "weapon": "m24", "armor": "standard", "ammo_grade": "epic", "ammo_quantity": 60, "name": "OVERWATCH"}
+  ],
+  "ammo_packs": [30, 60, 90, 180]
+ },
+ "ammo_pricing": {
+  "base_by_grade": {"common": 450, "uncommon": 900, "rare": 1800, "epic": 3300, "legendary": 5600},
+  "caliber_multiplier": {"rifle": 1.0, "sniper": 1.35, "smg": 0.8, "magnum338": 2.1, "pistol": 0.9},
+  "reference_quantity": 90.0,
+  "rounding": 50,
+  "minimum": 50,
+  "common_ammo_included_per_weapon": true,
+  "note": "price = base * quantity / reference_quantity * caliber_multiplier, rounded to the nearest 50 (away from zero), minimum 50; Common grade bills only quantity above the offer's included_common_ammo."
+ },
+ "threat_levels": {
+  "order": ["standard", "elevated", "maximum"],
+  "detection_multiplier_per_level": 0.16,
+  "accuracy_bonus_per_level": 0.05,
+  "reinforcement_threshold_shift_per_level": -8,
+  "payout_multiplier_per_level": 0.2,
+  "required_reputation_levels": [1, 2, 4]
+ }
+}

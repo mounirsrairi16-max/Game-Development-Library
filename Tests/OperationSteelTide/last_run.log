@@ -1,0 +1,117 @@
+libfontconfig.so.1: cannot open shared object file: No such file or directory
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+=== GDL OST TEST SUITE START ===
+PASS [ost/data] data file present: weapons.json 
+PASS [ost/data] data file present: progression.json 
+PASS [ost/data] data file present: items.json 
+PASS [ost/data] data file present: movement.json 
+PASS [ost/data] data file present: demolition.json 
+PASS [ost/data] data file present: mission.json 
+PASS [ost/data] data file present: input_actions.json 
+PASS [ost/data] weapons.json schema gdl.ost.weapons/1
+PASS [ost/data] weapons.json records the upstream commit 
+PASS [ost/data] 13 weapon platforms n=13
+PASS [ost/data] 16 attachments n=16
+PASS [ost/data] every attachment has a valid slot 
+PASS [ost/data] 41 OST input actions documented n=41
+PASS [ost/data] OST action names do not collide with the gdl_* action map 
+PASS [ost/data] Xonotic input map still registers 
+PASS [ost/data] library action map does not overwrite OST action names 
+PASS [ost/weapons] M4A1 base stats: 31 dmg, 125 m, 30 rounds { "damage": 31.0, "effective_range": 125.0, "recoil": 1.0, "handling": 0.94, "fire_interval": 0.092, "magazine_size": 30, "sound_radius": 42.0 }
+PASS [ost/weapons] M4A1 interval 0.092 s, report radius 42 m 
+PASS [ost/weapons] unknown platform has no base stats 
+PASS [ost/weapons] attachments: 31 + 3 - 1 = 33 damage 33.0
+PASS [ost/weapons] attachments: 125 + 6 + 38 + 12 = 181 range 181.0
+PASS [ost/weapons] attachments: recoil 1.0 * 0.91 * 0.92 = 0.8372 0.8372
+PASS [ost/weapons] attachments: handling 0.94 - 0.02 - 0.12 - 0.06 = 0.74 0.74
+PASS [ost/weapons] attachments: report radius 42 * 0.55 = 23.1 23.1
+PASS [ost/weapons] AK-47: extended magazine 45, recoil 1.22 * 1.04 * 0.82 = 1.0404 mag=45 recoil=1.0404
+PASS [ost/weapons] unknown platform build is null 
+PASS [ost/weapons] weapon_def m24 ost:m24
+PASS [ost/weapons] weapon_def extra: fixed scope, sniper caliber 
+PASS [ost/weapons] weapon_def primary carries the OST damage 96.0
+PASS [ost/weapons] adapter weapon_db holds 13 namespaced OST weapons 13
+PASS [ost/weapons] shared Xonotic weapon database unchanged 
+PASS [ost/weapons] movement profile: walk 5.6, gravity 22, jump 6.8 5.60/22.00/6.80
+PASS [ost/weapons] movement profile: crouch ratio and step 0.28 0.5536/0.280
+PASS [ost/items] 13 equipment definitions 13
+PASS [ost/items] plate carrier: 0.54 protection, 100 durability { "name": "Plate carrier", "slot": "BodyArmor", "protection": 0.54, "max_durability": 100.0, "capacity_bonus": 0.0 }
+PASS [ost/items] unknown gear is empty 
+PASS [ost/items] backpack capacity: base 8 + 6 / + 10 / + 0 
+PASS [ost/items] loot grade indexes 
+PASS [ost/items] armor plate repair fractions 
+PASS [ost/items] ammo: uncommon rifle 90 = 900 900
+PASS [ost/items] ammo: common bills only 30 rounds above the included 60 = 150 150
+PASS [ost/items] ammo: epic .338 60 rounds = 4600 (rounded to 50) 4600
+PASS [ost/items] ammo: rare SMG 30 rounds = 500 500
+PASS [ost/items] no billable rounds -> 0 
+PASS [ost/items] apply_armor_model accepts a gear id 
+PASS [ost/items] plate carrier on GdlCombatant: meter 100, durability 100, protection 0.54 armor=100.0
+PASS [ost/items] first hit 100 -> 46 health, durability 42, armor 42 { "health": 46.0, "armor": 54.0, "killed": false, "ignored": false, "durability": 42.0 }
+PASS [ost/items] unknown gear is rejected 
+PASS [ost/items] no body armor gives no protection 
+PASS [ost/items] unarmored hit does full damage { "health": 20.0, "armor": 0.0, "killed": false, "ignored": false, "durability": 0.0 }
+PASS [ost/rules] mission preset: two offline objectives [{ "id": "", "text": "DISABLE THE COMMUNICATIONS RELAY" }, { "id": "", "text": "RECOVER THE SHIPPING MANIFEST" }]
+PASS [ost/rules] mission preset: 12 s spawn protection 12.0
+PASS [ost/rules] deployment timer counts 12 -> 8 8.0
+PASS [ost/rules] mission: INFILTRATION after leaving the zone INFILTRATION
+PASS [ost/rules] mission: both objectives done -> EXTRACTION EXTRACTION
+PASS [ost/rules] mission: COMPLETE COMPLETE
+PASS [ost/rules] mission preset accepts an override 3.0
+PASS [ost/rules] demolition preset MR12 configured 
+PASS [ost/rules] demolition match completes at 13 wins 13-4 in 17 rounds
+PASS [ost/rules] economy preset configured 
+PASS [ost/rules] first lost round: 1900 -> 2700 2700
+PASS [ost/rules] won round: +3000 -> 5700 5700
+PASS [ost/rules] 5700 funds can full buy and should not eco 
+PASS [ost/rules] progression preset: 18000 credits, level curve 4000*(L-1)^2, max 12 
+PASS [ost/rules] buy M4A1 assault 4200 -> 13800 13800
+PASS [ost/rules] bank 2450 extracted value -> 16250, still level 1 16250 L1
+PASS [ost/rules] 4000 reputation points -> level 2 
+PASS [ost/rules] OST profile save user://gdl_ost_test_profile.json
+PASS [ost/rules] OST profile loads with the same curve and wallet credits=16250 L2
+PASS [ost/audio] OST audio library indexes 40 sound files (13 platforms x 3 reports + opening music) n=40
+PASS [ost/audio] registering OST audio does not switch the active library xonotic
+PASS [ost/audio] Xonotic library untouched 182
+PASS [ost/audio] select OST library 
+PASS [ost/audio] OST weapon reports and music resolve 
+PASS [ost/audio] OST report plays through the shared pool 
+PASS [ost/audio] OST music plays as a loop 
+PASS [ost/audio] Xonotic sound names do not leak into the OST library 
+PASS [ost/audio] switching back restores the Xonotic library without mixing names 
+PASS [ost/audio] Xonotic sound still plays after the OST round trip played=3
+PASS [ost/manifest] asset manifest schema gdl.ost.asset_manifest/1
+PASS [ost/manifest] 712 upstream assets classified n=712
+PASS [ost/manifest] 41 copied audio files listed n=41
+PASS [ost/manifest] every copied asset exists []
+PASS [ost/manifest] every copied asset matches its SHA-256 []
+PASS [ost/manifest] referenced assets carry a reason and no local copy []
+PASS [ost/manifest] copied set = 39 weapon reports + 1 music + 1 readme { "documentation": 1, "audio/music": 1, "audio/weapon": 39 }
+PASS [ost/manifest] attribution notice present 
+PASS [ost/manifest] every copied asset has a CC0 or MIT license note 
+PASS [ost/manifest] system manifest schema gdl.ost.system_manifest/1
+PASS [ost/manifest] system manifest lists the 33 studied OST systems n=33
+PASS [ost/non_regression] new combatant still defaults to the Xonotic percentage armor model 
+PASS [ost/non_regression] Xonotic damage path unchanged { "health": 40.0, "armor": 0.0, "killed": false, "ignored": false }
+PASS [ost/non_regression] Xonotic weapon data unchanged 
+PASS [ost/non_regression] Xonotic movement profile unchanged 
+PASS [ost/demo] demo scene loads 
+OST_DEMO_DONE { "phases": ["DEPLOYMENT", "INFILTRATION", "CONTACT", "COMBAT", "EXTRACTION", "COMPLETE"], "loadout_cost": 6700, "credits_after_extraction": 13750, "reputation_level": 1, "base_damage": 31.0, "build_damage": 33.0, "build_magazine": 45, "armor_first_hit_health": 46.0, "armor_second_hit_health": 24.0376, "backpack_slots": 14, "backpack_value": 625, "rounds_played": 19, "round_winner": "attackers", "economy_funds": 3200, "audio_played": true, "audio_library_sounds": 40, "walk_speed": 5.6, "gravity": 22.0 }
+PASS [ost/demo] demo _ready() ran the automated example 
+PASS [ost/demo] demo mission visits all phases in order ["DEPLOYMENT", "INFILTRATION", "CONTACT", "COMBAT", "EXTRACTION", "COMPLETE"]
+PASS [ost/demo] demo loadout cost 4200 + 1600 + 900 = 6700 6700
+PASS [ost/demo] demo wallet: 18000 - 6700 + 2450 = 13750 13750
+PASS [ost/demo] demo weapon build: 31 -> 33 damage, 45 rounds 31.0 -> 33.0, 45
+PASS [ost/demo] demo armor: 46 then 24.0376 health damage 46.0 / 24.0376
+PASS [ost/demo] demo backpack: 14 slots, value 625 14 slots, 625
+PASS [ost/demo] demo demolition: attackers reach 13 wins in round 19 19 rounds, winner=attackers
+PASS [ost/demo] demo economy: 800 + 1900 + 2400 - 1900 = 3200 3200
+PASS [ost/demo] demo audio: OST library registered and played sounds=40
+PASS [ost/demo] demo movement profile applied 
+PASS [ost/demo] repeated run gives the same result and keeps one audio manager children=1/1
+=== GDL OST TEST SUITE RESULT: passed=107 failed=0 time=0.3s ===
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

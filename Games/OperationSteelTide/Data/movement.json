@@ -1,0 +1,19 @@
+{
+ "schema": "gdl.ost.movement/1",
+ "source": {
+  "game": "Operation Steel Tide",
+  "repository": "https://github.com/AetherRadar/operation-steel-tide",
+  "commit": "d6a33b932e00fb9016dea407eca3f909aeaf2dcb",
+  "files": ["csharp/TacticalPlayer.cs", "csharp/TacticalPlayer.Traversal.cs", "csharp/TacticalPlayer.MovementInput.cs"],
+  "license": "MIT (project-authored code)",
+  "note": "Tactical locomotion constants. The Xonotic-style air strafing / bunny movement of GdlPlayerMovement is not used by this game; these values feed GdlMoveParams for ground movement only (walk, crouch multiplier, jump, gravity, step)."
+ },
+ "speeds_mps": {"walk": 5.6, "sprint": 8.8, "crouch": 3.1, "prone": 1.65, "ladder_climb": 2.85},
+ "gravity": 22.0,
+ "jump_velocity": 6.8,
+ "step_height": 0.28,
+ "reload_duration": 2.45,
+ "max_armor_plates": 3,
+ "stamina": {"max": 100.0, "sprint_drain_per_second": 21.0, "recovery_per_second": 14.0, "recovery_threshold": 28.0, "recovery_delay": 0.8},
+ "vault": {"min_height": 0.3, "max_height": 1.1, "reach": 0.95, "duration_min": 0.54, "duration_max": 0.78}
+}

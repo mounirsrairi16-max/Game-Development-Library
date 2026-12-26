@@ -1,0 +1,20 @@
+{
+ "schema": "gdl.ost.input_actions/1",
+ "source": {
+  "game": "Operation Steel Tide",
+  "repository": "https://github.com/AetherRadar/operation-steel-tide",
+  "commit": "d6a33b932e00fb9016dea407eca3f909aeaf2dcb",
+  "files": ["csharp/GameInputActions.cs", "project.godot"],
+  "license": "MIT (project-authored code)",
+  "note": "Input action names owned by Operation Steel Tide (project.godot [input]). They are separate from the gdl_* actions created by GdlXonoticAdapter.register_input_map(); no action name is shared or overwritten."
+ },
+ "actions": [
+  "aim", "crouch", "fire", "interact", "inventory", "jump", "lean_left", "lean_right", "medical_wheel",
+  "move_backward", "move_forward", "move_left", "move_right", "prone", "reload", "sprint",
+  "squad_follow", "squad_focus", "squad_hold", "squad_hold_fire", "squad_move", "squad_smoke",
+  "throw_grenade", "toggle_fire_mode", "toggle_flashlight", "toggle_nvg", "use_class_skill", "use_plate",
+  "weapon_cycle", "weapon_attachment_cycle", "weapon_attachment_cycle_barrel", "weapon_attachment_cycle_muzzle",
+  "weapon_attachment_cycle_grip", "weapon_attachment_cycle_stock", "weapon_attachment_cycle_magazine",
+  "weapon_grenade", "weapon_melee", "weapon_primary", "weapon_secondary", "weapon_sidearm", "weapon_utility"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "schema": "gdl.ost.items/1",
+ "source": {
+  "game": "Operation Steel Tide",
+  "repository": "https://github.com/AetherRadar/operation-steel-tide",
+  "commit": "d6a33b932e00fb9016dea407eca3f909aeaf2dcb",
+  "files": ["csharp/WeaponSystem.cs", "csharp/MedicalSystem.cs"],
+  "symbols": ["LootGrade", "LootGrades", "LootItemKind", "EquipmentSlot", "EquipmentCatalog", "MedicalItemKind", "MedicalItems", "ArmorPlateSupplies"],
+  "license": "MIT (project-authored code)"
+ },
+ "loot_grades": [
+  {"id": "common", "index": 0, "base_value": 40, "glow": [0.72, 0.76, 0.74]},
+  {"id": "uncommon", "index": 1, "base_value": 120, "glow": [0.28, 0.92, 0.42]},
+  {"id": "rare", "index": 2, "base_value": 320, "glow": [0.28, 0.55, 1.0]},
+  {"id": "epic", "index": 3, "base_value": 780, "glow": [0.72, 0.32, 1.0]},
+  {"id": "legendary", "index": 4, "base_value": 1600, "glow": [1.0, 0.62, 0.12]}
+ ],
+ "loot_item_kinds": ["Weapon", "Attachment", "Ammunition", "ArmorPlate", "Equipment", "KnifeSkin", "Medical", "Valuable"],
+ "loot_item_value_bonus": {
+  "weapon": "base + grade * 180 + 200",
+  "attachment": "base + 60",
+  "equipment": "base + 90",
+  "armor_plate": "35 + grade * 25",
+  "ammunition": "2 + grade",
+  "knife_skin": "base + 140",
+  "medical": "medical unit_value + grade * 30",
+  "valuable": "valuable base_value + base",
+  "note": "base is the loot grade base_value; the generic stack value is unit_value * max(1, quantity)."
+ },
+ "equipment": {
+  "slots": ["Helmet", "BodyArmor", "Backpack"],
+  "definitions": {
+   "helmet_none": {"name": "No helmet", "slot": "Helmet", "protection": 0.0, "max_durability": 0.0, "capacity_bonus": 0},
+   "armor_none": {"name": "No body armor", "slot": "BodyArmor", "protection": 0.0, "max_durability": 0.0, "capacity_bonus": 0},
+   "pack_none": {"name": "No backpack", "slot": "Backpack", "protection": 0.0, "max_durability": 0.0, "capacity_bonus": 0},
+   "helmet_patrol": {"name": "Patrol protection cap", "slot": "Helmet", "protection": 0.16, "max_durability": 32.0, "capacity_bonus": 0},
+   "armor_patrol": {"name": "Soft patrol vest", "slot": "BodyArmor", "protection": 0.28, "max_durability": 55.0, "capacity_bonus": 0},
+   "pack_sling": {"name": "Sling field pack", "slot": "Backpack", "protection": 0.0, "max_durability": 42.0, "capacity_bonus": 3},
+   "helmet_light": {"name": "Light combat helmet", "slot": "Helmet", "protection": 0.38, "max_durability": 55.0, "capacity_bonus": 0},
+   "helmet_heavy": {"name": "Heavy composite helmet", "slot": "Helmet", "protection": 0.58, "max_durability": 85.0, "capacity_bonus": 0},
+   "helmet_nvg": {"name": "NVG tactical helmet", "slot": "Helmet", "protection": 0.45, "max_durability": 72.0, "capacity_bonus": 0},
+   "armor_carrier": {"name": "Plate carrier", "slot": "BodyArmor", "protection": 0.54, "max_durability": 100.0, "capacity_bonus": 0},
+   "armor_heavy": {"name": "Heavy assault armor", "slot": "BodyArmor", "protection": 0.68, "max_durability": 125.0, "capacity_bonus": 0},
+   "pack_assault": {"name": "Assault backpack", "slot": "Backpack", "protection": 0.0, "max_durability": 80.0, "capacity_bonus": 6},
+   "pack_heavy": {"name": "Heavy expedition pack", "slot": "Backpack", "protection": 0.0, "max_durability": 110.0, "capacity_bonus": 10}
+  }
+ },
+ "armor_model": {
+  "durability_min_factor": 0.55,
+  "durability_loss_per_damage": 0.58,
+  "armor_meter_max": 100.0,
+  "note": "Effective protection = protection * lerp(0.55, 1.0, durability / max_durability); health damage = damage * (1 - effective protection); durability drops by damage * 0.58 (TacticalPlayer.ApplyProtection)."
+ },
+ "medical_items": {
+  "bandage": {"name": "Hemostatic bandage", "use_duration": 1.15, "health_restore": 32.0, "unit_value": 75},
+  "field_medkit": {"name": "Field trauma kit", "use_duration": 2.35, "health_restore": 72.0, "unit_value": 180},
+  "adrenaline": {"name": "Adrenaline injector", "use_duration": 0.85, "health_restore": 12.0, "unit_value": 240, "stamina_boost_seconds": 14.0}
+ },
+ "armor_plate_repair_fraction": {"common": 0.26, "uncommon": 0.35, "rare": 0.46, "epic": 0.62, "legendary": 0.82}
+}
