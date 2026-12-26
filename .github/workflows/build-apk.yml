@@ -15,7 +15,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install fontconfig
-        run: apt-get update && apt-get install -y fontconfig
+        run: apt-get update && apt-get install -y fontconfig > /dev/null 2>&1
 
       - name: Export APK
         run: |
@@ -23,8 +23,8 @@ jobs:
           godot --headless --export-release "Android" build/sci_fi_stealth.apk > /tmp/export.log 2>&1
           EC=$?
           echo "EXIT_CODE=$EC"
-          echo "=== LAST 5 LINES ==="
-          tail -5 /tmp/export.log
+          echo "=== ERROR LINES ==="
+          grep -i "error\|ERROR\|fail\|FAIL" /tmp/export.log | head -20
           echo "=== APK CHECK ==="
           if [ -f build/sci_fi_stealth.apk ]; then echo "APK_EXISTS=yes"; ls -la build/sci_fi_stealth.apk; else echo "APK_EXISTS=no"; fi
           exit $EC
