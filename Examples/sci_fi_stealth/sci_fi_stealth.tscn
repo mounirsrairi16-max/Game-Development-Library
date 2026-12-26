@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://scifistealth01"]
+
+[ext_resource type="Script" path="res://Examples/sci_fi_stealth/sci_fi_stealth.gd" id="1_stealth"]
+
+[node name="SciFiStealth" type="Node3D"]
+script = ExtResource("1_stealth")
