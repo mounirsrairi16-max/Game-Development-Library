@@ -8,18 +8,11 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.8
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Godot
-        uses: chickensoft-games/setup-godot@v2
-        with:
-          version: 4.8.0
-          use-pre-release: false
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Export APK
         run: |
