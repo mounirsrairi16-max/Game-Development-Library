@@ -104,7 +104,7 @@ func has_weapon(weapon_id: String) -> bool:
 
 func select_weapon(weapon_id: String) -> bool:
 	if not owned.has(weapon_id):
-		return true
+		return false
 	if weapon_id == current_id:
 		return true
 	var def := db.get_def(weapon_id)
@@ -292,6 +292,8 @@ func _params(def: GdlWeaponDef, alt: bool) -> Dictionary:
 	if p.is_empty():
 		match def.id:
 			"machinegun":
+				if alt:
+					return {}
 				return {"damage": e.get("sustained_damage", 6.0), "spread": e.get("sustained_spread", 0.03),
 					"force": e.get("sustained_force", 0.05859), "refire": e.get("sustained_refire", 0.0625),
 					"ammo": e.get("sustained_ammo", 1.0), "solidpenetration": e.get("solidpenetration", 13.1),
@@ -317,6 +319,10 @@ func _params(def: GdlWeaponDef, alt: bool) -> Dictionary:
 					"force": e.get("flac_force", 1.5625), "lifetime": e.get("flac_lifetime", 0.1),
 					"refire": e.get("flac_refire", 0.1), "ammo": e.get("flac_ammo", 1.0),
 					"spread": e.get("flac_spread", 0.4)}
+			"blaster":
+				return {}
+			"shotgun":
+				return {}
 			"hook":
 				if alt:
 					return {}
