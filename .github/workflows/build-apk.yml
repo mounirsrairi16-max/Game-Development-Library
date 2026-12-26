@@ -19,11 +19,19 @@ jobs:
           export HOME=/root
           export ANDROID_HOME=/usr/lib/android-sdk
           yes | $ANDROID_HOME/cmdline-tools/cmdline-tools/bin/sdkmanager --licenses > /dev/null 2>&1 || true
-          $ANDROID_HOME/cmdline-tools/cmdline-tools/bin/sdkmanager "build-tools;36.1.0" "platforms;android-36" 2>&1 | tail -5
+          $ANDROID_HOME/cmdline-tools/cmdline-tools/bin/sdkmanager "build-tools;36.1.0" "platforms;android-36" 2>&1 | tail -3
           echo "=== BUILD TOOLS ==="
           ls $ANDROID_HOME/build-tools/
-          echo "=== PLATFORMS ==="
-          ls $ANDROID_HOME/platforms/
+
+      - name: Fix platform-tools location
+        run: |
+          export HOME=/root
+          export ANDROID_HOME=/usr/lib/android-sdk
+          if [ ! -d "$ANDROID_HOME/platform-tools" ] && [ -d "$ANDROID_HOME/platform-tools-2" ]; then
+            ln -s "$ANDROID_HOME/platform-tools-2" "$ANDROID_HOME/platform-tools"
+            echo "Created symlink"
+          fi
+          ls -la $ANDROID_HOME/platform-tools/ | head -5
 
       - name: Start ADB daemon
         run: |
@@ -37,11 +45,12 @@ jobs:
           set +e
           export HOME=/root
           mkdir -p build
-          godot --headless --export-release "Android" build/sci_fi_stealth.apk > /tmp/export.log 2>&1
+          godot --headless --export-debug "Android" build/sci_fi_stealth.apk > /tmp/export.log 2>&1
           EC=$?
           echo "EXIT_CODE=$EC"
-          grep -i "error\|fail\|cannot\|invalid\|missing\|not found\|unable" /tmp/export.log | head -20
-          tail -5 /tmp/export.log
+          echo "=== ERRORS ==="
+          grep -i "error" /tmp/export.log | head -20
+          echo "=== APK CHECK ==="
           if [ -f build/sci_fi_stealth.apk ]; then echo "APK_EXISTS=yes"; ls -la build/sci_fi_stealth.apk; else echo "APK_EXISTS=no"; fi
           exit $EC
 
