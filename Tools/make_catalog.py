@@ -170,7 +170,7 @@ assets = {
 cat = {
  "schema": "gdl.catalog/1",
  "library": "Game-Development-Library",
- "version": "1.1.0",
+ "version": "1.2.0",
  "generated": "2026-12-26",
  "index": "MASTER_INDEX.md",
  "source": XON_SRC,
@@ -199,7 +199,7 @@ cat = {
           "limits": "Documentation/06_ROADMAP_AND_LIMITS.md", "completeness": "Documentation/07_COMPLETENESS_AUDIT.md"},
  "components": comps,
  "assets": assets,
- "not_implemented": ["maps/environments (BSP)", "items/pickups", "menus", "network transport (ENet)", "HUD skin layout",
+ "not_implemented": ["maps/environments (BSP)", "items/pickups", "Xonotic-specific menu layout (shared menus exist: game_settings, menus_ui)", "network transport (ENet)", "HUD skin layout",
                      "Xonotic waypoint files", "per-weapon exotic secondary modes (fireball BFG, vortex charge, crylink link-join)"],
  "tools": [{"file": "Tools/xonotic_extract.py", "role": "extract data + assets from a Xonotic data checkout"},
            {"file": "Tools/model2gltf.py", "role": "MD3/IQM -> GLB converter with skins and DarkPlaces framegroups"},
@@ -274,6 +274,66 @@ comps.extend([
    ["var b := GdlWeaponBuild.new(); b.configure(base_stats, catalog, {\"Optic\": \"optic_scope\"})", "b.stats()", "Operation Steel Tide data: GdlOstAdapter.weapon_build(\"m4a1\", {...})"],
    ["shared/weapon_build", "ost/weapons"], 18),
 ])
+
+def CS(cid, name, cat_name, summary, how, files, deps, usage, suites, checks):
+    return {
+        "id": cid, "name": name, "category": cat_name, "version": "1.1.0", "status": "tested", "scope": "shared",
+        "games": ["all"],
+        "summary": summary, "how_it_works": how, "files": files, "dependencies": deps,
+        "source": {"project": "Shared (multi-game)", "license": "GPL-3.0-or-later (GDL)",
+                   "origin": "new game-neutral shared system, Cogito phase 1 (menus, settings, save/load); written from scratch for GDL after studying Cogito (MIT)"},
+        "godot": {"import": "copy the folder into a Godot 4 project (GDScript 4, no plugin needed)", "usage": usage},
+        "tests": {"suite": suites, "checks": checks, "result": "pass in Godot 4.8 headless (Tests/Shared/run_menu_save_tests.gd)"},
+    }
+
+comps.extend([
+ CS("game_settings", "User settings (gameplay / audio / video)", "Shared / Menus",
+   "Typed, clamped user settings stored in a ConfigFile: sensitivity, invert Y, toggle crouch, head bob, master/SFX/music volumes, fullscreen, window size, vsync, MSAA, UI scale.",
+   "GdlGameSettings (RefCounted): DEFAULTS + keys(); get_value/set_value (coerced and clamped, changed signal); load_settings/save_settings (ConfigFile section [options]); apply() pushes audio to the Master/SFX/Music buses (creates SFX and Music when missing) and display values to DisplayServer/RenderingServer; headless-safe; reset_to_defaults().",
+   ["Shared/Menus/gdl_game_settings.gd"], [],
+   ["var s := GdlGameSettings.new(); s.load_settings(); s.set_value(\"master_volume\", 0.5); s.apply(); s.save_settings()"],
+   ["menus/settings"], 26),
+ CS("input_bindings", "Rebindable input actions", "Shared / Menus",
+   "Keyboard, mouse and gamepad bindings for 15 game actions, serialized in the same ConfigFile as the options; rebinding resolves conflicts.",
+   "GdlInputBindings (RefCounted): DEFAULT_BINDINGS; apply() writes the InputMap actions (only its own actions, ui_* untouched); rebind(action, event) replaces the binding of the same device group (keyboard+mouse or gamepad) and removes the event from other actions; reset_action/reset_all; serialize/deserialize JSON; save(path)/load_from(path) share the [key_bindings] section; describe()/binding_text() for UI.",
+   ["Shared/Menus/gdl_input_bindings.gd"], ["Shared/Menus/gdl_game_settings.gd"],
+   ["var b := GdlInputBindings.new(); b.load_from(); b.rebind(\"jump\", event); b.save()"],
+   ["menus/bindings"], 30),
+ CS("save_manager", "Save slots manager", "Shared / Save",
+   "Named save slots with metadata, thumbnail, index and world persistence; JSON files, atomic writes, no game data.",
+   "GdlSaveManager (Node): one folder per slot under <save_dir>slots/<slot>/ with state.json, meta.json and optional thumbnail.png (320x180); save_slot(slot, state, thumbnail, extra_meta), load_slot, has_slot, slot_meta, slot_thumbnail, delete_slot, delete_all_slots, list_slots (save order), last_slot, free_slots/first_free_slot; writes go to a .tmp file then rename; invalid/corrupt slots are rejected; capture_persist(root)/restore_persist(root, data) save nodes in group gdl_persist (re-creates missing instances from their scene path).",
+   ["Shared/Save/gdl_save_manager.gd"], [],
+   ["var m := GdlSaveManager.new(\"user://saves/\"); m.save_slot(\"1\", {\"scene\": \"arena\", \"score\": 3}, thumb, {\"playtime\": 12.5})", "var state := m.load_slot(\"1\"); m.list_slots(); m.delete_slot(\"1\")"],
+   ["menus/save_manager"], 47),
+ CS("persist_node", "Persistent world object base", "Shared / Save",
+   "Base node for world objects whose state is saved and restored with the world.",
+   "GdlPersistNode (Node): joins group gdl_persist in _enter_tree; gdl_save_state()/gdl_load_state(data) delegate to _capture_state()/_restore_state(); default stores persist_data. Captured and restored by GdlSaveManager.capture_persist/restore_persist.",
+   ["Shared/Save/gdl_persist_node.gd"], ["Shared/Save/gdl_save_manager.gd"],
+   ["class MyDoor extends GdlPersistNode: func _capture_state() -> Dictionary: return {\"open\": open}"],
+   ["menus/persist"], 11),
+ CS("menus_ui", "Menus: main, pause, options, slots", "Shared / Menus",
+   "Dark themed in-code UI: main menu, pause menu, options screen (4 tabs, rebinding, apply/back) and save/load slot list with thumbnails and confirmations.",
+   "GdlUiTheme builds the Theme and widgets; GdlMainMenu (Continue/New Game/Load/Options/Quit, sub-screens, signals for the game); GdlPauseMenu (pauses the tree, Resume/Save/Load/Options/Quit to Main Menu, grab_thumbnail, save_to_slot, load_from_slot); GdlOptionsMenu (Gameplay, Audio, Video, Controls; immediate apply, Apply saves, Back discards; key/mouse/gamepad capture); GdlSaveMenu (rows per slot, date, scene, playtime, screenshot, overwrite/delete confirmations). All menus use PROCESS_MODE_ALWAYS and work while paused.",
+   ["Shared/Menus/gdl_ui_theme.gd", "Shared/Menus/gdl_main_menu.gd", "Shared/Menus/gdl_pause_menu.gd", "Shared/Menus/gdl_options_menu.gd", "Shared/Menus/gdl_save_menu.gd"],
+   ["Shared/Menus/gdl_game_settings.gd", "Shared/Menus/gdl_input_bindings.gd", "Shared/Save/gdl_save_manager.gd"],
+   ["var menu := GdlMainMenu.new(); ui_layer.add_child(menu); menu.setup(saves, settings, bindings)", "menu.new_game_requested.connect(start_new_game); menu.load_requested.connect(load_game)", "var pause := GdlPauseMenu.new(); ui_layer.add_child(pause); pause.open(saves, settings, bindings, current_slot, get_state, GdlPauseMenu.grab_thumbnail(self))"],
+   ["menus/main_menu", "menus/options", "menus/save_menu", "menus/pause_menu"], 84),
+ CS("menus_demo", "Menus / settings / save demo", "Examples",
+   "Playable 3D arena that shows the complete menu flow: new game, movement, Pause with Esc, save slots with screenshots, load, options and continue.",
+   "gdl_menus_demo.gd builds the arena and wires GdlMainMenu, GdlPauseMenu, GdlSaveManager, GdlGameSettings, GdlInputBindings and a GdlPersistNode score keeper; run_automated() runs the flow headless, capture_visuals(dir) writes screenshots, run_interactive_check() drives the menus with real mouse/keyboard events.",
+   ["Examples/gdl_menus_demo/gdl_menus_demo.gd", "Examples/gdl_menus_demo/gdl_menus_demo.tscn"], ["Shared/Menus/*", "Shared/Save/*"],
+   ["godot --path . res://Examples/gdl_menus_demo/gdl_menus_demo.tscn", "godot --path . res://Examples/gdl_menus_demo/gdl_menus_demo.tscn -- --visual-capture=<folder>", "godot --path . res://Examples/gdl_menus_demo/gdl_menus_demo.tscn -- --interactive-check"],
+   ["menus/demo"], 50),
+])
+
+cat["cogito_phase"] = {
+ "source": "https://codeberg.org/Phazorknight/Cogito (commit 710f418, Cogito 1.2.1, MIT)",
+ "phase": "1 of 4: menus, settings, save/load",
+ "copied_code_or_assets": 0,
+ "features": ["main menu", "pause menu", "options menu (gameplay/audio/video)", "key rebinding", "save/load slots with screenshots", "world persistence"],
+ "deferred": ["scene transitions + loading screen", "inventory UI and containers", "interaction system and interactables", "player attributes/HUD", "quests", "NPC and faction systems", "wieldables and dialogues"],
+ "report": "Documentation/COGITO_INTEGRATION.md",
+}
 
 cat["games"] = {
  "Xonotic": {

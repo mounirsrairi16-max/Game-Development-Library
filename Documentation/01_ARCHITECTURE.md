@@ -112,3 +112,27 @@ Games/Xonotic/Manifest/xonotic_manifest.json   maps the existing Xonotic compone
 - `catalog.json` v1.1.0: each component has `scope` (`xonotic-specific`, `shared-resource`, `extended-shared`, `shared`) and `games`; top-level `games` and `multi_game` sections describe both games.
 
 Full report: [`OPERATION_STEEL_TIDE_INTEGRATION.md`](OPERATION_STEEL_TIDE_INTEGRATION.md).
+
+
+## Menus, settings and save/load layer (Cogito phase 1, 2026-12-26)
+
+Additive layer on `integration/cogito`; no existing file was modified by it.
+
+```
+Shared/Menus/  GdlGameSettings (ConfigFile options -> AudioServer/window)
+               GdlInputBindings (15 actions, rebind, same ConfigFile)
+               GdlUiTheme + GdlMainMenu / GdlPauseMenu / GdlOptionsMenu / GdlSaveMenu
+Shared/Save/   GdlSaveManager (slots: state.json + meta.json + thumbnail.png, atomic writes)
+               GdlPersistNode (group gdl_persist, capture_persist / restore_persist)
+Examples/gdl_menus_demo/   arena + full menu flow (run_automated, capture_visuals, run_interactive_check)
+```
+
+- Menus are plain `Control` scenes built in code; the game connects signals
+  (`new_game_requested`, `load_requested`, ...) and supplies a state provider to the pause menu.
+- The pause menu pauses the scene tree; all menus use `PROCESS_MODE_ALWAYS`.
+- Saves are game-neutral JSON with a schema tag (`gdl.save/1`); thumbnails are 320x180 PNG.
+- Tests: `Tests/Shared/run_menu_save_tests.gd` (254 checks); visual evidence in `Tests/Visual/menus/`.
+- Catalog v1.2.0: six new shared components (`game_settings`, `input_bindings`, `save_manager`,
+  `persist_node`, `menus_ui`, `menus_demo`).
+
+Full report: [`COGITO_INTEGRATION.md`](COGITO_INTEGRATION.md).

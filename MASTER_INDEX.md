@@ -8,7 +8,8 @@ and the originals are kept.
 - Multi-game report: [`Documentation/OPERATION_STEEL_TIDE_INTEGRATION.md`](Documentation/OPERATION_STEEL_TIDE_INTEGRATION.md)
 - Game packages: [`Games/Xonotic/`](Games/Xonotic/) · [`Games/OperationSteelTide/`](Games/OperationSteelTide/)
 - Shared systems: [`Shared/README.md`](Shared/README.md)
-- Test suites: 208 checks (`Tests/run_tests.gd`, Xonotic baseline) + 129 checks (`Tests/Shared/run_shared_tests.gd`) + 107 checks (`Tests/OperationSteelTide/run_ost_tests.gd`)
+- Menus / settings / save-and-load (Cogito phase 1): [`Documentation/COGITO_INTEGRATION.md`](Documentation/COGITO_INTEGRATION.md)
+- Test suites: 208 checks (`Tests/run_tests.gd`, Xonotic baseline) + 129 checks (`Tests/Shared/run_shared_tests.gd`) + 107 checks (`Tests/OperationSteelTide/run_ost_tests.gd`) + 254 checks (`Tests/Shared/run_menu_save_tests.gd`, menus/settings/save) + visual evidence in `Tests/Visual/menus/`
 
 - Machine-readable index: [`catalog.json`](catalog.json)
 - Provenance + licenses: [`Licenses/XONOTIC_GPL.md`](Licenses/XONOTIC_GPL.md), [`Documentation/03_PROVENANCE_AND_LICENSES.md`](Documentation/03_PROVENANCE_AND_LICENSES.md)
@@ -108,6 +109,11 @@ Nothing is marked tested unless the suite ran it.
 | 24 | Item inventory | `Shared/Core/gdl_item_inventory.gd` | — | `shared/inventory`, `ost/items` | tested |
 | 25 | Weapon build (attachments) | `Shared/Combat/gdl_weapon_build.gd` | — | `shared/weapon_build`, `ost/weapons` | tested |
 | 26 | Operation Steel Tide package | `Games/OperationSteelTide/**`, `Examples/operation_steel_tide_demo/*` | 7, 8, 12, 21-25 | `ost/*` | tested |
+| 27 | User settings | `Shared/Menus/gdl_game_settings.gd` | — | `menus/settings` | tested |
+| 28 | Rebindable input actions | `Shared/Menus/gdl_input_bindings.gd` | 27 | `menus/bindings` | tested |
+| 29 | Save slots + world persistence | `Shared/Save/gdl_save_manager.gd`, `gdl_persist_node.gd` | — | `menus/save_manager`, `menus/persist` | tested |
+| 30 | Menus (main, pause, options, slots) | `Shared/Menus/gdl_{ui_theme,main_menu,pause_menu,options_menu,save_menu}.gd` | 26, 27, 28 | `menus/main_menu`, `menus/options`, `menus/save_menu`, `menus/pause_menu` | tested headless + visual + interactive |
+| 31 | Menus demo | `Examples/gdl_menus_demo/*` | 26-29 | `menus/demo` | tested headless + visual + interactive |
 
 ## 4. Where each system lives — how to reach it
 
