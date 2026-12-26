@@ -20,14 +20,15 @@ jobs:
       - name: Export APK
         run: |
           mkdir -p build
-          godot --headless --export-release "Android" build/sci_fi_stealth.apk > /tmp/export.log 2>&1 || true
-          echo "=== EXIT CODE: $? ==="
-          echo "=== LAST 50 LINES ==="
-          tail -50 /tmp/export.log
+          godot --headless --export-release "Android" build/sci_fi_stealth.apk > /tmp/export.log 2>&1
+          EC=$?
+          echo "EXIT_CODE=$EC"
+          echo "=== LAST 20 LINES ==="
+          tail -20 /tmp/export.log
           echo "=== BUILD DIR ==="
-          ls -la build/ || echo "no build dir"
-          echo "=== CHECK APK EXISTS ==="
-          test -f build/sci_fi_stealth.apk && echo "APK EXISTS" || echo "APK MISSING"
+          ls -la build/ 2>&1 || echo "no build dir"
+          if [ -f build/sci_fi_stealth.apk ]; then echo "APK_EXISTS=yes"; else echo "APK_EXISTS=no"; fi
+          exit $EC
 
       - name: Upload APK
         if: success()
